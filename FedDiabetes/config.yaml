@@ -1,0 +1,65 @@
+# ===============================================================
+# FedDiabetes — Federated Diabetes Prediction & Risk Intelligence
+# Configuration File
+# ===============================================================
+
+# ----- Federated Learning Settings -----
+federated:
+  num_rounds: 30
+  min_clients: 3
+  fraction_fit: 1.0
+  fraction_evaluate: 1.0
+  server_address: "0.0.0.0:8081"
+
+# ----- Deep Tabular Neural Network Model -----
+model:
+  input_dim: 8
+  hidden_dims: [64, 64, 32]
+  num_classes: 2
+  dropout: 0.2
+
+# ----- Local Training Hyperparameters -----
+training:
+  local_epochs: 5
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  focal_loss_gamma: 2.0
+  # Inverse class frequency ratio: ~500 negative vs ~268 positive
+  class_weights: [1.0, 1.865]
+
+# ----- Data Partitioning & Preprocessing -----
+data:
+  raw_data_path: "../diabetes.csv"
+  num_clients: 3
+  dirichlet_alpha: 0.5
+  test_split: 0.2
+  val_split: 0.2
+  data_dir: "./data"
+  test_data_dir: "./data/test"
+  scaler_path: "./data/scaler_params.json"
+
+# ----- Clinical Risk Stratification Thresholds -----
+clinical:
+  risk_threshold_moderate: 0.35
+  risk_threshold_high: 0.65
+  risk_threshold_critical: 0.85
+  checkpoint_path: "./checkpoints/global_model_best.pt"
+
+# ----- Monitoring Server & Dashboard -----
+server:
+  monitoring_host: "0.0.0.0"
+  monitoring_port: 8001
+
+# ----- Directory Paths -----
+paths:
+  checkpoints_dir: "./checkpoints"
+  logs_dir: "./logs"
+  certificates_dir: "./certificates"
+
+# ----- Optional TLS Encryption -----
+tls:
+  enabled: false
+  ca_cert: "./certificates/ca.pem"
+  server_cert: "./certificates/server.pem"
+  server_key: "./certificates/server.key"

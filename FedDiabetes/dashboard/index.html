@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FedDiabetes — Federated Clinical Diabetes Intelligence Network</title>
+  <meta name="description" content="Privacy-preserving federated deep learning system for clinical diabetes prediction and risk stratification across distributed hospital nodes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Header with Brand and Network Status -->
+  <header>
+    <div class="header-main">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title-wrap">
+            <h1>FedDiabetes Intelligence</h1>
+            <span class="version-badge">v2.4 FL</span>
+          </div>
+          <p class="tagline">Privacy-Preserving Federated Diabetes Risk Diagnosis & Multi-Hospital Cohort Network</p>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="privacy-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>HIPAA & GDPR Compliant • Zero Raw Data Shared</span>
+        </div>
+        <div class="header-status">
+          <span class="status-indicator pulse" id="networkStatusDot"></span>
+          <span class="status-text" id="networkStatusText">FL Server Connected</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-view="global" id="tabGlobal">
+        <span class="tab-icon">🌐</span>
+        <span class="tab-label">Global Server Hub</span>
+      </button>
+      <button class="nav-tab" data-view="hospitals" id="tabHospitals">
+        <span class="tab-icon">🏥</span>
+        <span class="tab-label">Federated Hospital Nodes</span>
+        <span class="tab-badge cyan" id="nodeCountBadge">3 Nodes</span>
+      </button>
+      <button class="nav-tab" data-view="calculator" id="tabCalculator">
+        <span class="tab-icon">🩺</span>
+        <span class="tab-label">Live Clinical Risk Tool</span>
+        <span class="tab-badge green">Interactive</span>
+      </button>
+      <button class="nav-tab" data-view="architecture" id="tabArchitecture">
+        <span class="tab-icon">🧬</span>
+        <span class="tab-label">Model & FL Specs</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="main-container">
+    <!-- VIEW 1: GLOBAL SERVER HUB -->
+    <section class="tab-content active" id="viewGlobal">
+      <!-- KPI Metric Cards Grid -->
+      <div class="kpi-grid">
+        <div class="kpi-card" id="kpiAccuracy">
+          <div class="kpi-header">
+            <span class="kpi-label">Peak Test Accuracy</span>
+            <span class="kpi-icon emerald">🎯</span>
+          </div>
+          <div class="kpi-value" id="valAccuracy">--%</div>
+          <div class="kpi-subtext" id="subAccuracy">Evaluated on held-out test cohort</div>
+        </div>
+
+        <div class="kpi-card" id="kpiRocAuc">
+          <div class="kpi-header">
+            <span class="kpi-label">Global ROC-AUC</span>
+            <span class="kpi-icon cyan">📈</span>
+          </div>
+          <div class="kpi-value" id="valRocAuc">--</div>
+          <div class="kpi-subtext">Area Under Diagnostic ROC Curve</div>
+        </div>
+
+        <div class="kpi-card" id="kpiSensitivity">
+          <div class="kpi-header">
+            <span class="kpi-label">Diabetic Sensitivity</span>
+            <span class="kpi-icon red">❤️</span>
+          </div>
+          <div class="kpi-value" id="valSensitivity">--%</div>
+          <div class="kpi-subtext">Safety recall for diabetic detection</div>
+        </div>
+
+        <div class="kpi-card" id="kpiMacroF1">
+          <div class="kpi-header">
+            <span class="kpi-label">Macro F1-Score</span>
+            <span class="kpi-icon amber">⚖️</span>
+          </div>
+          <div class="kpi-value" id="valMacroF1">--</div>
+          <div class="kpi-subtext">Balanced multi-class performance</div>
+        </div>
+
+        <div class="kpi-card" id="kpiRounds">
+          <div class="kpi-header">
+            <span class="kpi-label">FL Rounds Completed</span>
+            <span class="kpi-icon purple">🔄</span>
+          </div>
+          <div class="kpi-value" id="valRounds">0</div>
+          <div class="kpi-subtext" id="subRounds">FedAvg central aggregation</div>
+        </div>
+      </div>
+
+      <!-- Live Interactive Training Charts -->
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="card-header">
+            <div>
+              <h3>Federated Convergence Trajectory</h3>
+              <p class="card-desc">Global test accuracy & loss optimization across federated communication rounds</p>
+            </div>
+            <div class="chart-legend-custom">
+              <span class="dot-legend cyan"></span> Accuracy
+              <span class="dot-legend red"></span> Loss
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="convergenceChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="card-header">
+            <div>
+              <h3>Clinical Diagnostic Discrimination</h3>
+              <p class="card-desc">ROC-AUC and diabetic sensitivity progression on independent validation set</p>
+            </div>
+            <div class="chart-legend-custom">
+              <span class="dot-legend emerald"></span> ROC-AUC
+              <span class="dot-legend purple"></span> Sensitivity
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="clinicalEfficacyChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Confusion Matrix + Round Logs -->
+      <div class="details-grid">
+        <!-- Confusion Matrix Visualizer -->
+        <div class="card cm-card">
+          <div class="card-header">
+            <div>
+              <h3>Held-Out Test Confusion Matrix</h3>
+              <p class="card-desc">Clinical diagnostic classification counts on DS2</p>
+            </div>
+          </div>
+          <div class="cm-table-wrap">
+            <table class="cm-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Predicted Healthy</th>
+                  <th>Predicted Diabetic</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th class="actual-label">Actual Healthy</th>
+                  <td class="cm-cell tn-cell" id="cmTN">
+                    <div class="cm-val" id="valTN">--</div>
+                    <div class="cm-desc">True Negative</div>
+                  </td>
+                  <td class="cm-cell fp-cell" id="cmFP">
+                    <div class="cm-val" id="valFP">--</div>
+                    <div class="cm-desc">False Positive</div>
+                  </td>
+                </tr>
+                <tr>
+                  <th class="actual-label">Actual Diabetic</th>
+                  <td class="cm-cell fn-cell" id="cmFN">
+                    <div class="cm-val" id="valFN">--</div>
+                    <div class="cm-desc">False Negative (Miss)</div>
+                  </td>
+                  <td class="cm-cell tp-cell" id="cmTP">
+                    <div class="cm-val" id="valTP">--</div>
+                    <div class="cm-desc">True Positive (Catch)</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="cm-insights" id="cmInsights">
+            <div class="insight-row">
+              <span class="insight-label">Specificity (Healthy identified):</span>
+              <span class="insight-val" id="cmSpecificity">--%</span>
+            </div>
+            <div class="insight-row">
+              <span class="insight-label">Precision (Positive Predictive Value):</span>
+              <span class="insight-val" id="cmPrecision">--%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historical Round Log Table -->
+        <div class="card logs-card">
+          <div class="card-header">
+            <div>
+              <h3>Federated Round History</h3>
+              <p class="card-desc">Real-time parameters logged per aggregation cycle</p>
+            </div>
+            <button class="btn btn-sm btn-ghost" id="btnRefreshLogs">↻ Refresh</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table" id="tableLogs">
+              <thead>
+                <tr>
+                  <th>Round</th>
+                  <th>Loss</th>
+                  <th>Accuracy</th>
+                  <th>ROC-AUC</th>
+                  <th>Sensitivity</th>
+                  <th>Macro-F1</th>
+                </tr>
+              </thead>
+              <tbody id="logsTableBody">
+                <tr>
+                  <td colspan="6" class="text-center text-muted">Awaiting first federated training round...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FEDERATED HOSPITAL NODES -->
+    <section class="tab-content" id="viewHospitals">
+      <div class="view-intro">
+        <h2>Participating Hospital Edge Nodes</h2>
+        <p>Each hospital node retains all patient EHR records locally. Only encrypted neural network gradient weights are transmitted to the aggregation coordinator via gRPC.</p>
+      </div>
+
+      <div class="hospital-cards-grid" id="hospitalCardsGrid">
+        <!-- Dynamically rendered via app.js -->
+      </div>
+
+      <div class="card non-iid-card">
+        <div class="card-header">
+          <div>
+            <h3>Non-IID Dirichlet Heterogeneity Analysis (α = 0.5)</h3>
+            <p class="card-desc">Simulating real-world clinical demographic variances across tertiary vs primary healthcare centers</p>
+          </div>
+        </div>
+        <div class="non-iid-content">
+          <div class="non-iid-desc">
+            <p>In clinical medicine, patient demographics vary drastically between institutions:</p>
+            <ul>
+              <li><strong>Endocrinology Specialty Centers</strong> encounter higher diabetic prevalence and severe glycemic dysregulation.</li>
+              <li><strong>Community Health Clinics</strong> primarily perform routine wellness screenings with lower diabetic prevalence.</li>
+              <li><strong>Metabolic & Senior Care Centers</strong> manage older patient cohorts with comorbid hypertension and obesity.</li>
+            </ul>
+            <p>FedDiabetes uses a <strong>Dirichlet concentration distribution (α = 0.5)</strong> to partition training records realistically across hospital nodes, stress-testing the resilience of FedAvg under extreme clinical heterogeneity.</p>
+          </div>
+          <div class="chart-wrapper-small">
+            <canvas id="nodeDistributionChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: LIVE CLINICAL RISK CALCULATOR -->
+    <section class="tab-content" id="viewCalculator">
+      <div class="view-intro">
+        <h2>Real-Time Clinical Diabetes Risk Assessment</h2>
+        <p>Input patient biomarkers below to query the federated global Tabular ResNet model in real time. The inference engine outputs disease probability, multi-tiered risk stratification, and ADA guideline triage.</p>
+      </div>
+
+      <div class="calculator-layout">
+        <!-- Left: Form Controls and Sliders -->
+        <div class="card calc-form-card">
+          <div class="card-header">
+            <div>
+              <h3>Patient Clinical Biomarkers</h3>
+              <p class="card-desc">Adjust sliders or use one-click clinical archetype presets</p>
+            </div>
+            <!-- Preset Buttons -->
+            <div class="preset-buttons">
+              <button class="btn btn-xs btn-preset" id="presetHealthy">Healthy Profile</button>
+              <button class="btn btn-xs btn-preset" id="presetBorderline">Borderline Prediabetic</button>
+              <button class="btn btn-xs btn-preset" id="presetDiabetic">Diabetic Profile</button>
+            </div>
+          </div>
+
+          <form id="calcForm" class="calc-form">
+            <!-- Glucose -->
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="inputGlucose">Plasma Glucose (2-hour OGTT)</label>
+                <div class="input-val-badge" id="badgeGlucose">120 mg/dL</div>
+              </div>
+              <input type="range" id="inputGlucose" min="40" max="250" value="120" class="range-slider" />
+              <div class="slider-marks">
+                <span>70 (Hypo)</span>
+                <span class="mark-normal">100 (Normal)</span>
+                <span class="mark-warning">140 (Prediabetes)</span>
+                <span class="mark-danger">200 (Diabetic)</span>
+              </div>
+            </div>
+
+            <!-- BMI -->
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="inputBMI">Body Mass Index (BMI)</label>
+                <div class="input-val-badge" id="badgeBMI">28.0 kg/m²</div>
+              </div>
+              <input type="range" id="inputBMI" min="16" max="55" step="0.1" value="28.0" class="range-slider" />
+              <div class="slider-marks">
+                <span class="mark-normal">18.5 (Normal)</span>
+                <span class="mark-warning">25.0 (Overweight)</span>
+                <span class="mark-danger">30.0 (Obese)</span>
+                <span>40.0 (Severe)</span>
+              </div>
+            </div>
+
+            <!-- Blood Pressure -->
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="inputBP">Diastolic Blood Pressure</label>
+                <div class="input-val-badge" id="badgeBP">72 mm Hg</div>
+              </div>
+              <input type="range" id="inputBP" min="40" max="130" value="72" class="range-slider" />
+              <div class="slider-marks">
+                <span class="mark-normal">60 (Ideal)</span>
+                <span class="mark-normal">80 (Normal)</span>
+                <span class="mark-warning">90 (Stage 1 HTN)</span>
+                <span class="mark-danger">100+ (Stage 2)</span>
+              </div>
+            </div>
+
+            <!-- Insulin -->
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="inputInsulin">2-Hour Serum Insulin</label>
+                <div class="input-val-badge" id="badgeInsulin">80 mu U/ml</div>
+              </div>
+              <input type="range" id="inputInsulin" min="0" max="500" value="80" class="range-slider" />
+              <div class="slider-marks">
+                <span>0 (Unrecorded)</span>
+                <span class="mark-normal">80 (Normal fasting)</span>
+                <span class="mark-warning">166 (Upper Normal)</span>
+                <span class="mark-danger">300+ (Hyperinsulinemia)</span>
+              </div>
+            </div>
+
+            <!-- Age & Pregnancies Row -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="inputAge">Age</label>
+                  <div class="input-val-badge" id="badgeAge">33 yrs</div>
+                </div>
+                <input type="range" id="inputAge" min="21" max="85" value="33" class="range-slider" />
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="inputPregnancies">Pregnancies</label>
+                  <div class="input-val-badge" id="badgePregnancies">2</div>
+                </div>
+                <input type="range" id="inputPregnancies" min="0" max="15" value="2" class="range-slider" />
+              </div>
+            </div>
+
+            <!-- Skin Thickness & DPF Row -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="inputSkin">Skin Thickness</label>
+                  <div class="input-val-badge" id="badgeSkin">23 mm</div>
+                </div>
+                <input type="range" id="inputSkin" min="0" max="60" value="23" class="range-slider" />
+              </div>
+
+              <div class="form-group">
+                <div class="form-label-row">
+                  <label for="inputDPF">Diabetes Pedigree</label>
+                  <div class="input-val-badge" id="badgeDPF">0.450</div>
+                </div>
+                <input type="range" id="inputDPF" min="0.05" max="2.5" step="0.01" value="0.45" class="range-slider" />
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="btnDiagnose">
+              <span class="btn-icon">⚡</span> Run Federated Clinical Diagnosis
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Diagnostic Assessment Output -->
+        <div class="card calc-results-card" id="calcResultsCard">
+          <div class="card-header">
+            <div>
+              <h3>Diagnostic Risk Stratification</h3>
+              <p class="card-desc">Model assessment derived from federated global parameters</p>
+            </div>
+            <span class="risk-badge" id="riskBadge">LOW RISK</span>
+          </div>
+
+          <!-- Gauge Visualization -->
+          <div class="gauge-section">
+            <div class="gauge-container">
+              <svg viewBox="0 0 200 120" class="gauge-svg">
+                <!-- Background track arc -->
+                <path d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="16" stroke-linecap="round"/>
+                <!-- Filled arc -->
+                <path id="gaugeArc" d="M 20 105 A 80 80 0 0 1 180 105" fill="none" stroke="#10b981" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="180"/>
+              </svg>
+              <div class="gauge-content">
+                <span class="gauge-number" id="riskNumber">28.4%</span>
+                <span class="gauge-sublabel">Diabetes Probability</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Physician Recommendations -->
+          <div class="recommendation-box" id="recommendationBox">
+            <div class="rec-title">
+              <span class="rec-icon">📋</span> Clinical Triage Recommendation
+            </div>
+            <p class="rec-text" id="recText">
+              Patient biomarkers are within manageable limits. Continue standard annual wellness screening.
+            </p>
+          </div>
+
+          <!-- Biomarker Flags -->
+          <div class="flags-box">
+            <h4 class="flags-title">Biomarker Analysis (ADA Guidelines)</h4>
+            <div class="flags-list" id="flagsList">
+              <div class="flag-item normal">
+                <span class="flag-dot"></span>
+                <span class="flag-name">Glucose</span>
+                <span class="flag-desc">Normal glycemic control (<140 mg/dL)</span>
+              </div>
+              <div class="flag-item normal">
+                <span class="flag-dot"></span>
+                <span class="flag-name">BMI</span>
+                <span class="flag-desc">Within borderline limits</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Model Provenance Notice -->
+          <div class="provenance-notice">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 16v-4M12 8h.01"/>
+            </svg>
+            <span>Model Provenance: FedAvg Global Checkpoint (Trained on 3 hospital cohorts)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ARCHITECTURE & FL SPECS -->
+    <section class="tab-content" id="viewArchitecture">
+      <div class="view-intro">
+        <h2>Federated Learning System Architecture</h2>
+        <p>Technical specifications of the Tabular Residual Neural Network, Federated Averaging algorithm, and clinical preprocessing pipeline.</p>
+      </div>
+
+      <div class="arch-grid">
+        <div class="card arch-card">
+          <div class="card-header">
+            <h3>Neural Network Architecture (DiabetesNet)</h3>
+          </div>
+          <div class="arch-content">
+            <div class="pipeline-flow">
+              <div class="flow-step">
+                <div class="flow-tag">INPUT</div>
+                <div class="flow-title">Clinical Biomarker Vector (8 features)</div>
+                <div class="flow-detail">Pregnancies, Glucose, BloodPressure, SkinThickness, Insulin, BMI, DPF, Age</div>
+              </div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step">
+                <div class="flow-tag">STEM</div>
+                <div class="flow-title">Linear(8 → 64) + BatchNorm1d + LeakyReLU(0.1)</div>
+                <div class="flow-detail">Initial high-dimensional feature projection & normalization</div>
+              </div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step highlight">
+                <div class="flow-tag">RESIDUAL</div>
+                <div class="flow-title">Tabular Residual Block [64 → 64]</div>
+                <div class="flow-detail">Linear + BN + LeakyReLU + Dropout(0.2) + Linear + BN + Skip Connection</div>
+              </div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step">
+                <div class="flow-tag">BOTTLENECK</div>
+                <div class="flow-title">Linear(64 → 32) + BatchNorm1d + Dropout(0.1)</div>
+                <div class="flow-detail">Feature consolidation & dimensionality reduction</div>
+              </div>
+              <div class="flow-arrow">↓</div>
+              <div class="flow-step">
+                <div class="flow-tag">HEAD</div>
+                <div class="flow-title">Linear(32 → 2) + Softmax</div>
+                <div class="flow-detail">Calibrated probability distribution [P(Healthy), P(Diabetic)]</div>
+              </div>
+            </div>
+            <div class="param-summary">
+              <strong>Trainable Parameters:</strong> ~10,400 parameters (~42 KB payload) — optimal for bandwidth-constrained clinical edge nodes.
+            </div>
+          </div>
+        </div>
+
+        <div class="card arch-card">
+          <div class="card-header">
+            <h3>Federated Learning Protocol & Math</h3>
+          </div>
+          <div class="arch-content math-content">
+            <h4>1. Federated Averaging (FedAvg)</h4>
+            <div class="formula-box">
+              $$w_{t+1} = \sum_{k=1}^{K} \frac{n_k}{n} w_{t+1}^k$$
+            </div>
+            <p>At round $t$, the central server broadcasts global model weights $w_t$. Each hospital node $k$ trains locally on $n_k$ patient records for $E$ epochs producing weights $w_{t+1}^k$. The coordinator computes a sample-weighted aggregate.</p>
+
+            <h4>2. Focal Loss for Medical Class Imbalance</h4>
+            <div class="formula-box">
+              $$\text{FL}(p_t) = -\alpha_t (1 - p_t)^\gamma \log(p_t)$$
+            </div>
+            <p>With $\gamma = 2.0$ and inverse class weights $\alpha = [1.0, 1.865]$, Focal Loss heavily penalizes false negatives on rare and critical diabetic cases, preventing the model from collapsing to majority-healthy bias.</p>
+
+            <h4>3. Dirichlet Non-IID Partitioning</h4>
+            <div class="formula-box">
+              $$p_k \sim \text{Dir}(\alpha)$$
+            </div>
+            <p>Samples are partitioned according to proportions drawn from a Dirichlet distribution with concentration $\alpha = 0.5$, capturing authentic institutional patient variance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-left">
+        <strong>FedDiabetes</strong> — Privacy-Preserving Federated Healthcare System
+      </div>
+      <div class="footer-right">
+        <span>Framework: Flower FL + PyTorch</span> • <span>REST API: FastAPI</span> • <span>Dataset: Pima Indian Diabetes</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

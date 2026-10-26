@@ -1,0 +1,32 @@
+{
+  "num_clients": 3,
+  "dirichlet_alpha": 0.5,
+  "total_train_samples": 614,
+  "total_test_samples": 154,
+  "clients": [
+    {
+      "client_id": 1,
+      "hospital_name": "Apollo Endocrinology & Diabetes Center",
+      "total_samples": 179,
+      "non_diabetic": 14,
+      "diabetic": 165,
+      "diabetic_ratio": 0.9218
+    },
+    {
+      "client_id": 2,
+      "hospital_name": "Metro Family Health Center",
+      "total_samples": 235,
+      "non_diabetic": 214,
+      "diabetic": 21,
+      "diabetic_ratio": 0.0894
+    },
+    {
+      "client_id": 3,
+      "hospital_name": "Fortis Community Metabolic Clinic",
+      "total_samples": 200,
+      "non_diabetic": 172,
+      "diabetic": 28,
+      "diabetic_ratio": 0.14
+    }
+  ]
+}

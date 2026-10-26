@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.server
+    container_name: feddiabetes_server
+    ports:
+      - "8081:8081"
+      - "8001:8001"
+    volumes:
+      - ../logs:/app/logs
+      - ../checkpoints:/app/checkpoints
+    command: python server.py --server-address 0.0.0.0:8081 --min-clients 3 --rounds 30
+
+  client1:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    container_name: feddiabetes_client_1
+    environment:
+      - CLIENT_ID=1
+      - SERVER_ADDRESS=server:8081
+    depends_on:
+      - server
+
+  client2:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    container_name: feddiabetes_client_2
+    environment:
+      - CLIENT_ID=2
+      - SERVER_ADDRESS=server:8081
+    depends_on:
+      - server
+
+  client3:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.client
+    container_name: feddiabetes_client_3
+    environment:
+      - CLIENT_ID=3
+      - SERVER_ADDRESS=server:8081
+    depends_on:
+      - server
