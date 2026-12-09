@@ -1,0 +1,2299 @@
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.server.start_server() is deprecated.
+	Instead, use the `flower-superlink` CLI command to start a SuperLink as shown below:
+
+		$ flower-superlink --insecure
+
+	To view usage and all available options, run:
+
+		$ flower-superlink --help
+
+	Using `start_server()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      Starting Flower server, config: num_rounds=50, no round_timeout
+[92mINFO [0m:      Flower ECE: gRPC server running (50 rounds), SSL is disabled
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+[92mINFO [0m:      initial parameters (loss, other metrics): 4.300421768451944, {'accuracy': 0.06614288324502102, 'macro_f1': 0.024815766923736077, 'weighted_f1': 0.008206931871361648, 'precision_N': 0.0, 'recall_N': 0.0, 'f1_N': 0.0, 'precision_S': 0.0, 'recall_S': 0.0, 'f1_S': 0.0, 'precision_V': 0.06614288324502102, 'recall_V': 1.0, 'f1_V': 0.12407883461868038, 'precision_F': 0.0, 'recall_F': 0.0, 'f1_F': 0.0, 'precision_Q': 0.0, 'recall_Q': 0.0, 'f1_Q': 0.0, 'loss': 4.300421768451944}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (1, 4.019835621091318, {'accuracy': 0.31659967111273524, 'macro_f1': 0.14393035418268757, 'weighted_f1': 0.4109091330074622, 'precision_N': 0.7902612224194776, 'recall_N': 0.3439673253118446, 'f1_N': 0.4793108752499615, 'precision_S': 0.0, 'recall_S': 0.0, 'f1_S': 0.0, 'precision_V': 0.1468550106609808, 'recall_V': 0.380524861878453, 'f1_V': 0.21192307692307694, 'precision_F': 0.014433391847084065, 'recall_F': 0.9135802469135802, 'f1_F': 0.028417818740399385, 'precision_Q': 0.0, 'recall_Q': 0.0, 'f1_Q': 0.0, 'loss': 4.019835621091318}, 12.228871194000021)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (2, 2.436333947309776, {'accuracy': 0.24520372738900054, 'macro_f1': 0.25123075585502824, 'weighted_f1': 0.27875031742758744, 'precision_N': 0.95135510771369, 'recall_N': 0.15112043271884315, 'f1_N': 0.2608115831586969, 'precision_S': 0.034348967248659136, 'recall_S': 0.5413669064748201, 'f1_S': 0.06459920592338234, 'precision_V': 0.2267777065983344, 'recall_V': 0.4889502762430939, 'f1_V': 0.3098468271334792, 'precision_F': 0.03844980164784864, 'recall_F': 0.7777777777777778, 'f1_F': 0.07327711544053504, 'precision_Q': 0.3881100726895119, 'recall_Q': 0.929726368159204, 'f1_Q': 0.5476190476190477, 'loss': 2.436333947309776}, 17.84938779100048)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (3, 1.7513186203895441, {'accuracy': 0.4616298191120044, 'macro_f1': 0.42987053126734426, 'weighted_f1': 0.5521796705103648, 'precision_N': 0.9602484472049689, 'recall_N': 0.38398277955624244, 'f1_N': 0.5485944091787249, 'precision_S': 0.04574316444214073, 'recall_S': 0.6348920863309353, 'f1_S': 0.08533784600507675, 'precision_V': 0.2578616352201258, 'recall_V': 0.9060773480662984, 'f1_V': 0.401468788249694, 'precision_F': 0.13714285714285715, 'recall_F': 0.2962962962962963, 'f1_F': 0.1875, 'precision_Q': 0.9624664879356568, 'recall_Q': 0.8930348258706468, 'f1_Q': 0.9264516129032258, 'loss': 1.7513186203895441}, 23.174920974000088)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (4, 1.5960763322790819, {'accuracy': 0.8086515622145076, 'macro_f1': 0.5211890391590341, 'weighted_f1': 0.836236959951384, 'precision_N': 0.955280137992717, 'recall_N': 0.8253118445744564, 'f1_N': 0.8855526931390838, 'precision_S': 0.08294930875576037, 'recall_S': 0.09712230215827339, 'f1_S': 0.08947804473902236, 'precision_V': 0.3504117108874657, 'recall_V': 0.7935082872928176, 'f1_V': 0.48614343135180876, 'precision_F': 0.13896103896103895, 'recall_F': 0.6604938271604939, 'f1_F': 0.2296137339055794, 'precision_Q': 0.935672514619883, 'recall_Q': 0.8955223880597015, 'f1_Q': 0.9151572926596759, 'loss': 1.5960763322790819}, 28.494768730000033)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (5, 1.8541972404333957, {'accuracy': 0.3223551982459346, 'macro_f1': 0.4737372075713475, 'weighted_f1': 0.40801041355785783, 'precision_N': 0.9115662089830114, 'recall_N': 0.21619384037973285, 'f1_N': 0.34949810394824893, 'precision_S': 0.03468823153862524, 'recall_S': 0.8794964028776978, 'f1_S': 0.06674401146522896, 'precision_V': 0.6548042704626335, 'recall_V': 0.7624309392265194, 'f1_V': 0.7045309508615188, 'precision_F': 0.2830188679245283, 'recall_F': 0.37037037037037035, 'f1_F': 0.32085561497326204, 'precision_Q': 0.929375, 'recall_Q': 0.9247512437810945, 'f1_Q': 0.9270573566084788, 'loss': 1.8541972404333957}, 37.27271528900019)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (6, 1.3313446229954382, {'accuracy': 0.49479261830805776, 'macro_f1': 0.4624996682945527, 'weighted_f1': 0.5890165473720271, 'precision_N': 0.9725359342915811, 'recall_N': 0.41825808588144386, 'f1_N': 0.5849478965650328, 'precision_S': 0.049791991679667184, 'recall_S': 0.6888489208633094, 'f1_S': 0.09287099903006789, 'precision_V': 0.3344354018311292, 'recall_V': 0.9081491712707183, 'f1_V': 0.4888475836431227, 'precision_F': 0.1223091976516634, 'recall_F': 0.7716049382716049, 'f1_F': 0.21114864864864866, 'precision_Q': 0.984181568088033, 'recall_Q': 0.8899253731343284, 'f1_Q': 0.9346832135858916, 'loss': 1.3313446229954382}, 44.41222742900027)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (7, 1.2869608787727513, {'accuracy': 0.38836104513064135, 'macro_f1': 0.4727593294544457, 'weighted_f1': 0.481744835079926, 'precision_N': 0.9526940639269407, 'recall_N': 0.2878904956396953, 'f1_N': 0.4421650489551986, 'precision_S': 0.03794699200673118, 'recall_S': 0.8111510791366906, 'f1_S': 0.07250221043324491, 'precision_V': 0.5998995983935743, 'recall_V': 0.8252762430939227, 'f1_V': 0.6947674418604651, 'precision_F': 0.15384615384615385, 'recall_F': 0.7283950617283951, 'f1_F': 0.25403659849300325, 'precision_Q': 0.8584320360970107, 'recall_Q': 0.9465174129353234, 'f1_Q': 0.9003253475303165, 'loss': 1.2869608787727513}, 51.70057803600048)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (8, 1.3516024155053876, {'accuracy': 0.4035720811255253, 'macro_f1': 0.4448938785369926, 'weighted_f1': 0.5005590821320026, 'precision_N': 0.9524886877828054, 'recall_N': 0.32531184457445633, 'f1_N': 0.4849831317370197, 'precision_S': 0.03918954945347907, 'recall_S': 0.7931654676258992, 'f1_S': 0.07468879668049792, 'precision_V': 0.632183908045977, 'recall_V': 0.5697513812154696, 'f1_V': 0.599346167816927, 'precision_F': 0.19561815336463223, 'recall_F': 0.7716049382716049, 'f1_F': 0.3121098626716604, 'precision_Q': 0.6182688472277623, 'recall_Q': 0.9639303482587065, 'f1_Q': 0.7533414337788579, 'loss': 1.3516024155053876}, 58.903165159999844)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 9]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (9, 1.2523554085966397, {'accuracy': 0.7310889822766308, 'macro_f1': 0.5360282945665059, 'weighted_f1': 0.7853217401377046, 'precision_N': 0.982328883401497, 'recall_N': 0.7026161828016337, 'f1_N': 0.8192553978826785, 'precision_S': 0.1705508474576271, 'recall_S': 0.579136690647482, 'f1_S': 0.2635024549918167, 'precision_V': 0.31209751609935604, 'recall_V': 0.9371546961325967, 'f1_V': 0.46825396825396826, 'precision_F': 0.11488250652741515, 'recall_F': 0.8148148148148148, 'f1_F': 0.20137299771167047, 'precision_Q': 0.9457364341085271, 'recall_Q': 0.9104477611940298, 'f1_Q': 0.9277566539923955, 'loss': 1.2523554085966397}, 66.0110392280003)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 10]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (10, 1.246224083997433, {'accuracy': 0.42266581399598024, 'macro_f1': 0.45825423761992534, 'weighted_f1': 0.509973895872051, 'precision_N': 0.9688581314878892, 'recall_N': 0.3245391323545645, 'f1_N': 0.48621160127341134, 'precision_S': 0.04240387466640309, 'recall_S': 0.7715827338129496, 'f1_S': 0.08038976857490865, 'precision_V': 0.3996333638863428, 'recall_V': 0.9033149171270718, 'f1_V': 0.5541198898538445, 'precision_F': 0.15948275862068967, 'recall_F': 0.6851851851851852, 'f1_F': 0.25874125874125875, 'precision_Q': 0.8779504893494531, 'recall_Q': 0.9483830845771144, 'f1_Q': 0.9118086696562033, 'loss': 1.246224083997433}, 77.7590925100003)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 11]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (11, 1.2286670488793259, {'accuracy': 0.8065503380230221, 'macro_f1': 0.587907050589564, 'weighted_f1': 0.8415469568882078, 'precision_N': 0.9791751458418125, 'recall_N': 0.796721492438459, 'f1_N': 0.8785757760194766, 'precision_S': 0.19643953345610804, 'recall_S': 0.5755395683453237, 'f1_S': 0.2929061784897025, 'precision_V': 0.39299381807477185, 'recall_V': 0.9219613259668509, 'f1_V': 0.5510835913312694, 'precision_F': 0.18106312292358803, 'recall_F': 0.6728395061728395, 'f1_F': 0.28534031413612565, 'precision_Q': 0.9579500657030223, 'recall_Q': 0.9067164179104478, 'f1_Q': 0.931629392971246, 'loss': 1.2286670488793259}, 85.36476340800073)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 12]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (12, 1.212407409280359, {'accuracy': 0.685364516718436, 'macro_f1': 0.5875147970357817, 'weighted_f1': 0.7634593580390492, 'precision_N': 0.9766839378238342, 'recall_N': 0.6450491224196931, 'f1_N': 0.7769578513495545, 'precision_S': 0.07155232155232155, 'recall_S': 0.7428057553956835, 'f1_S': 0.13053097345132744, 'precision_V': 0.6168987037926068, 'recall_V': 0.8874309392265194, 'f1_V': 0.7278391390540924, 'precision_F': 0.32342007434944237, 'recall_F': 0.5370370370370371, 'f1_F': 0.4037122969837587, 'precision_Q': 0.8501664816870145, 'recall_Q': 0.9527363184079602, 'f1_Q': 0.898533724340176, 'loss': 1.212407409280359}, 92.667400026)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 13]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (13, 1.0108281181675631, {'accuracy': 0.6768682623789513, 'macro_f1': 0.576604845488561, 'weighted_f1': 0.7577624774499991, 'precision_N': 0.9791470814460302, 'recall_N': 0.6323545645214703, 'f1_N': 0.7684362319326604, 'precision_S': 0.06884057971014493, 'recall_S': 0.7176258992805755, 'f1_S': 0.12562972292191435, 'precision_V': 0.6355185909980431, 'recall_V': 0.8970994475138122, 'f1_V': 0.7439862542955327, 'precision_F': 0.2134251290877797, 'recall_F': 0.7654320987654321, 'f1_F': 0.33378196500672946, 'precision_Q': 0.8694915254237288, 'recall_Q': 0.957089552238806, 'f1_Q': 0.911190053285968, 'loss': 1.0108281181675631}, 100.79817406500024)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 14]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (14, 1.2206818231951704, {'accuracy': 0.8797277544308423, 'macro_f1': 0.6583202521456867, 'weighted_f1': 0.8979609881258165, 'precision_N': 0.982206188088541, 'recall_N': 0.8865768848658793, 'f1_N': 0.9319447667672314, 'precision_S': 0.4785932721712538, 'recall_S': 0.5629496402877698, 'f1_S': 0.5173553719008265, 'precision_V': 0.5086438724548598, 'recall_V': 0.914364640883978, 'f1_V': 0.6536657615403604, 'precision_F': 0.15451174289245984, 'recall_F': 0.7716049382716049, 'f1_F': 0.25746652935118436, 'precision_Q': 0.9741847826086957, 'recall_Q': 0.8917910447761194, 'f1_Q': 0.9311688311688312, 'loss': 1.2206818231951704}, 108.49295224600064)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 15]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+============================================================
+ FedHealth - Federated Learning Server
+ Profile: single_machine
+ Address: 0.0.0.0:8080
+ Rounds: 50 | Min clients: 3
+ Run dir: /home/samarth-guddad/Documents/Project/Inhouse/FedHealth/runs/20260405_201507
+============================================================
+[Server] Global model parameters: 135,749
+[Server] Loaded test set: 21892 samples
+[Server] Test distribution: N: 18118 (82.8%), S: 556 (2.5%), V: 1448 (6.6%), F: 162 (0.7%), Q: 1608 (7.3%)
+
+[Server] Starting federated learning server...
+[Server] Waiting for 3 clients to connect...
+
+
+============================================================
+ [Server] Round 0 - Global Model Evaluation
+============================================================
+  Accuracy:    0.0661
+  Macro F1:    0.0248
+  Weighted F1: 0.0082
+  Per-class F1: N=0.000  S=0.000  V=0.124  F=0.000  Q=0.000  
+  Confusion Matrix:
+              N       S       V       F       Q
+     ------------------------------------------
+    N |       0       0   18118       0       0
+    S |       0       0     556       0       0
+    V |       0       0    1448       0       0
+    F |       0       0     162       0       0
+    Q |       0       0    1608       0       0
+
+  >> New best model! Macro-F1: 0.0248
+  [Aggregated] Train Loss: 2.5023, Train Acc: 0.3658
+
+============================================================
+ [Server] Round 1 - Global Model Evaluation
+============================================================
+  Accuracy:    0.3166
+  Macro F1:    0.1439
+  Weighted F1: 0.4109
+  Per-class F1: N=0.479  S=0.000  V=0.212  F=0.028  Q=0.000  
+  Confusion Matrix:
+              N       S       V       F       Q
+     ------------------------------------------
+    N |    6232       0    2285    9601       0
+    S |     264       0     121     171       0
+    V |     694       0     551     203       0
+    F |      12       0       2     148       0
+    Q |     684       0     793     131       0
+
+  >> New best model! Macro-F1: 0.1439
+  [Aggregated] Train Loss: 1.8814, Train Acc: 0.4835
+
+============================================================
+ [Server] Round 2 - Global Model Evaluation
+============================================================
+  Accuracy:    0.2452
+  Macro F1:    0.2512
+  Weighted F1: 0.2788
+  Per-class F1: N=0.261  S=0.065  V=0.310  F=0.073  Q=0.548  
+  >> New best model! Macro-F1: 0.2512
+  [Aggregated] Train Loss: 1.2883, Train Acc: 0.5608
+
+============================================================
+ [Server] Round 3 - Global Model Evaluation
+============================================================
+  Accuracy:    0.4616
+  Macro F1:    0.4299
+  Weighted F1: 0.5522
+  Per-class F1: N=0.549  S=0.085  V=0.401  F=0.188  Q=0.926  
+  >> New best model! Macro-F1: 0.4299
+  [Aggregated] Train Loss: 1.0760, Train Acc: 0.6050
+
+============================================================
+ [Server] Round 4 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8087
+  Macro F1:    0.5212
+  Weighted F1: 0.8362
+  Per-class F1: N=0.886  S=0.089  V=0.486  F=0.230  Q=0.915  
+  >> New best model! Macro-F1: 0.5212
+  [Aggregated] Train Loss: 0.9183, Train Acc: 0.6690
+
+============================================================
+ [Server] Round 5 - Global Model Evaluation
+============================================================
+  Accuracy:    0.3224
+  Macro F1:    0.4737
+  Weighted F1: 0.4080
+  Per-class F1: N=0.349  S=0.067  V=0.705  F=0.321  Q=0.927  
+  Confusion Matrix:
+              N       S       V       F       Q
+     ------------------------------------------
+    N |    3917   13513     486     118      84
+    S |      41     489      16       9       1
+    V |     225      66    1104      25      28
+    F |      71      19      12      60       0
+    Q |      43      10      68       0    1487
+
+  [Aggregated] Train Loss: 0.8867, Train Acc: 0.6528
+
+============================================================
+ [Server] Round 6 - Global Model Evaluation
+============================================================
+  Accuracy:    0.4948
+  Macro F1:    0.4625
+  Weighted F1: 0.5890
+  Per-class F1: N=0.585  S=0.093  V=0.489  F=0.211  Q=0.935  
+  [Aggregated] Train Loss: 0.7999, Train Acc: 0.6859
+
+============================================================
+ [Server] Round 7 - Global Model Evaluation
+============================================================
+  Accuracy:    0.3884
+  Macro F1:    0.4728
+  Weighted F1: 0.4817
+  Per-class F1: N=0.442  S=0.073  V=0.695  F=0.254  Q=0.900  
+  [Aggregated] Train Loss: 0.7468, Train Acc: 0.6879
+
+============================================================
+ [Server] Round 8 - Global Model Evaluation
+============================================================
+  Accuracy:    0.4036
+  Macro F1:    0.4449
+  Weighted F1: 0.5006
+  Per-class F1: N=0.485  S=0.075  V=0.599  F=0.312  Q=0.753  
+  [Aggregated] Train Loss: 0.7463, Train Acc: 0.7040
+
+============================================================
+ [Server] Round 9 - Global Model Evaluation
+============================================================
+  Accuracy:    0.7311
+  Macro F1:    0.5360
+  Weighted F1: 0.7853
+  Per-class F1: N=0.819  S=0.264  V=0.468  F=0.201  Q=0.928  
+  >> New best model! Macro-F1: 0.5360
+  [Aggregated] Train Loss: 0.6891, Train Acc: 0.7386
+
+============================================================
+ [Server] Round 10 - Global Model Evaluation
+============================================================
+  Accuracy:    0.4227
+  Macro F1:    0.4583
+  Weighted F1: 0.5100
+  Per-class F1: N=0.486  S=0.080  V=0.554  F=0.259  Q=0.912  
+  Confusion Matrix:
+              N       S       V       F       Q
+     ------------------------------------------
+    N |    5880    9682    1859     516     181
+    S |      83     429      27      16       1
+    V |      55       5    1308      50      30
+    F |      19       1      31     111       0
+    Q |      32       0      48       3    1525
+
+  [Aggregated] Train Loss: 0.6016, Train Acc: 0.7573
+
+============================================================
+ [Server] Round 11 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8066
+  Macro F1:    0.5879
+  Weighted F1: 0.8415
+  Per-class F1: N=0.879  S=0.293  V=0.551  F=0.285  Q=0.932  
+  >> New best model! Macro-F1: 0.5879
+  [Aggregated] Train Loss: 0.6677, Train Acc: 0.7810
+
+============================================================
+ [Server] Round 12 - Global Model Evaluation
+============================================================
+  Accuracy:    0.6854
+  Macro F1:    0.5875
+  Weighted F1: 0.7635
+  Per-class F1: N=0.777  S=0.131  V=0.728  F=0.404  Q=0.899  
+  [Aggregated] Train Loss: 0.5238, Train Acc: 0.7933
+
+============================================================
+ [Server] Round 13 - Global Model Evaluation
+============================================================
+  Accuracy:    0.6769
+  Macro F1:    0.5766
+  Weighted F1: 0.7578
+  Per-class F1: N=0.768  S=0.126  V=0.744  F=0.334  Q=0.911  
+  [Aggregated] Train Loss: 0.4878, Train Acc: 0.8170
+
+============================================================
+ [Server] Round 14 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8797
+  Macro F1:    0.6583
+  Weighted F1: 0.8980
+  Per-class F1: N=0.932  S=0.517  V=0.654  F=0.257  Q=0.931  
+  >> New best model! Macro-F1: 0.6583
+  [Aggregated] Train Loss: 0.5424, Train Acc: 0.8010
+
+============================================================
+ [Server] Round 15 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8854
+  Macro F1:    0.6608
+  Weighted F1: 0.9019
+  Per-class F1: N=0.934  S=0.335  V=0.775  F=0.350  Q=0.910  
+  Confusion Matrix:
+              N       S       V       F       Q
+     ------------------------------------------
+    N |   16245     978     337     366     192
+    S |     218     313       8      16       1
+    V |     160      20    1162      70      36
+    F |      24       0       7     131       0
+[92mINFO [0m:      fit progress: (15, 1.0597791306997117, {'accuracy': 0.8854376027772702, 'macro_f1': 0.6608268501545961, 'weighted_f1': 0.9018561040880974, 'precision_N': 0.9737457291853983, 'recall_N': 0.8966221437244729, 'f1_N': 0.9335938622453378, 'precision_S': 0.2387490465293669, 'recall_S': 0.5629496402877698, 'f1_S': 0.3352972683449384, 'precision_V': 0.7496774193548387, 'recall_V': 0.8024861878453039, 'f1_V': 0.7751834556370913, 'precision_F': 0.2235494880546075, 'recall_F': 0.808641975308642, 'f1_F': 0.3502673796791444, 'precision_Q': 0.8700340522133939, 'recall_Q': 0.9533582089552238, 'f1_Q': 0.9097922848664688, 'loss': 1.0597791306997117}, 121.22715669399986)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 16]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (16, 1.0989915511436268, {'accuracy': 0.8606797003471588, 'macro_f1': 0.670893815916146, 'weighted_f1': 0.8892563666130332, 'precision_N': 0.9707063840306532, 'recall_N': 0.8669279169886301, 'f1_N': 0.9158867605469547, 'precision_S': 0.14997832683138274, 'recall_S': 0.6223021582733813, 'f1_S': 0.24170450576318547, 'precision_V': 0.8897700237906423, 'recall_V': 0.7748618784530387, 'f1_V': 0.8283499446290143, 'precision_F': 0.3342857142857143, 'recall_F': 0.7222222222222222, 'f1_F': 0.45703125, 'precision_Q': 0.8644729503625209, 'recall_Q': 0.9639303482587065, 'f1_Q': 0.911496618641576, 'loss': 1.0989915511436268}, 128.4017602570002)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 17]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (17, 1.0393412654105525, {'accuracy': 0.8660697971861867, 'macro_f1': 0.6690269900503478, 'weighted_f1': 0.8912559676836966, 'precision_N': 0.9754692436350121, 'recall_N': 0.869135666188321, 'f1_N': 0.9192376171156709, 'precision_S': 0.16948334138097537, 'recall_S': 0.6312949640287769, 'f1_S': 0.2672249714503236, 'precision_V': 0.809134287661895, 'recall_V': 0.8197513812154696, 'f1_V': 0.8144082332761579, 'precision_F': 0.309462915601023, 'recall_F': 0.7469135802469136, 'f1_F': 0.4376130198915009, 'precision_Q': 0.8538461538461538, 'recall_Q': 0.9664179104477612, 'f1_Q': 0.9066511085180864, 'loss': 1.0393412654105525}, 135.80700329899992)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 18]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (18, 1.0356660795858528, {'accuracy': 0.9014708569340398, 'macro_f1': 0.6884819889290914, 'weighted_f1': 0.9130170467901408, 'precision_N': 0.979902485432275, 'recall_N': 0.909592670272657, 'f1_N': 0.9434394321044195, 'precision_S': 0.35051546391752575, 'recall_S': 0.6115107913669064, 'f1_S': 0.4456094364351245, 'precision_V': 0.7997347480106101, 'recall_V': 0.8328729281767956, 'f1_V': 0.8159675236806495, 'precision_F': 0.2286634460547504, 'recall_F': 0.8765432098765432, 'f1_F': 0.36270753512132825, 'precision_Q': 0.7934177215189874, 'recall_Q': 0.974502487562189, 'f1_Q': 0.8746860173039352, 'loss': 1.0356660795858528}, 143.2412085169999)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 19]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (19, 1.0075766506732304, {'accuracy': 0.8052256532066508, 'macro_f1': 0.6389848864105908, 'weighted_f1': 0.8533832004846442, 'precision_N': 0.9797848283423559, 'recall_N': 0.7891599514295176, 'f1_N': 0.8742013389991135, 'precision_S': 0.11307420494699646, 'recall_S': 0.6906474820143885, 'f1_S': 0.19433198380566802, 'precision_V': 0.7344018317115054, 'recall_V': 0.886049723756906, 'f1_V': 0.8031298904538341, 'precision_F': 0.2556237218813906, 'recall_F': 0.7716049382716049, 'f1_F': 0.38402457757296465, 'precision_Q': 0.9226154769046191, 'recall_Q': 0.9564676616915423, 'f1_Q': 0.9392366412213741, 'loss': 1.0075766506732304}, 150.53104742600044)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 20]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (20, 1.0616695599692756, {'accuracy': 0.8862141421523845, 'macro_f1': 0.6730652047498163, 'weighted_f1': 0.9087050484091675, 'precision_N': 0.9821233126596133, 'recall_N': 0.8914891268351915, 'f1_N': 0.9346140492998496, 'precision_S': 0.44846796657381616, 'recall_S': 0.579136690647482, 'f1_S': 0.5054945054945055, 'precision_V': 0.6855277475516867, 'recall_V': 0.8701657458563536, 'f1_V': 0.7668898356664637, 'precision_F': 0.11413454270597127, 'recall_F': 0.9320987654320988, 'f1_F': 0.20336700336700336, 'precision_Q': 0.967453733248245, 'recall_Q': 0.9427860696517413, 'f1_Q': 0.9549606299212599, 'loss': 1.0616695599692756}, 162.68247825900016)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 21]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (21, 0.927966430061935, {'accuracy': 0.8451489128448748, 'macro_f1': 0.6307419505651316, 'weighted_f1': 0.8784457723050838, 'precision_N': 0.9815412417710081, 'recall_N': 0.8393862457224859, 'f1_N': 0.9049149113411876, 'precision_S': 0.17933130699088146, 'recall_S': 0.6366906474820144, 'f1_S': 0.2798418972332016, 'precision_V': 0.7791718946047679, 'recall_V': 0.8577348066298343, 'f1_V': 0.8165680473372781, 'precision_F': 0.14257425742574256, 'recall_F': 0.8888888888888888, 'f1_F': 0.24573378839590443, 'precision_Q': 0.8538461538461538, 'recall_Q': 0.9664179104477612, 'f1_Q': 0.9066511085180864, 'loss': 0.927966430061935}, 170.64103915400028)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 22]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (22, 1.0013930240736875, {'accuracy': 0.8432304038004751, 'macro_f1': 0.6438490666134438, 'weighted_f1': 0.8727477309548001, 'precision_N': 0.9824938175191982, 'recall_N': 0.8332597416933436, 'f1_N': 0.9017441165929997, 'precision_S': 0.16228070175438597, 'recall_S': 0.6654676258992805, 'f1_S': 0.2609308885754584, 'precision_V': 0.6731259561448241, 'recall_V': 0.9116022099447514, 'f1_V': 0.7744206512173658, 'precision_F': 0.2727272727272727, 'recall_F': 0.6666666666666666, 'f1_F': 0.3870967741935484, 'precision_Q': 0.8284806776071996, 'recall_Q': 0.9732587064676617, 'f1_Q': 0.8950529024878467, 'loss': 1.0013930240736875}, 178.38200234299984)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 23]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (23, 0.8951997498940985, {'accuracy': 0.8133564772519641, 'macro_f1': 0.6484710866753856, 'weighted_f1': 0.8607641195654921, 'precision_N': 0.9795476093728837, 'recall_N': 0.7983221106082349, 'f1_N': 0.8796983335360662, 'precision_S': 0.11692583732057417, 'recall_S': 0.7032374100719424, 'f1_S': 0.20051282051282052, 'precision_V': 0.8183581124757595, 'recall_V': 0.8743093922651933, 'f1_V': 0.8454090150250417, 'precision_F': 0.24716981132075472, 'recall_F': 0.808641975308642, 'f1_F': 0.3786127167630058, 'precision_Q': 0.9114369501466275, 'recall_Q': 0.9664179104477612, 'f1_Q': 0.9381225475399939, 'loss': 0.8951997498940985}, 186.92694220200065)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 24]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (24, 1.0573417896589663, {'accuracy': 0.7235976612461174, 'macro_f1': 0.5608696887872229, 'weighted_f1': 0.7943319135196981, 'precision_N': 0.9790419161676647, 'recall_N': 0.703885638591456, 'f1_N': 0.8189699460570254, 'precision_S': 0.0868223887174967, 'recall_S': 0.7086330935251799, 'f1_S': 0.154691794267766, 'precision_V': 0.7643020594965675, 'recall_V': 0.6919889502762431, 'f1_V': 0.7263501268575571, 'precision_F': 0.1454183266932271, 'recall_F': 0.9012345679012346, 'f1_F': 0.2504288164665523, 'precision_Q': 0.7680079483358172, 'recall_Q': 0.9614427860696517, 'f1_Q': 0.8539077602872135, 'loss': 1.0573417896589663}, 194.9646361570003)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 25]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (25, 0.8923975126564274, {'accuracy': 0.8753425909007857, 'macro_f1': 0.6754123096274062, 'weighted_f1': 0.9005559609622046, 'precision_N': 0.981039717454613, 'recall_N': 0.8738823269676564, 'f1_N': 0.9243658230434656, 'precision_S': 0.18851174934725848, 'recall_S': 0.6492805755395683, 'f1_S': 0.29218939700526103, 'precision_V': 0.8061674008810573, 'recall_V': 0.8846685082872928, 'f1_V': 0.8435956536055318, 'precision_F': 0.2358974358974359, 'recall_F': 0.8518518518518519, 'f1_F': 0.36947791164658633, 'precision_Q': 0.9314903846153846, 'recall_Q': 0.9639303482587065, 'f1_Q': 0.9474327628361858, 'loss': 0.8923975126564274}, 205.19461434300047)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 26]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (26, 0.9025467950772449, {'accuracy': 0.9186004019733236, 'macro_f1': 0.7102771554212393, 'weighted_f1': 0.9301191327381099, 'precision_N': 0.9794791303336822, 'recall_N': 0.9299591566398058, 'f1_N': 0.9540770101925254, 'precision_S': 0.4067796610169492, 'recall_S': 0.60431654676259, 'f1_S': 0.48625180897250364, 'precision_V': 0.8476912474155754, 'recall_V': 0.8494475138121547, 'f1_V': 0.8485684718868576, 'precision_F': 0.1904127829560586, 'recall_F': 0.8827160493827161, 'f1_F': 0.3132530120481928, 'precision_Q': 0.9338146811070999, 'recall_Q': 0.9651741293532339, 'f1_Q': 0.9492354740061162, 'loss': 0.9025467950772449}, 211.4458564610004)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 27]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (27, 0.912464352044, {'accuracy': 0.8980449479261831, 'macro_f1': 0.6878120210525646, 'weighted_f1': 0.9141891753666519, 'precision_N': 0.981891469137288, 'recall_N': 0.9008168672038857, 'f1_N': 0.939608520437536, 'precision_S': 0.2708978328173375, 'recall_S': 0.6294964028776978, 'f1_S': 0.3787878787878788, 'precision_V': 0.7751196172248804, 'recall_V': 0.8950276243093923, 'f1_V': 0.8307692307692308, 'precision_F': 0.21753246753246752, 'recall_F': 0.8271604938271605, 'f1_F': 0.3444730077120823, 'precision_Q': 0.9224852071005917, 'recall_Q': 0.9695273631840796, 'f1_Q': 0.9454214675560946, 'loss': 0.912464352044}, 217.8097998000003)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 28]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (28, 0.9462604427084983, {'accuracy': 0.8953042207198977, 'macro_f1': 0.700719418372538, 'weighted_f1': 0.913114800525265, 'precision_N': 0.9811662441144513, 'recall_N': 0.8971188872944034, 'f1_N': 0.9372621381616884, 'precision_S': 0.22895408163265307, 'recall_S': 0.64568345323741, 'f1_S': 0.3380414312617702, 'precision_V': 0.8288113695090439, 'recall_V': 0.886049723756906, 'f1_V': 0.8564753004005341, 'precision_F': 0.28775510204081634, 'recall_F': 0.8703703703703703, 'f1_F': 0.4325153374233129, 'precision_Q': 0.9087209302325582, 'recall_Q': 0.9720149253731343, 'f1_Q': 0.9393028846153846, 'loss': 0.9462604427084983}, 224.39348524400066)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 29]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (29, 0.9761099251796825, {'accuracy': 0.9073634204275535, 'macro_f1': 0.6955721627334878, 'weighted_f1': 0.9204238068168857, 'precision_N': 0.9825343076100517, 'recall_N': 0.9128491003422011, 'f1_N': 0.9464106892506652, 'precision_S': 0.3817762399077278, 'recall_S': 0.5953237410071942, 'f1_S': 0.4652143359100492, 'precision_V': 0.7508710801393729, 'recall_V': 0.8929558011049724, 'f1_V': 0.8157728706624605, 'precision_F': 0.1875, 'recall_F': 0.8888888888888888, 'f1_F': 0.3096774193548387, 'precision_Q': 0.9148061104582844, 'recall_Q': 0.9682835820895522, 'f1_Q': 0.9407854984894259, 'loss': 0.9761099251796825}, 231.00724581400027)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 30]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (30, 0.9859134004143844, {'accuracy': 0.89955234788964, 'macro_f1': 0.70167957505744, 'weighted_f1': 0.9170423530844919, 'precision_N': 0.9786498091603053, 'recall_N': 0.9057291091731979, 'f1_N': 0.9407785358023276, 'precision_S': 0.2297383535417996, 'recall_S': 0.6474820143884892, 'f1_S': 0.3391427225624117, 'precision_V': 0.8892908827785818, 'recall_V': 0.8487569060773481, 'f1_V': 0.8685512367491166, 'precision_F': 0.2796610169491525, 'recall_F': 0.8148148148148148, 'f1_F': 0.416403785488959, 'precision_Q': 0.917204932472108, 'recall_Q': 0.9713930348258707, 'f1_Q': 0.9435215946843853, 'loss': 0.9859134004143844}, 241.02453573000003)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 31]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (31, 0.8839933044099648, {'accuracy': 0.8615932760825873, 'macro_f1': 0.6770880951038702, 'weighted_f1': 0.8934894042682995, 'precision_N': 0.9803129732458354, 'recall_N': 0.8574897891599514, 'f1_N': 0.9147971500912677, 'precision_S': 0.16003351487222456, 'recall_S': 0.6870503597122302, 'f1_S': 0.25959904858987426, 'precision_V': 0.8892086330935252, 'recall_V': 0.8535911602209945, 'f1_V': 0.8710359408033826, 'precision_F': 0.25678119349005424, 'recall_F': 0.8765432098765432, 'f1_F': 0.3972027972027972, 'precision_Q': 0.9136522753792299, 'recall_Q': 0.9738805970149254, 'f1_Q': 0.9428055388320289, 'loss': 0.8839933044099648}, 247.5319592730002)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 32]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (32, 1.0324315474200252, {'accuracy': 0.9274620866069797, 'macro_f1': 0.7326521626792883, 'weighted_f1': 0.9356222098875905, 'precision_N': 0.9796270718232044, 'recall_N': 0.939507671928469, 'f1_N': 0.959148025018313, 'precision_S': 0.37472283813747226, 'recall_S': 0.6079136690647482, 'f1_S': 0.46364883401920437, 'precision_V': 0.8998538011695907, 'recall_V': 0.8501381215469613, 'f1_V': 0.8742897727272727, 'precision_F': 0.279383429672447, 'recall_F': 0.8950617283950617, 'f1_F': 0.42584434654919234, 'precision_Q': 0.9079328314997105, 'recall_Q': 0.9751243781094527, 'f1_Q': 0.9403298350824588, 'loss': 1.0324315474200252}, 253.98320654300005)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 33]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (33, 1.0744530189703339, {'accuracy': 0.9182806504659237, 'macro_f1': 0.714586603235416, 'weighted_f1': 0.9278299044202127, 'precision_N': 0.9817650496785506, 'recall_N': 0.9271442764101998, 'f1_N': 0.9536732144884751, 'precision_S': 0.4696755994358251, 'recall_S': 0.5989208633093526, 'f1_S': 0.5264822134387351, 'precision_V': 0.8597097442985487, 'recall_V': 0.8591160220994475, 'f1_V': 0.859412780656304, 'precision_F': 0.20709219858156028, 'recall_F': 0.9012345679012346, 'f1_F': 0.33679354094579006, 'precision_Q': 0.8235294117647058, 'recall_Q': 0.9838308457711443, 'f1_Q': 0.8965712666477755, 'loss': 1.0744530189703339}, 260.6476311530005)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 34]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (34, 1.0153202732046538, {'accuracy': 0.9232596382240088, 'macro_f1': 0.72836212290868, 'weighted_f1': 0.9309971519722977, 'precision_N': 0.9810751190061535, 'recall_N': 0.9327740368694116, 'f1_N': 0.9563150746944319, 'precision_S': 0.3717391304347826, 'recall_S': 0.6151079136690647, 'f1_S': 0.4634146341463415, 'precision_V': 0.8692946058091287, 'recall_V': 0.8680939226519337, 'f1_V': 0.8686938493434693, 'precision_F': 0.29933481152993346, 'recall_F': 0.8333333333333334, 'f1_F': 0.44045676998368677, 'precision_Q': 0.8534342888047594, 'recall_Q': 0.9813432835820896, 'f1_Q': 0.91293028637547, 'loss': 1.0153202732046538}, 266.98740779499985)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 35]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+    Q |      36       0      36       3    1533
+
+  >> New best model! Macro-F1: 0.6608
+  [Aggregated] Train Loss: 0.4926, Train Acc: 0.8319
+
+============================================================
+ [Server] Round 16 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8607
+  Macro F1:    0.6709
+  Weighted F1: 0.8893
+  Per-class F1: N=0.916  S=0.242  V=0.828  F=0.457  Q=0.911  
+  >> New best model! Macro-F1: 0.6709
+  [Aggregated] Train Loss: 0.4322, Train Acc: 0.8383
+
+============================================================
+ [Server] Round 17 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8661
+  Macro F1:    0.6690
+  Weighted F1: 0.8913
+  Per-class F1: N=0.919  S=0.267  V=0.814  F=0.438  Q=0.907  
+  [Aggregated] Train Loss: 0.3851, Train Acc: 0.8634
+
+============================================================
+ [Server] Round 18 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9015
+  Macro F1:    0.6885
+  Weighted F1: 0.9130
+  Per-class F1: N=0.943  S=0.446  V=0.816  F=0.363  Q=0.875  
+  >> New best model! Macro-F1: 0.6885
+  [Aggregated] Train Loss: 0.3262, Train Acc: 0.8849
+
+============================================================
+ [Server] Round 19 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8052
+  Macro F1:    0.6390
+  Weighted F1: 0.8534
+  Per-class F1: N=0.874  S=0.194  V=0.803  F=0.384  Q=0.939  
+  [Aggregated] Train Loss: 0.3249, Train Acc: 0.8849
+
+============================================================
+ [Server] Round 20 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8862
+  Macro F1:    0.6731
+  Weighted F1: 0.9087
+  Per-class F1: N=0.935  S=0.505  V=0.767  F=0.203  Q=0.955  
+  Confusion Matrix:
+              N       S       V       F       Q
+     ------------------------------------------
+    N |   16152     394     498    1031      43
+    S |     192     322      19      22       1
+    V |      64       2    1260     115       7
+    F |       4       0       7     151       0
+    Q |      34       0      54       4    1516
+
+  [Aggregated] Train Loss: 0.4581, Train Acc: 0.8364
+
+============================================================
+ [Server] Round 21 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8451
+  Macro F1:    0.6307
+  Weighted F1: 0.8784
+  Per-class F1: N=0.905  S=0.280  V=0.817  F=0.246  Q=0.907  
+  [Aggregated] Train Loss: 0.3540, Train Acc: 0.8893
+
+============================================================
+ [Server] Round 22 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8432
+  Macro F1:    0.6438
+  Weighted F1: 0.8727
+  Per-class F1: N=0.902  S=0.261  V=0.774  F=0.387  Q=0.895  
+  [Aggregated] Train Loss: 0.2958, Train Acc: 0.8911
+
+============================================================
+ [Server] Round 23 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8134
+  Macro F1:    0.6485
+  Weighted F1: 0.8608
+  Per-class F1: N=0.880  S=0.201  V=0.845  F=0.379  Q=0.938  
+  [Aggregated] Train Loss: 0.4397, Train Acc: 0.8426
+
+============================================================
+ [Server] Round 24 - Global Model Evaluation
+============================================================
+  Accuracy:    0.7236
+  Macro F1:    0.5609
+  Weighted F1: 0.7943
+  Per-class F1: N=0.819  S=0.155  V=0.726  F=0.250  Q=0.854  
+  [Aggregated] Train Loss: 0.3241, Train Acc: 0.8971
+
+============================================================
+ [Server] Round 25 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8753
+  Macro F1:    0.6754
+  Weighted F1: 0.9006
+  Per-class F1: N=0.924  S=0.292  V=0.844  F=0.369  Q=0.947  
+  Confusion Matrix:
+              N       S       V       F       Q
+     ------------------------------------------
+    N |   15833    1548     270     372      95
+    S |     171     361      11      11       2
+    V |      83       6    1281      61      17
+    F |      12       0      12     138       0
+    Q |      40       0      15       3    1550
+
+  [Aggregated] Train Loss: 0.3049, Train Acc: 0.8989
+
+============================================================
+ [Server] Round 26 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9186
+  Macro F1:    0.7103
+  Weighted F1: 0.9301
+  Per-class F1: N=0.954  S=0.486  V=0.849  F=0.313  Q=0.949  
+  >> New best model! Macro-F1: 0.7103
+  [Aggregated] Train Loss: 0.2777, Train Acc: 0.9002
+
+============================================================
+ [Server] Round 27 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8980
+  Macro F1:    0.6878
+  Weighted F1: 0.9142
+  Per-class F1: N=0.940  S=0.379  V=0.831  F=0.344  Q=0.945  
+  [Aggregated] Train Loss: 0.2477, Train Acc: 0.9065
+
+============================================================
+ [Server] Round 28 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8953
+  Macro F1:    0.7007
+  Weighted F1: 0.9131
+  Per-class F1: N=0.937  S=0.338  V=0.856  F=0.433  Q=0.939  
+  [Aggregated] Train Loss: 0.3023, Train Acc: 0.8930
+
+============================================================
+ [Server] Round 29 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9074
+  Macro F1:    0.6956
+  Weighted F1: 0.9204
+  Per-class F1: N=0.946  S=0.465  V=0.816  F=0.310  Q=0.941  
+  [Aggregated] Train Loss: 0.2157, Train Acc: 0.9160
+
+============================================================
+ [Server] Round 30 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8996
+  Macro F1:    0.7017
+  Weighted F1: 0.9170
+  Per-class F1: N=0.941  S=0.339  V=0.869  F=0.416  Q=0.944  
+  Confusion Matrix:
+              N       S       V       F       Q
+     ------------------------------------------
+    N |   16410    1200     124     269     115
+    S |     179     360       8       7       2
+    V |     125       7    1229      63      24
+    F |      18       0      12     132       0
+    Q |      36       0       9       1    1562
+
+  [Aggregated] Train Loss: 0.2744, Train Acc: 0.9059
+
+============================================================
+ [Server] Round 31 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8616
+  Macro F1:    0.6771
+  Weighted F1: 0.8935
+  Per-class F1: N=0.915  S=0.260  V=0.871  F=0.397  Q=0.943  
+  [Aggregated] Train Loss: 0.2059, Train Acc: 0.9226
+
+============================================================
+ [Server] Round 32 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9275
+  Macro F1:    0.7327
+  Weighted F1: 0.9356
+  Per-class F1: N=0.959  S=0.464  V=0.874  F=0.426  Q=0.940  
+  >> New best model! Macro-F1: 0.7327
+  [Aggregated] Train Loss: 0.1924, Train Acc: 0.9254
+
+============================================================
+ [Server] Round 33 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9183
+  Macro F1:    0.7146
+  Weighted F1: 0.9278
+  Per-class F1: N=0.954  S=0.526  V=0.859  F=0.337  Q=0.897  
+  [Aggregated] Train Loss: 0.1915, Train Acc: 0.9257
+
+============================================================
+ [Server] Round 34 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9233
+  Macro F1:    0.7284
+  Weighted F1: 0.9310
+  Per-class F1: N=0.956  S=0.463  V=0.869  F=0.440  Q=0.913  
+  [Aggregated] Train Loss: 0.2411, Train Acc: 0.9214
+
+============================================================
+ [Server] Round 35 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9052
+[92mINFO [0m:      fit progress: (35, 1.0199889130630866, {'accuracy': 0.9051708386625251, 'macro_f1': 0.7228207307154049, 'weighted_f1': 0.9213203755612076, 'precision_N': 0.9775453524788749, 'recall_N': 0.9130698752621702, 'f1_N': 0.9442082132359236, 'precision_S': 0.22596754057428214, 'recall_S': 0.6510791366906474, 'f1_S': 0.33549582947173306, 'precision_V': 0.9014084507042254, 'recall_V': 0.8397790055248618, 'f1_V': 0.8695030389703253, 'precision_F': 0.3760932944606414, 'recall_F': 0.7962962962962963, 'f1_F': 0.5108910891089109, 'precision_Q': 0.9349253731343283, 'recall_Q': 0.9738805970149254, 'f1_Q': 0.954005482790131, 'loss': 1.0199889130630866}, 280.31051265600036)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 36]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (36, 1.0440759213505832, {'accuracy': 0.926411474511237, 'macro_f1': 0.7264177222133817, 'weighted_f1': 0.935230555074531, 'precision_N': 0.9807792207792208, 'recall_N': 0.9378518600287007, 'f1_N': 0.9588353130378354, 'precision_S': 0.43316195372750643, 'recall_S': 0.6061151079136691, 'f1_S': 0.5052473763118441, 'precision_V': 0.8696264975334743, 'recall_V': 0.8522099447513812, 'f1_V': 0.8608301360306941, 'precision_F': 0.22826086956521738, 'recall_F': 0.9074074074074074, 'f1_F': 0.36476426799007444, 'precision_Q': 0.910196987253766, 'recall_Q': 0.9769900497512438, 'f1_Q': 0.9424115176964607, 'loss': 1.0440759213505832}, 288.7490241840005)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 37]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (37, 1.2590745203998062, {'accuracy': 0.9276448017540654, 'macro_f1': 0.7306336290979861, 'weighted_f1': 0.9401331416030968, 'precision_N': 0.9798553719008265, 'recall_N': 0.9423225521580748, 'f1_N': 0.9607225254628327, 'precision_S': 0.6710526315789473, 'recall_S': 0.5503597122302158, 'f1_S': 0.6047430830039525, 'precision_V': 0.8891336270190896, 'recall_V': 0.8363259668508287, 'f1_V': 0.8619217081850534, 'precision_F': 0.15262636273538158, 'recall_F': 0.9506172839506173, 'f1_F': 0.2630230572160547, 'precision_Q': 0.9530773918342474, 'recall_Q': 0.972636815920398, 'f1_Q': 0.9627577716220376, 'loss': 1.2590745203998062}, 297.7623837410001)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 38]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (38, 1.0469634717499823, {'accuracy': 0.9200621231500091, 'macro_f1': 0.7149447754052927, 'weighted_f1': 0.9301476386991213, 'precision_N': 0.9826569343065693, 'recall_N': 0.928800088309968, 'f1_N': 0.9549697812331527, 'precision_S': 0.4075425790754258, 'recall_S': 0.6025179856115108, 'f1_S': 0.4862119013062409, 'precision_V': 0.8562628336755647, 'recall_V': 0.863950276243094, 'f1_V': 0.860089377793056, 'precision_F': 0.21577380952380953, 'recall_F': 0.8950617283950617, 'f1_F': 0.34772182254196643, 'precision_Q': 0.8736203090507726, 'recall_Q': 0.9844527363184079, 'f1_Q': 0.9257309941520467, 'loss': 1.0469634717499823}, 306.1247756170005)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 39]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (39, 1.0238297393049216, {'accuracy': 0.9101041476338388, 'macro_f1': 0.7009546376039406, 'weighted_f1': 0.9253682289124909, 'precision_N': 0.9807295656785904, 'recall_N': 0.9185340545314052, 'f1_N': 0.9486134465756548, 'precision_S': 0.3167420814479638, 'recall_S': 0.6294964028776978, 'f1_S': 0.4214328717639976, 'precision_V': 0.9043348281016442, 'recall_V': 0.835635359116022, 'f1_V': 0.8686288585786073, 'precision_F': 0.19096774193548388, 'recall_F': 0.9135802469135802, 'f1_F': 0.31590181430096054, 'precision_Q': 0.92316715542522, 'recall_Q': 0.9788557213930348, 'f1_Q': 0.950196196800483, 'loss': 1.0238297393049216}, 314.12427701600063)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 40]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (40, 1.0099768314338546, {'accuracy': 0.8725561849077289, 'macro_f1': 0.6760700941972004, 'weighted_f1': 0.9009235204724911, 'precision_N': 0.9801722535473077, 'recall_N': 0.8731096147477646, 'f1_N': 0.9235484718451703, 'precision_S': 0.18098455598455598, 'recall_S': 0.6744604316546763, 'f1_S': 0.2853881278538813, 'precision_V': 0.9090909090909091, 'recall_V': 0.8218232044198895, 'f1_V': 0.8632571635836054, 'precision_F': 0.2242152466367713, 'recall_F': 0.9259259259259259, 'f1_F': 0.36101083032490977, 'precision_Q': 0.920728126834997, 'recall_Q': 0.9751243781094527, 'f1_Q': 0.9471458773784355, 'loss': 1.0099768314338546}, 325.78290296400064)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 41]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (41, 1.026181080601404, {'accuracy': 0.908825141604239, 'macro_f1': 0.6991005085994868, 'weighted_f1': 0.9240994833927741, 'precision_N': 0.9818934911242604, 'recall_N': 0.9158847554917762, 'f1_N': 0.9477411616882746, 'precision_S': 0.3378640776699029, 'recall_S': 0.6258992805755396, 'f1_S': 0.43883984867591425, 'precision_V': 0.8929351784413693, 'recall_V': 0.8466850828729282, 'f1_V': 0.869195320808224, 'precision_F': 0.18050541516245489, 'recall_F': 0.9259259259259259, 'f1_F': 0.3021148036253776, 'precision_Q': 0.8976109215017065, 'recall_Q': 0.9813432835820896, 'f1_Q': 0.9376114081996435, 'loss': 1.026181080601404}, 331.79810146599993)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 42]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (42, 1.080440847712402, {'accuracy': 0.9217979170473232, 'macro_f1': 0.7245627637976726, 'weighted_f1': 0.9314669304430174, 'precision_N': 0.9804776015339027, 'recall_N': 0.9313941936196048, 'f1_N': 0.9553058393953976, 'precision_S': 0.3497983870967742, 'recall_S': 0.6241007194244604, 'f1_S': 0.4483204134366925, 'precision_V': 0.8897694524495677, 'recall_V': 0.8529005524861878, 'f1_V': 0.8709449929478138, 'precision_F': 0.26765799256505574, 'recall_F': 0.8888888888888888, 'f1_F': 0.4114285714285714, 'precision_Q': 0.89563244469654, 'recall_Q': 0.9819651741293532, 'f1_Q': 0.9368140017798873, 'loss': 1.080440847712402}, 339.09825198100043)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 43]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (43, 1.037265368680147, {'accuracy': 0.9193312625616663, 'macro_f1': 0.7151026721611193, 'weighted_f1': 0.9308483027832822, 'precision_N': 0.9822336508678627, 'recall_N': 0.9276410199801303, 'f1_N': 0.954157086491243, 'precision_S': 0.39204545454545453, 'recall_S': 0.6205035971223022, 'f1_S': 0.4805013927576602, 'precision_V': 0.85, 'recall_V': 0.8687845303867403, 'f1_V': 0.8592896174863388, 'precision_F': 0.20388349514563106, 'recall_F': 0.9074074074074074, 'f1_F': 0.332955832389581, 'precision_Q': 0.9229411764705883, 'recall_Q': 0.9757462686567164, 'f1_Q': 0.9486094316807738, 'loss': 1.037265368680147}, 345.6052246140007)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 44]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (44, 1.0796212671189243, {'accuracy': 0.9257719714964371, 'macro_f1': 0.7264796570009746, 'weighted_f1': 0.9348974691151818, 'precision_N': 0.9811386253182134, 'recall_N': 0.9359752732089635, 'f1_N': 0.9580249703406587, 'precision_S': 0.42625, 'recall_S': 0.6133093525179856, 'f1_S': 0.5029498525073747, 'precision_V': 0.8941684665226782, 'recall_V': 0.8577348066298343, 'f1_V': 0.8755727881565033, 'precision_F': 0.22565687789799072, 'recall_F': 0.9012345679012346, 'f1_F': 0.36093943139678614, 'precision_Q': 0.891647855530474, 'recall_Q': 0.9825870646766169, 'f1_Q': 0.9349112426035503, 'loss': 1.0796212671189243}, 352.64816620700003)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 45]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (45, 1.1454545325121144, {'accuracy': 0.9244016078932944, 'macro_f1': 0.7214048205142157, 'weighted_f1': 0.9346655828683356, 'precision_N': 0.9794729862192239, 'recall_N': 0.9375758913787394, 'f1_N': 0.9580666083866783, 'precision_S': 0.4077669902912621, 'recall_S': 0.60431654676259, 'f1_S': 0.48695652173913045, 'precision_V': 0.9321766561514195, 'recall_V': 0.8162983425414365, 'f1_V': 0.8703976435935199, 'precision_F': 0.213986013986014, 'recall_F': 0.9444444444444444, 'f1_F': 0.34891676168757124, 'precision_Q': 0.9064293915040184, 'recall_Q': 0.9819651741293532, 'f1_Q': 0.9426865671641791, 'loss': 1.1454545325121144}, 362.72342032800043)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 46]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (46, 1.0159835442588827, {'accuracy': 0.88703636031427, 'macro_f1': 0.6806375235949474, 'weighted_f1': 0.9105926262253106, 'precision_N': 0.980784432958346, 'recall_N': 0.8902196710453693, 'f1_N': 0.9333101871943986, 'precision_S': 0.2195416164053076, 'recall_S': 0.6546762589928058, 'f1_S': 0.3288166214995483, 'precision_V': 0.9029126213592233, 'recall_V': 0.8349447513812155, 'f1_V': 0.8675995694294941, 'precision_F': 0.1932555123216602, 'recall_F': 0.9197530864197531, 'f1_F': 0.31939978563772775, 'precision_Q': 0.9338892197736748, 'recall_Q': 0.9751243781094527, 'f1_Q': 0.9540614542135686, 'loss': 1.0159835442588827}, 369.2210793180002)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 47]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (47, 1.0318376177124937, {'accuracy': 0.9041202265667824, 'macro_f1': 0.6931186227616679, 'weighted_f1': 0.920268971302713, 'precision_N': 0.9831631739208311, 'recall_N': 0.9088751517827575, 'f1_N': 0.9445607594573666, 'precision_S': 0.3165137614678899, 'recall_S': 0.6205035971223022, 'f1_S': 0.41919805589307413, 'precision_V': 0.8592032967032966, 'recall_V': 0.863950276243094, 'f1_V': 0.8615702479338843, 'precision_F': 0.18280871670702178, 'recall_F': 0.9320987654320988, 'f1_F': 0.305668016194332, 'precision_Q': 0.8915866741953699, 'recall_Q': 0.9819651741293532, 'f1_Q': 0.9345960343296833, 'loss': 1.0318376177124937}, 375.9236843380004)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 48]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (48, 1.0359808731808398, {'accuracy': 0.9208386625251234, 'macro_f1': 0.7155396431925448, 'weighted_f1': 0.9338043699484542, 'precision_N': 0.9827515879028028, 'recall_N': 0.9308422563196821, 'f1_N': 0.956092859774937, 'precision_S': 0.4409448818897638, 'recall_S': 0.60431654676259, 'f1_S': 0.5098634294385432, 'precision_V': 0.8824372759856631, 'recall_V': 0.8501381215469613, 'f1_V': 0.8659866338374956, 'precision_F': 0.17194570135746606, 'recall_F': 0.9382716049382716, 'f1_F': 0.29063097514340347, 'precision_Q': 0.9319526627218935, 'recall_Q': 0.9794776119402985, 'f1_Q': 0.9551243177683445, 'loss': 1.0359808731808398}, 382.40115622900066)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 49]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (49, 1.138317157824065, {'accuracy': 0.9204275534441805, 'macro_f1': 0.7139857550969966, 'weighted_f1': 0.9336462586271858, 'precision_N': 0.9810696242959178, 'recall_N': 0.9324980682194502, 'f1_N': 0.9561674071139534, 'precision_S': 0.4218362282878412, 'recall_S': 0.6115107913669064, 'f1_S': 0.49926578560939794, 'precision_V': 0.9286274509803921, 'recall_V': 0.8176795580110497, 'f1_V': 0.8696290855673889, 'precision_F': 0.17307692307692307, 'recall_F': 0.9444444444444444, 'f1_F': 0.2925430210325048, 'precision_Q': 0.9249706916764361, 'recall_Q': 0.9813432835820896, 'f1_Q': 0.9523234761617381, 'loss': 1.138317157824065}, 388.8494099180007)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 50]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (50, 1.1018823346956714, {'accuracy': 0.9149004202448383, 'macro_f1': 0.7075060005617824, 'weighted_f1': 0.9279391310462308, 'precision_N': 0.982442748091603, 'recall_N': 0.9234462965007175, 'f1_N': 0.9520314100375554, 'precision_S': 0.43405889884763127, 'recall_S': 0.6097122302158273, 'f1_S': 0.5071054599850411, 'precision_V': 0.8668555240793201, 'recall_V': 0.8453038674033149, 'f1_V': 0.855944055944056, 'precision_F': 0.17276887871853547, 'recall_F': 0.9320987654320988, 'f1_F': 0.2915057915057915, 'precision_Q': 0.8824512534818941, 'recall_Q': 0.9850746268656716, 'f1_Q': 0.9309432853364679, 'loss': 1.1018823346956714}, 398.78869822600063)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 50 round(s) in 398.91s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 2.8523010525460095
+[92mINFO [0m:      		round 2: 1.5509316327129203
+[92mINFO [0m:      		round 3: 0.9382851591715984
+[92mINFO [0m:      		round 4: 0.9081439155191345
+[92mINFO [0m:      		round 5: 1.0090242199090094
+[92mINFO [0m:      		round 6: 0.7253886373889563
+[92mINFO [0m:      		round 7: 0.7866133649496768
+[92mINFO [0m:      		round 8: 0.9167524723742606
+[92mINFO [0m:      		round 9: 0.6764556309946456
+[92mINFO [0m:      		round 10: 0.7357726685387304
+[92mINFO [0m:      		round 11: 0.6454548641602457
+[92mINFO [0m:      		round 12: 0.684099285985696
+[92mINFO [0m:      		round 13: 0.6355298252434477
+[92mINFO [0m:      		round 14: 0.6365913475957677
+[92mINFO [0m:      		round 15: 0.700013286127718
+[92mINFO [0m:      		round 16: 0.7798858610801924
+[92mINFO [0m:      		round 17: 0.6815389002573218
+[92mINFO [0m:      		round 18: 0.6661189196228852
+[92mINFO [0m:      		round 19: 0.6686893736500693
+[92mINFO [0m:      		round 20: 0.6374204363289666
+[92mINFO [0m:      		round 21: 0.6478088554096015
+[92mINFO [0m:      		round 22: 0.5536790978766161
+[92mINFO [0m:      		round 23: 0.6451878852486999
+[92mINFO [0m:      		round 24: 0.893731547618663
+[92mINFO [0m:      		round 25: 0.6320473417785346
+[92mINFO [0m:      		round 26: 0.6368190312230237
+[92mINFO [0m:      		round 27: 0.608132497786699
+[92mINFO [0m:      		round 28: 0.6710389746063825
+[92mINFO [0m:      		round 29: 0.5927798559041805
+[92mINFO [0m:      		round 30: 0.7988886202844294
+[92mINFO [0m:      		round 31: 0.7543034686521909
+[92mINFO [0m:      		round 32: 0.7936515405240199
+[92mINFO [0m:      		round 33: 0.7366055118791702
+[92mINFO [0m:      		round 34: 0.7345836041545765
+[92mINFO [0m:      		round 35: 0.7941773691084175
+[92mINFO [0m:      		round 36: 0.7527242910590156
+[92mINFO [0m:      		round 37: 0.896380585063164
+[92mINFO [0m:      		round 38: 0.7249454777610936
+[92mINFO [0m:      		round 39: 0.8501965966921029
+[92mINFO [0m:      		round 40: 0.8611530102101781
+[92mINFO [0m:      		round 41: 0.7979550217960867
+[92mINFO [0m:      		round 42: 0.8472999847543615
+[92mINFO [0m:      		round 43: 0.7702599786521298
+[92mINFO [0m:      		round 44: 0.8549654901221831
+[92mINFO [0m:      		round 45: 1.0408632902835013
+[92mINFO [0m:      		round 46: 0.8639719299850712
+[92mINFO [0m:      		round 47: 0.7932419715435057
+[92mINFO [0m:      		round 48: 0.8107467172070771
+[92mINFO [0m:      		round 49: 1.0327222893150052
+[92mINFO [0m:      		round 50: 0.8767577458605834
+[92mINFO [0m:      	History (loss, centralized):
+[92mINFO [0m:      		round 0: 4.300421768451944
+[92mINFO [0m:      		round 1: 4.019835621091318
+[92mINFO [0m:      		round 2: 2.436333947309776
+[92mINFO [0m:      		round 3: 1.7513186203895441
+[92mINFO [0m:      		round 4: 1.5960763322790819
+[92mINFO [0m:      		round 5: 1.8541972404333957
+[92mINFO [0m:      		round 6: 1.3313446229954382
+[92mINFO [0m:      		round 7: 1.2869608787727513
+[92mINFO [0m:      		round 8: 1.3516024155053876
+[92mINFO [0m:      		round 9: 1.2523554085966397
+[92mINFO [0m:      		round 10: 1.246224083997433
+[92mINFO [0m:      		round 11: 1.2286670488793259
+[92mINFO [0m:      		round 12: 1.212407409280359
+[92mINFO [0m:      		round 13: 1.0108281181675631
+[92mINFO [0m:      		round 14: 1.2206818231951704
+[92mINFO [0m:      		round 15: 1.0597791306997117
+[92mINFO [0m:      		round 16: 1.0989915511436268
+[92mINFO [0m:      		round 17: 1.0393412654105525
+[92mINFO [0m:      		round 18: 1.0356660795858528
+[92mINFO [0m:      		round 19: 1.0075766506732304
+[92mINFO [0m:      		round 20: 1.0616695599692756
+[92mINFO [0m:      		round 21: 0.927966430061935
+[92mINFO [0m:      		round 22: 1.0013930240736875
+[92mINFO [0m:      		round 23: 0.8951997498940985
+[92mINFO [0m:      		round 24: 1.0573417896589663
+[92mINFO [0m:      		round 25: 0.8923975126564274
+[92mINFO [0m:      		round 26: 0.9025467950772449
+[92mINFO [0m:      		round 27: 0.912464352044
+[92mINFO [0m:      		round 28: 0.9462604427084983
+[92mINFO [0m:      		round 29: 0.9761099251796825
+[92mINFO [0m:      		round 30: 0.9859134004143844
+[92mINFO [0m:      		round 31: 0.8839933044099648
+[92mINFO [0m:      		round 32: 1.0324315474200252
+[92mINFO [0m:      		round 33: 1.0744530189703339
+[92mINFO [0m:      		round 34: 1.0153202732046538
+[92mINFO [0m:      		round 35: 1.0199889130630866
+[92mINFO [0m:      		round 36: 1.0440759213505832
+[92mINFO [0m:      		round 37: 1.2590745203998062
+[92mINFO [0m:      		round 38: 1.0469634717499823
+[92mINFO [0m:      		round 39: 1.0238297393049216
+[92mINFO [0m:      		round 40: 1.0099768314338546
+[92mINFO [0m:      		round 41: 1.026181080601404
+[92mINFO [0m:      		round 42: 1.080440847712402
+[92mINFO [0m:      		round 43: 1.037265368680147
+[92mINFO [0m:      		round 44: 1.0796212671189243
+[92mINFO [0m:      		round 45: 1.1454545325121144
+[92mINFO [0m:      		round 46: 1.0159835442588827
+[92mINFO [0m:      		round 47: 1.0318376177124937
+[92mINFO [0m:      		round 48: 1.0359808731808398
+[92mINFO [0m:      		round 49: 1.138317157824065
+[92mINFO [0m:      		round 50: 1.1018823346956714
+[92mINFO [0m:      	History (metrics, distributed, fit):
+[92mINFO [0m:      	{'train_accuracy': [(1, 0.36578010976418796),
+[92mINFO [0m:      	                    (2, 0.48350521681442615),
+[92mINFO [0m:      	                    (3, 0.560762318316145),
+[92mINFO [0m:      	                    (4, 0.6049996984500332),
+[92mINFO [0m:      	                    (5, 0.6689886014112538),
+[92mINFO [0m:      	                    (6, 0.6527953681925095),
+[92mINFO [0m:      	                    (7, 0.6859357095470721),
+[92mINFO [0m:      	                    (8, 0.6879259393281467),
+[92mINFO [0m:      	                    (9, 0.7039683975634763),
+[92mINFO [0m:      	                    (10, 0.7386466437488692),
+[92mINFO [0m:      	                    (11, 0.7572522767022495),
+[92mINFO [0m:      	                    (12, 0.7810144140884145),
+[92mINFO [0m:      	                    (13, 0.7933478077317411),
+[92mINFO [0m:      	                    (14, 0.8170496351245401),
+[92mINFO [0m:      	                    (15, 0.8009770218925276),
+[92mINFO [0m:      	                    (16, 0.8318557384958688),
+[92mINFO [0m:      	                    (17, 0.8383390627827031),
+[92mINFO [0m:      	                    (18, 0.8633978650262348),
+[92mINFO [0m:      	                    (19, 0.8848983776611784),
+[92mINFO [0m:      	                    (20, 0.8848983776611785),
+[92mINFO [0m:      	                    (21, 0.8363789879983113),
+[92mINFO [0m:      	                    (22, 0.8892708521802063),
+[92mINFO [0m:      	                    (23, 0.8910801519811833),
+[92mINFO [0m:      	                    (24, 0.8425909173149991),
+[92mINFO [0m:      	                    (25, 0.8970508413244075),
+[92mINFO [0m:      	                    (26, 0.8989204511187505),
+[92mINFO [0m:      	                    (27, 0.9001869609794343),
+[92mINFO [0m:      	                    (28, 0.906459200289488),
+[92mINFO [0m:      	                    (29, 0.893040226765575),
+[92mINFO [0m:      	                    (30, 0.9159881792413004),
+[92mINFO [0m:      	                    (31, 0.9059465653458779),
+[92mINFO [0m:      	                    (32, 0.9225619685181835),
+[92mINFO [0m:      	                    (33, 0.9253965382063809),
+[92mINFO [0m:      	                    (34, 0.9257282431698932),
+[92mINFO [0m:      	                    (35, 0.9214462336409144),
+[92mINFO [0m:      	                    (36, 0.9301610276822869),
+[92mINFO [0m:      	                    (37, 0.9358603220553646),
+[92mINFO [0m:      	                    (38, 0.9328749773837525),
+[92mINFO [0m:      	                    (39, 0.9123997346360291),
+[92mINFO [0m:      	                    (40, 0.9145105844038357),
+[92mINFO [0m:      	                    (41, 0.9176768590555455),
+[92mINFO [0m:      	                    (42, 0.9206622037271576),
+[92mINFO [0m:      	                    (43, 0.9223810385380857),
+[92mINFO [0m:      	                    (44, 0.9283818828779927),
+[92mINFO [0m:      	                    (45, 0.927748627947651),
+[92mINFO [0m:      	                    (46, 0.9280501779144804),
+[92mINFO [0m:      	                    (47, 0.9207526687172064),
+[92mINFO [0m:      	                    (48, 0.9286231228514565),
+[92mINFO [0m:      	                    (49, 0.9310355225860925),
+[92mINFO [0m:      	                    (50, 0.9317893975031663)],
+[92mINFO [0m:      	 'train_loss': [(1, 2.502324866674093),
+[92mINFO [0m:      	                (2, 1.881394415199631),
+[92mINFO [0m:      	                (3, 1.2883288547208835),
+[92mINFO [0m:      	                (4, 1.075950940685489),
+[92mINFO [0m:      	                (5, 0.9182543287924421),
+[92mINFO [0m:      	                (6, 0.886713660088302),
+[92mINFO [0m:      	                (7, 0.7998925115083888),
+[92mINFO [0m:      	                (8, 0.7467770780128951),
+[92mINFO [0m:      	                (9, 0.7463126330911722),
+[92mINFO [0m:      	                (10, 0.6890913266638033),
+[92mINFO [0m:      	                (11, 0.6016380456456818),
+[92mINFO [0m:      	                (12, 0.6676534754058706),
+[92mINFO [0m:      	                (13, 0.5238280177289841),
+[92mINFO [0m:      	                (14, 0.48781012664222434),
+[92mINFO [0m:      	                (15, 0.5424491951127394),
+[92mINFO [0m:      	                (16, 0.4925719507352685),
+[92mINFO [0m:      	                (17, 0.43221229553024043),
+[92mINFO [0m:      	                (18, 0.3850563071854289),
+[92mINFO [0m:      	                (19, 0.3262092118924302),
+[92mINFO [0m:      	                (20, 0.32491879656789124),
+[92mINFO [0m:      	                (21, 0.4580983888690617),
+[92mINFO [0m:      	                (22, 0.3539755048949691),
+[92mINFO [0m:      	                (23, 0.29580871236538825),
+[92mINFO [0m:      	                (24, 0.4397252405721843),
+[92mINFO [0m:      	                (25, 0.3241181959222341),
+[92mINFO [0m:      	                (26, 0.30489141296369093),
+[92mINFO [0m:      	                (27, 0.27767823223640437),
+[92mINFO [0m:      	                (28, 0.24767007672456356),
+[92mINFO [0m:      	                (29, 0.30228933081251924),
+[92mINFO [0m:      	                (30, 0.21574163778661046),
+[92mINFO [0m:      	                (31, 0.27441871691951036),
+[92mINFO [0m:      	                (32, 0.20593862884100425),
+[92mINFO [0m:      	                (33, 0.19244830765228738),
+[92mINFO [0m:      	                (34, 0.19151789692360718),
+[92mINFO [0m:      	                (35, 0.24105968518649615),
+[92mINFO [0m:      	                (36, 0.19243018784608906),
+[92mINFO [0m:      	                (37, 0.15674737988163534),
+[92mINFO [0m:      	                (38, 0.16829831318187363),
+[92mINFO [0m:      	                (39, 0.22817444999895886),
+[92mINFO [0m:      	                (40, 0.22687353464265286),
+[92mINFO [0m:      	                (41, 0.21795310615029712),
+[92mINFO [0m:      	                (42, 0.2062589907669624),
+[92mINFO [0m:      	                (43, 0.23670441681198656),
+[92mINFO [0m:      	                (44, 0.1823424870223229),
+[92mINFO [0m:      	                (45, 0.1656259614964431),
+[92mINFO [0m:      	                (46, 0.1813200216565238),
+[92mINFO [0m:      	                (47, 0.18944715858125893),
+[92mINFO [0m:      	                (48, 0.19148970634546375),
+[92mINFO [0m:      	                (49, 0.16012028098660425),
+[92mINFO [0m:      	                (50, 0.15395511922766733)]}
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'client_avg_accuracy': [(1, 0.17336228736880205),
+[92mINFO [0m:      	                         (2, 0.5646036916395223),
+[92mINFO [0m:      	                         (3, 0.6438653637350705),
+[92mINFO [0m:      	                         (4, 0.7871878393051032),
+[92mINFO [0m:      	                         (5, 0.6127397756062252),
+[92mINFO [0m:      	                         (6, 0.6786102062975027),
+[92mINFO [0m:      	                         (7, 0.6587043069127759),
+[92mINFO [0m:      	                         (8, 0.6702859211002533),
+[92mINFO [0m:      	                         (9, 0.8038364096996019),
+[92mINFO [0m:      	                         (10, 0.677162504524068),
+[92mINFO [0m:      	                         (11, 0.8313427433948607),
+[92mINFO [0m:      	                         (12, 0.7987694534925806),
+[92mINFO [0m:      	                         (13, 0.7998552298226566),
+[92mINFO [0m:      	                         (14, 0.8700687658342382),
+[92mINFO [0m:      	                         (15, 0.8885269634455302),
+[92mINFO [0m:      	                         (16, 0.8780311255881288),
+[92mINFO [0m:      	                         (17, 0.8885269634455302),
+[92mINFO [0m:      	                         (18, 0.916033297140789),
+[92mINFO [0m:      	                         (19, 0.8577633007600435),
+[92mINFO [0m:      	                         (20, 0.8939558450959102),
+[92mINFO [0m:      	                         (21, 0.8791169019182048),
+[92mINFO [0m:      	                         (22, 0.8783930510314875),
+[92mINFO [0m:      	                         (23, 0.8700687658342382),
+[92mINFO [0m:      	                         (24, 0.8284473398479913),
+[92mINFO [0m:      	                         (25, 0.8954035468693449),
+[92mINFO [0m:      	                         (26, 0.916033297140789),
+[92mINFO [0m:      	                         (27, 0.9084328628302569),
+[92mINFO [0m:      	                         (28, 0.9069851610568223),
+[92mINFO [0m:      	                         (29, 0.9106044154904089),
+[92mINFO [0m:      	                         (30, 0.9109663409337676),
+[92mINFO [0m:      	                         (31, 0.8935939196525515),
+[92mINFO [0m:      	                         (32, 0.9232718060079623),
+[92mINFO [0m:      	                         (33, 0.9276149113282663),
+[92mINFO [0m:      	                         (34, 0.926891060441549),
+[92mINFO [0m:      	                         (35, 0.9098805646036916),
+[92mINFO [0m:      	                         (36, 0.9272529858849077),
+[92mINFO [0m:      	                         (37, 0.9185667752442996),
+[92mINFO [0m:      	                         (38, 0.9272529858849077),
+[92mINFO [0m:      	                         (39, 0.9178429243575823),
+[92mINFO [0m:      	                         (40, 0.8968512486427795),
+[92mINFO [0m:      	                         (41, 0.9163952225841476),
+[92mINFO [0m:      	                         (42, 0.924719507781397),
+[92mINFO [0m:      	                         (43, 0.921462178791169),
+[92mINFO [0m:      	                         (44, 0.9272529858849077),
+[92mINFO [0m:      	                         (45, 0.927976836771625),
+[92mINFO [0m:      	                         (46, 0.9048136083966702),
+[92mINFO [0m:      	                         (47, 0.9167571480275063),
+[92mINFO [0m:      	                         (48, 0.9211002533478103),
+[92mINFO [0m:      	                         (49, 0.9232718060079623),
+[92mINFO [0m:      	                         (50, 0.922547955121245)],
+[92mINFO [0m:      	 'client_avg_macro_f1': [(1, 0.09719266314878984),
+[92mINFO [0m:      	                         (2, 0.3676554968409222),
+[92mINFO [0m:      	                         (3, 0.4389812261426638),
+[92mINFO [0m:      	                         (4, 0.4811872444261368),
+[92mINFO [0m:      	                         (5, 0.44696743971995334),
+[92mINFO [0m:      	                         (6, 0.49517231320601696),
+[92mINFO [0m:      	                         (7, 0.5100847784618037),
+[92mINFO [0m:      	                         (8, 0.5123748223986282),
+[92mINFO [0m:      	                         (9, 0.5418824764313019),
+[92mINFO [0m:      	                         (10, 0.5088944342066117),
+[92mINFO [0m:      	                         (11, 0.5634914737020997),
+[92mINFO [0m:      	                         (12, 0.5901566722195791),
+[92mINFO [0m:      	                         (13, 0.5895315365646189),
+[92mINFO [0m:      	                         (14, 0.6127365352328712),
+[92mINFO [0m:      	                         (15, 0.6280198635705706),
+[92mINFO [0m:      	                         (16, 0.6337477314745589),
+[92mINFO [0m:      	                         (17, 0.6473484756349156),
+[92mINFO [0m:      	                         (18, 0.6710199587504391),
+[92mINFO [0m:      	                         (19, 0.622148542596739),
+[92mINFO [0m:      	                         (20, 0.6273648886281477),
+[92mINFO [0m:      	                         (21, 0.6284687416207793),
+[92mINFO [0m:      	                         (22, 0.6655461266940973),
+[92mINFO [0m:      	                         (23, 0.6457245428969616),
+[92mINFO [0m:      	                         (24, 0.5906977009486227),
+[92mINFO [0m:      	                         (25, 0.6604116845745471),
+[92mINFO [0m:      	                         (26, 0.6735189980532803),
+[92mINFO [0m:      	                         (27, 0.660246488055276),
+[92mINFO [0m:      	                         (28, 0.6634284830551848),
+[92mINFO [0m:      	                         (29, 0.6545213134692903),
+[92mINFO [0m:      	                         (30, 0.6766623687913418),
+[92mINFO [0m:      	                         (31, 0.6663125671334719),
+[92mINFO [0m:      	                         (32, 0.6903582171217095),
+[92mINFO [0m:      	                         (33, 0.7014266909793001),
+[92mINFO [0m:      	                         (34, 0.703536494351469),
+[92mINFO [0m:      	                         (35, 0.6802565528986728),
+[92mINFO [0m:      	                         (36, 0.7008450739679618),
+[92mINFO [0m:      	                         (37, 0.7047305507145902),
+[92mINFO [0m:      	                         (38, 0.703741918479408),
+[92mINFO [0m:      	                         (39, 0.6797565714799719),
+[92mINFO [0m:      	                         (40, 0.6690441400276831),
+[92mINFO [0m:      	                         (41, 0.6879896650708787),
+[92mINFO [0m:      	                         (42, 0.6806970911536395),
+[92mINFO [0m:      	                         (43, 0.6836239236085337),
+[92mINFO [0m:      	                         (44, 0.6961534904993076),
+[92mINFO [0m:      	                         (45, 0.6994582255411671),
+[92mINFO [0m:      	                         (46, 0.6696619483730536),
+[92mINFO [0m:      	                         (47, 0.6755241998000773),
+[92mINFO [0m:      	                         (48, 0.6869946438833295),
+[92mINFO [0m:      	                         (49, 0.6860294795041054),
+[92mINFO [0m:      	                         (50, 0.6933737641664837)],
+[92mINFO [0m:      	 'client_avg_weighted_f1': [(1, 0.1713577649397878),
+[92mINFO [0m:      	                            (2, 0.5862812368661098),
+[92mINFO [0m:      	                            (3, 0.7191479859076202),
+[92mINFO [0m:      	                            (4, 0.8098154801351162),
+[92mINFO [0m:      	                            (5, 0.6619095033201179),
+[92mINFO [0m:      	                            (6, 0.7480965217114249),
+[92mINFO [0m:      	                            (7, 0.709122894699566),
+[92mINFO [0m:      	                            (8, 0.7161692730831272),
+[92mINFO [0m:      	                            (9, 0.8516467598774276),
+[92mINFO [0m:      	                            (10, 0.7292039757464189),
+[92mINFO [0m:      	                            (11, 0.8710090529619156),
+[92mINFO [0m:      	                            (12, 0.8478726079660831),
+[92mINFO [0m:      	                            (13, 0.8474503475734626),
+[92mINFO [0m:      	                            (14, 0.895704098660295),
+[92mINFO [0m:      	                            (15, 0.9045144907129545),
+[92mINFO [0m:      	                            (16, 0.9016819514145681),
+[92mINFO [0m:      	                            (17, 0.9090126712570566),
+[92mINFO [0m:      	                            (18, 0.9245309672811289),
+[92mINFO [0m:      	                            (19, 0.8919266260408755),
+[92mINFO [0m:      	                            (20, 0.9097923272983426),
+[92mINFO [0m:      	                            (21, 0.9013495580532781),
+[92mINFO [0m:      	                            (22, 0.9022921249809961),
+[92mINFO [0m:      	                            (23, 0.8999872131081456),
+[92mINFO [0m:      	                            (24, 0.8669229713784855),
+[92mINFO [0m:      	                            (25, 0.9165178063266158),
+[92mINFO [0m:      	                            (26, 0.9254409187568009),
+[92mINFO [0m:      	                            (27, 0.9232418567694087),
+[92mINFO [0m:      	                            (28, 0.9226863419876133),
+[92mINFO [0m:      	                            (29, 0.9221974729068029),
+[92mINFO [0m:      	                            (30, 0.9267597895149209),
+[92mINFO [0m:      	                            (31, 0.916137832954019),
+[92mINFO [0m:      	                            (32, 0.9325945788484655),
+[92mINFO [0m:      	                            (33, 0.9337737784908137),
+[92mINFO [0m:      	                            (34, 0.935241514173583),
+[92mINFO [0m:      	                            (35, 0.9262133161018773),
+[92mINFO [0m:      	                            (36, 0.9342661752607728),
+[92mINFO [0m:      	                            (37, 0.9258891328788333),
+[92mINFO [0m:      	                            (38, 0.9344452589297104),
+[92mINFO [0m:      	                            (39, 0.9293510915365957),
+[92mINFO [0m:      	                            (40, 0.9168694955056671),
+[92mINFO [0m:      	                            (41, 0.9268288847888385),
+[92mINFO [0m:      	                            (42, 0.9337625337986695),
+[92mINFO [0m:      	                            (43, 0.9297759392856799),
+[92mINFO [0m:      	                            (44, 0.9339307369495764),
+[92mINFO [0m:      	                            (45, 0.9353819876307773),
+[92mINFO [0m:      	                            (46, 0.9222023148616948),
+[92mINFO [0m:      	                            (47, 0.9274238693225153),
+[92mINFO [0m:      	                            (48, 0.9298638074204597),
+[92mINFO [0m:      	                            (49, 0.9316822754118868),
+[92mINFO [0m:      	                            (50, 0.9301758769457107)]}
+[92mINFO [0m:      	History (metrics, centralized):
+[92mINFO [0m:      	{'accuracy': [(0, 0.06614288324502102),
+[92mINFO [0m:      	              (1, 0.31659967111273524),
+[92mINFO [0m:      	              (2, 0.24520372738900054),
+[92mINFO [0m:      	              (3, 0.4616298191120044),
+[92mINFO [0m:      	              (4, 0.8086515622145076),
+[92mINFO [0m:      	              (5, 0.3223551982459346),
+[92mINFO [0m:      	              (6, 0.49479261830805776),
+[92mINFO [0m:      	              (7, 0.38836104513064135),
+[92mINFO [0m:      	              (8, 0.4035720811255253),
+[92mINFO [0m:      	              (9, 0.7310889822766308),
+[92mINFO [0m:      	              (10, 0.42266581399598024),
+[92mINFO [0m:      	              (11, 0.8065503380230221),
+[92mINFO [0m:      	              (12, 0.685364516718436),
+[92mINFO [0m:      	              (13, 0.6768682623789513),
+[92mINFO [0m:      	              (14, 0.8797277544308423),
+[92mINFO [0m:      	              (15, 0.8854376027772702),
+[92mINFO [0m:      	              (16, 0.8606797003471588),
+[92mINFO [0m:      	              (17, 0.8660697971861867),
+[92mINFO [0m:      	              (18, 0.9014708569340398),
+[92mINFO [0m:      	              (19, 0.8052256532066508),
+[92mINFO [0m:      	              (20, 0.8862141421523845),
+[92mINFO [0m:      	              (21, 0.8451489128448748),
+[92mINFO [0m:      	              (22, 0.8432304038004751),
+[92mINFO [0m:      	              (23, 0.8133564772519641),
+[92mINFO [0m:      	              (24, 0.7235976612461174),
+[92mINFO [0m:      	              (25, 0.8753425909007857),
+[92mINFO [0m:      	              (26, 0.9186004019733236),
+[92mINFO [0m:      	              (27, 0.8980449479261831),
+[92mINFO [0m:      	              (28, 0.8953042207198977),
+[92mINFO [0m:      	              (29, 0.9073634204275535),
+[92mINFO [0m:      	              (30, 0.89955234788964),
+[92mINFO [0m:      	              (31, 0.8615932760825873),
+[92mINFO [0m:      	              (32, 0.9274620866069797),
+[92mINFO [0m:      	              (33, 0.9182806504659237),
+[92mINFO [0m:      	              (34, 0.9232596382240088),
+[92mINFO [0m:      	              (35, 0.9051708386625251),
+[92mINFO [0m:      	              (36, 0.926411474511237),
+[92mINFO [0m:      	              (37, 0.9276448017540654),
+[92mINFO [0m:      	              (38, 0.9200621231500091),
+[92mINFO [0m:      	              (39, 0.9101041476338388),
+[92mINFO [0m:      	              (40, 0.8725561849077289),
+[92mINFO [0m:      	              (41, 0.908825141604239),
+[92mINFO [0m:      	              (42, 0.9217979170473232),
+[92mINFO [0m:      	              (43, 0.9193312625616663),
+[92mINFO [0m:      	              (44, 0.9257719714964371),
+[92mINFO [0m:      	              (45, 0.9244016078932944),
+[92mINFO [0m:      	              (46, 0.88703636031427),
+[92mINFO [0m:      	              (47, 0.9041202265667824),
+[92mINFO [0m:      	              (48, 0.9208386625251234),
+[92mINFO [0m:      	              (49, 0.9204275534441805),
+[92mINFO [0m:      	              (50, 0.9149004202448383)],
+[92mINFO [0m:      	 'f1_F': [(0, 0.0),
+[92mINFO [0m:      	          (1, 0.028417818740399385),
+[92mINFO [0m:      	          (2, 0.07327711544053504),
+[92mINFO [0m:      	          (3, 0.1875),
+[92mINFO [0m:      	          (4, 0.2296137339055794),
+[92mINFO [0m:      	          (5, 0.32085561497326204),
+[92mINFO [0m:      	          (6, 0.21114864864864866),
+[92mINFO [0m:      	          (7, 0.25403659849300325),
+[92mINFO [0m:      	          (8, 0.3121098626716604),
+[92mINFO [0m:      	          (9, 0.20137299771167047),
+[92mINFO [0m:      	          (10, 0.25874125874125875),
+[92mINFO [0m:      	          (11, 0.28534031413612565),
+[92mINFO [0m:      	          (12, 0.4037122969837587),
+[92mINFO [0m:      	          (13, 0.33378196500672946),
+[92mINFO [0m:      	          (14, 0.25746652935118436),
+[92mINFO [0m:      	          (15, 0.3502673796791444),
+[92mINFO [0m:      	          (16, 0.45703125),
+[92mINFO [0m:      	          (17, 0.4376130198915009),
+[92mINFO [0m:      	          (18, 0.36270753512132825),
+[92mINFO [0m:      	          (19, 0.38402457757296465),
+[92mINFO [0m:      	          (20, 0.20336700336700336),
+[92mINFO [0m:      	          (21, 0.24573378839590443),
+[92mINFO [0m:      	          (22, 0.3870967741935484),
+[92mINFO [0m:      	          (23, 0.3786127167630058),
+[92mINFO [0m:      	          (24, 0.2504288164665523),
+[92mINFO [0m:      	          (25, 0.36947791164658633),
+[92mINFO [0m:      	          (26, 0.3132530120481928),
+[92mINFO [0m:      	          (27, 0.3444730077120823),
+[92mINFO [0m:      	          (28, 0.4325153374233129),
+[92mINFO [0m:      	          (29, 0.3096774193548387),
+[92mINFO [0m:      	          (30, 0.416403785488959),
+[92mINFO [0m:      	          (31, 0.3972027972027972),
+[92mINFO [0m:      	          (32, 0.42584434654919234),
+[92mINFO [0m:      	          (33, 0.33679354094579006),
+[92mINFO [0m:      	          (34, 0.44045676998368677),
+[92mINFO [0m:      	          (35, 0.5108910891089109),
+[92mINFO [0m:      	          (36, 0.36476426799007444),
+[92mINFO [0m:      	          (37, 0.2630230572160547),
+[92mINFO [0m:      	          (38, 0.34772182254196643),
+[92mINFO [0m:      	          (39, 0.31590181430096054),
+[92mINFO [0m:      	          (40, 0.36101083032490977),
+[92mINFO [0m:      	          (41, 0.3021148036253776),
+[92mINFO [0m:      	          (42, 0.4114285714285714),
+[92mINFO [0m:      	          (43, 0.332955832389581),
+[92mINFO [0m:      	          (44, 0.36093943139678614),
+[92mINFO [0m:      	          (45, 0.34891676168757124),
+[92mINFO [0m:      	          (46, 0.31939978563772775),
+[92mINFO [0m:      	          (47, 0.305668016194332),
+[92mINFO [0m:      	          (48, 0.29063097514340347),
+[92mINFO [0m:      	          (49, 0.2925430210325048),
+[92mINFO [0m:      	          (50, 0.2915057915057915)],
+[92mINFO [0m:      	 'f1_N': [(0, 0.0),
+[92mINFO [0m:      	          (1, 0.4793108752499615),
+[92mINFO [0m:      	          (2, 0.2608115831586969),
+[92mINFO [0m:      	          (3, 0.5485944091787249),
+[92mINFO [0m:      	          (4, 0.8855526931390838),
+[92mINFO [0m:      	          (5, 0.34949810394824893),
+[92mINFO [0m:      	          (6, 0.5849478965650328),
+[92mINFO [0m:      	          (7, 0.4421650489551986),
+[92mINFO [0m:      	          (8, 0.4849831317370197),
+[92mINFO [0m:      	          (9, 0.8192553978826785),
+[92mINFO [0m:      	          (10, 0.48621160127341134),
+[92mINFO [0m:      	          (11, 0.8785757760194766),
+[92mINFO [0m:      	          (12, 0.7769578513495545),
+[92mINFO [0m:      	          (13, 0.7684362319326604),
+[92mINFO [0m:      	          (14, 0.9319447667672314),
+[92mINFO [0m:      	          (15, 0.9335938622453378),
+[92mINFO [0m:      	          (16, 0.9158867605469547),
+[92mINFO [0m:      	          (17, 0.9192376171156709),
+[92mINFO [0m:      	          (18, 0.9434394321044195),
+[92mINFO [0m:      	          (19, 0.8742013389991135),
+[92mINFO [0m:      	          (20, 0.9346140492998496),
+[92mINFO [0m:      	          (21, 0.9049149113411876),
+[92mINFO [0m:      	          (22, 0.9017441165929997),
+[92mINFO [0m:      	          (23, 0.8796983335360662),
+[92mINFO [0m:      	          (24, 0.8189699460570254),
+[92mINFO [0m:      	          (25, 0.9243658230434656),
+[92mINFO [0m:      	          (26, 0.9540770101925254),
+[92mINFO [0m:      	          (27, 0.939608520437536),
+[92mINFO [0m:      	          (28, 0.9372621381616884),
+[92mINFO [0m:      	          (29, 0.9464106892506652),
+[92mINFO [0m:      	          (30, 0.9407785358023276),
+[92mINFO [0m:      	          (31, 0.9147971500912677),
+[92mINFO [0m:      	          (32, 0.959148025018313),
+[92mINFO [0m:      	          (33, 0.9536732144884751),
+[92mINFO [0m:      	          (34, 0.9563150746944319),
+[92mINFO [0m:      	          (35, 0.9442082132359236),
+[92mINFO [0m:      	          (36, 0.9588353130378354),
+[92mINFO [0m:      	          (37, 0.9607225254628327),
+[92mINFO [0m:      	          (38, 0.9549697812331527),
+[92mINFO [0m:      	          (39, 0.9486134465756548),
+[92mINFO [0m:      	          (40, 0.9235484718451703),
+[92mINFO [0m:      	          (41, 0.9477411616882746),
+[92mINFO [0m:      	          (42, 0.9553058393953976),
+[92mINFO [0m:      	          (43, 0.954157086491243),
+[92mINFO [0m:      	          (44, 0.9580249703406587),
+[92mINFO [0m:      	          (45, 0.9580666083866783),
+[92mINFO [0m:      	          (46, 0.9333101871943986),
+[92mINFO [0m:      	          (47, 0.9445607594573666),
+[92mINFO [0m:      	          (48, 0.956092859774937),
+[92mINFO [0m:      	          (49, 0.9561674071139534),
+[92mINFO [0m:      	          (50, 0.9520314100375554)],
+[92mINFO [0m:      	 'f1_Q': [(0, 0.0),
+[92mINFO [0m:      	          (1, 0.0),
+[92mINFO [0m:      	          (2, 0.5476190476190477),
+[92mINFO [0m:      	          (3, 0.9264516129032258),
+[92mINFO [0m:      	          (4, 0.9151572926596759),
+[92mINFO [0m:      	          (5, 0.9270573566084788),
+[92mINFO [0m:      	          (6, 0.9346832135858916),
+[92mINFO [0m:      	          (7, 0.9003253475303165),
+[92mINFO [0m:      	          (8, 0.7533414337788579),
+[92mINFO [0m:      	          (9, 0.9277566539923955),
+[92mINFO [0m:      	          (10, 0.9118086696562033),
+[92mINFO [0m:      	          (11, 0.931629392971246),
+[92mINFO [0m:      	          (12, 0.898533724340176),
+[92mINFO [0m:      	          (13, 0.911190053285968),
+[92mINFO [0m:      	          (14, 0.9311688311688312),
+[92mINFO [0m:      	          (15, 0.9097922848664688),
+[92mINFO [0m:      	          (16, 0.911496618641576),
+[92mINFO [0m:      	          (17, 0.9066511085180864),
+[92mINFO [0m:      	          (18, 0.8746860173039352),
+[92mINFO [0m:      	          (19, 0.9392366412213741),
+[92mINFO [0m:      	          (20, 0.9549606299212599),
+[92mINFO [0m:      	          (21, 0.9066511085180864),
+[92mINFO [0m:      	          (22, 0.8950529024878467),
+[92mINFO [0m:      	          (23, 0.9381225475399939),
+[92mINFO [0m:      	          (24, 0.8539077602872135),
+[92mINFO [0m:      	          (25, 0.9474327628361858),
+[92mINFO [0m:      	          (26, 0.9492354740061162),
+[92mINFO [0m:      	          (27, 0.9454214675560946),
+[92mINFO [0m:      	          (28, 0.9393028846153846),
+[92mINFO [0m:      	          (29, 0.9407854984894259),
+[92mINFO [0m:      	          (30, 0.9435215946843853),
+[92mINFO [0m:      	          (31, 0.9428055388320289),
+[92mINFO [0m:      	          (32, 0.9403298350824588),
+[92mINFO [0m:      	          (33, 0.8965712666477755),
+[92mINFO [0m:      	          (34, 0.91293028637547),
+[92mINFO [0m:      	          (35, 0.954005482790131),
+[92mINFO [0m:      	          (36, 0.9424115176964607),
+[92mINFO [0m:      	          (37, 0.9627577716220376),
+[92mINFO [0m:      	          (38, 0.9257309941520467),
+[92mINFO [0m:      	          (39, 0.950196196800483),
+[92mINFO [0m:      	          (40, 0.9471458773784355),
+[92mINFO [0m:      	          (41, 0.9376114081996435),
+[92mINFO [0m:      	          (42, 0.9368140017798873),
+[92mINFO [0m:      	          (43, 0.9486094316807738),
+[92mINFO [0m:      	          (44, 0.9349112426035503),
+[92mINFO [0m:      	          (45, 0.9426865671641791),
+[92mINFO [0m:      	          (46, 0.9540614542135686),
+[92mINFO [0m:      	          (47, 0.9345960343296833),
+[92mINFO [0m:      	          (48, 0.9551243177683445),
+[92mINFO [0m:      	          (49, 0.9523234761617381),
+[92mINFO [0m:      	          (50, 0.9309432853364679)],
+[92mINFO [0m:      	 'f1_S': [(0, 0.0),
+[92mINFO [0m:      	          (1, 0.0),
+[92mINFO [0m:      	          (2, 0.06459920592338234),
+[92mINFO [0m:      	          (3, 0.08533784600507675),
+[92mINFO [0m:      	          (4, 0.08947804473902236),
+[92mINFO [0m:      	          (5, 0.06674401146522896),
+[92mINFO [0m:      	          (6, 0.09287099903006789),
+[92mINFO [0m:      	          (7, 0.07250221043324491),
+[92mINFO [0m:      	          (8, 0.07468879668049792),
+[92mINFO [0m:      	          (9, 0.2635024549918167),
+[92mINFO [0m:      	          (10, 0.08038976857490865),
+[92mINFO [0m:      	          (11, 0.2929061784897025),
+[92mINFO [0m:      	          (12, 0.13053097345132744),
+[92mINFO [0m:      	          (13, 0.12562972292191435),
+[92mINFO [0m:      	          (14, 0.5173553719008265),
+[92mINFO [0m:      	          (15, 0.3352972683449384),
+[92mINFO [0m:      	          (16, 0.24170450576318547),
+[92mINFO [0m:      	          (17, 0.2672249714503236),
+[92mINFO [0m:      	          (18, 0.4456094364351245),
+[92mINFO [0m:      	          (19, 0.19433198380566802),
+[92mINFO [0m:      	          (20, 0.5054945054945055),
+[92mINFO [0m:      	          (21, 0.2798418972332016),
+[92mINFO [0m:      	          (22, 0.2609308885754584),
+[92mINFO [0m:      	          (23, 0.20051282051282052),
+[92mINFO [0m:      	          (24, 0.154691794267766),
+[92mINFO [0m:      	          (25, 0.29218939700526103),
+[92mINFO [0m:      	          (26, 0.48625180897250364),
+[92mINFO [0m:      	          (27, 0.3787878787878788),
+[92mINFO [0m:      	          (28, 0.3380414312617702),
+[92mINFO [0m:      	          (29, 0.4652143359100492),
+[92mINFO [0m:      	          (30, 0.3391427225624117),
+[92mINFO [0m:      	          (31, 0.25959904858987426),
+[92mINFO [0m:      	          (32, 0.46364883401920437),
+[92mINFO [0m:      	          (33, 0.5264822134387351),
+[92mINFO [0m:      	          (34, 0.4634146341463415),
+[92mINFO [0m:      	          (35, 0.33549582947173306),
+[92mINFO [0m:      	          (36, 0.5052473763118441),
+[92mINFO [0m:      	          (37, 0.6047430830039525),
+[92mINFO [0m:      	          (38, 0.4862119013062409),
+[92mINFO [0m:      	          (39, 0.4214328717639976),
+[92mINFO [0m:      	          (40, 0.2853881278538813),
+[92mINFO [0m:      	          (41, 0.43883984867591425),
+[92mINFO [0m:      	          (42, 0.4483204134366925),
+[92mINFO [0m:      	          (43, 0.4805013927576602),
+[92mINFO [0m:      	          (44, 0.5029498525073747),
+[92mINFO [0m:      	          (45, 0.48695652173913045),
+[92mINFO [0m:      	          (46, 0.3288166214995483),
+[92mINFO [0m:      	          (47, 0.41919805589307413),
+[92mINFO [0m:      	          (48, 0.5098634294385432),
+[92mINFO [0m:      	          (49, 0.49926578560939794),
+[92mINFO [0m:      	          (50, 0.5071054599850411)],
+[92mINFO [0m:      	 'f1_V': [(0, 0.12407883461868038),
+[92mINFO [0m:      	          (1, 0.21192307692307694),
+[92mINFO [0m:      	          (2, 0.3098468271334792),
+[92mINFO [0m:      	          (3, 0.401468788249694),
+[92mINFO [0m:      	          (4, 0.48614343135180876),
+[92mINFO [0m:      	          (5, 0.7045309508615188),
+[92mINFO [0m:      	          (6, 0.4888475836431227),
+[92mINFO [0m:      	          (7, 0.6947674418604651),
+[92mINFO [0m:      	          (8, 0.599346167816927),
+[92mINFO [0m:      	          (9, 0.46825396825396826),
+[92mINFO [0m:      	          (10, 0.5541198898538445),
+[92mINFO [0m:      	          (11, 0.5510835913312694),
+[92mINFO [0m:      	          (12, 0.7278391390540924),
+[92mINFO [0m:      	          (13, 0.7439862542955327),
+[92mINFO [0m:      	          (14, 0.6536657615403604),
+[92mINFO [0m:      	          (15, 0.7751834556370913),
+[92mINFO [0m:      	          (16, 0.8283499446290143),
+[92mINFO [0m:      	          (17, 0.8144082332761579),
+[92mINFO [0m:      	          (18, 0.8159675236806495),
+[92mINFO [0m:      	          (19, 0.8031298904538341),
+[92mINFO [0m:      	          (20, 0.7668898356664637),
+[92mINFO [0m:      	          (21, 0.8165680473372781),
+[92mINFO [0m:      	          (22, 0.7744206512173658),
+[92mINFO [0m:      	          (23, 0.8454090150250417),
+[92mINFO [0m:      	          (24, 0.7263501268575571),
+[92mINFO [0m:      	          (25, 0.8435956536055318),
+[92mINFO [0m:      	          (26, 0.8485684718868576),
+[92mINFO [0m:      	          (27, 0.8307692307692308),
+[92mINFO [0m:      	          (28, 0.8564753004005341),
+[92mINFO [0m:      	          (29, 0.8157728706624605),
+[92mINFO [0m:      	          (30, 0.8685512367491166),
+[92mINFO [0m:      	          (31, 0.8710359408033826),
+[92mINFO [0m:      	          (32, 0.8742897727272727),
+[92mINFO [0m:      	          (33, 0.859412780656304),
+[92mINFO [0m:      	          (34, 0.8686938493434693),
+[92mINFO [0m:      	          (35, 0.8695030389703253),
+[92mINFO [0m:      	          (36, 0.8608301360306941),
+[92mINFO [0m:      	          (37, 0.8619217081850534),
+[92mINFO [0m:      	          (38, 0.860089377793056),
+[92mINFO [0m:      	          (39, 0.8686288585786073),
+[92mINFO [0m:      	          (40, 0.8632571635836054),
+[92mINFO [0m:      	          (41, 0.869195320808224),
+[92mINFO [0m:      	          (42, 0.8709449929478138),
+[92mINFO [0m:      	          (43, 0.8592896174863388),
+[92mINFO [0m:      	          (44, 0.8755727881565033),
+[92mINFO [0m:      	          (45, 0.8703976435935199),
+[92mINFO [0m:      	          (46, 0.8675995694294941),
+[92mINFO [0m:      	          (47, 0.8615702479338843),
+[92mINFO [0m:      	          (48, 0.8659866338374956),
+[92mINFO [0m:      	          (49, 0.8696290855673889),
+[92mINFO [0m:      	          (50, 0.855944055944056)],
+[92mINFO [0m:      	 'loss': [(0, 4.300421768451944),
+[92mINFO [0m:      	          (1, 4.019835621091318),
+[92mINFO [0m:      	          (2, 2.436333947309776),
+[92mINFO [0m:      	          (3, 1.7513186203895441),
+[92mINFO [0m:      	          (4, 1.5960763322790819),
+[92mINFO [0m:      	          (5, 1.8541972404333957),
+[92mINFO [0m:      	          (6, 1.3313446229954382),
+[92mINFO [0m:      	          (7, 1.2869608787727513),
+[92mINFO [0m:      	          (8, 1.3516024155053876),
+[92mINFO [0m:      	          (9, 1.2523554085966397),
+[92mINFO [0m:      	          (10, 1.246224083997433),
+[92mINFO [0m:      	          (11, 1.2286670488793259),
+[92mINFO [0m:      	          (12, 1.212407409280359),
+[92mINFO [0m:      	          (13, 1.0108281181675631),
+[92mINFO [0m:      	          (14, 1.2206818231951704),
+[92mINFO [0m:      	          (15, 1.0597791306997117),
+[92mINFO [0m:      	          (16, 1.0989915511436268),
+[92mINFO [0m:      	          (17, 1.0393412654105525),
+[92mINFO [0m:      	          (18, 1.0356660795858528),
+[92mINFO [0m:      	          (19, 1.0075766506732304),
+[92mINFO [0m:      	          (20, 1.0616695599692756),
+[92mINFO [0m:      	          (21, 0.927966430061935),
+[92mINFO [0m:      	          (22, 1.0013930240736875),
+[92mINFO [0m:      	          (23, 0.8951997498940985),
+[92mINFO [0m:      	          (24, 1.0573417896589663),
+[92mINFO [0m:      	          (25, 0.8923975126564274),
+[92mINFO [0m:      	          (26, 0.9025467950772449),
+[92mINFO [0m:      	          (27, 0.912464352044),
+[92mINFO [0m:      	          (28, 0.9462604427084983),
+[92mINFO [0m:      	          (29, 0.9761099251796825),
+[92mINFO [0m:      	          (30, 0.9859134004143844),
+[92mINFO [0m:      	          (31, 0.8839933044099648),
+[92mINFO [0m:      	          (32, 1.0324315474200252),
+[92mINFO [0m:      	          (33, 1.0744530189703339),
+[92mINFO [0m:      	          (34, 1.0153202732046538),
+[92mINFO [0m:      	          (35, 1.0199889130630866),
+[92mINFO [0m:      	          (36, 1.0440759213505832),
+[92mINFO [0m:      	          (37, 1.2590745203998062),
+[92mINFO [0m:      	          (38, 1.0469634717499823),
+[92mINFO [0m:      	          (39, 1.0238297393049216),
+[92mINFO [0m:      	          (40, 1.0099768314338546),
+[92mINFO [0m:      	          (41, 1.026181080601404),
+[92mINFO [0m:      	          (42, 1.080440847712402),
+[92mINFO [0m:      	          (43, 1.037265368680147),
+[92mINFO [0m:      	          (44, 1.0796212671189243),
+[92mINFO [0m:      	          (45, 1.1454545325121144),
+[92mINFO [0m:      	          (46, 1.0159835442588827),
+[92mINFO [0m:      	          (47, 1.0318376177124937),
+[92mINFO [0m:      	          (48, 1.0359808731808398),
+[92mINFO [0m:      	          (49, 1.138317157824065),
+[92mINFO [0m:      	          (50, 1.1018823346956714)],
+[92mINFO [0m:      	 'macro_f1': [(0, 0.024815766923736077),
+[92mINFO [0m:      	              (1, 0.14393035418268757),
+[92mINFO [0m:      	              (2, 0.25123075585502824),
+[92mINFO [0m:      	              (3, 0.42987053126734426),
+[92mINFO [0m:      	              (4, 0.5211890391590341),
+[92mINFO [0m:      	              (5, 0.4737372075713475),
+[92mINFO [0m:      	              (6, 0.4624996682945527),
+[92mINFO [0m:      	              (7, 0.4727593294544457),
+[92mINFO [0m:      	              (8, 0.4448938785369926),
+[92mINFO [0m:      	              (9, 0.5360282945665059),
+[92mINFO [0m:      	              (10, 0.45825423761992534),
+[92mINFO [0m:      	              (11, 0.587907050589564),
+[92mINFO [0m:      	              (12, 0.5875147970357817),
+[92mINFO [0m:      	              (13, 0.576604845488561),
+[92mINFO [0m:      	              (14, 0.6583202521456867),
+[92mINFO [0m:      	              (15, 0.6608268501545961),
+[92mINFO [0m:      	              (16, 0.670893815916146),
+[92mINFO [0m:      	              (17, 0.6690269900503478),
+[92mINFO [0m:      	              (18, 0.6884819889290914),
+[92mINFO [0m:      	              (19, 0.6389848864105908),
+[92mINFO [0m:      	              (20, 0.6730652047498163),
+[92mINFO [0m:      	              (21, 0.6307419505651316),
+[92mINFO [0m:      	              (22, 0.6438490666134438),
+[92mINFO [0m:      	              (23, 0.6484710866753856),
+[92mINFO [0m:      	              (24, 0.5608696887872229),
+[92mINFO [0m:      	              (25, 0.6754123096274062),
+[92mINFO [0m:      	              (26, 0.7102771554212393),
+[92mINFO [0m:      	              (27, 0.6878120210525646),
+[92mINFO [0m:      	              (28, 0.700719418372538),
+[92mINFO [0m:      	              (29, 0.6955721627334878),
+[92mINFO [0m:      	              (30, 0.70167957505744),
+[92mINFO [0m:      	              (31, 0.6770880951038702),
+[92mINFO [0m:      	              (32, 0.7326521626792883),
+[92mINFO [0m:      	              (33, 0.714586603235416),
+[92mINFO [0m:      	              (34, 0.72836212290868),
+[92mINFO [0m:      	              (35, 0.7228207307154049),
+[92mINFO [0m:      	              (36, 0.7264177222133817),
+[92mINFO [0m:      	              (37, 0.7306336290979861),
+[92mINFO [0m:      	              (38, 0.7149447754052927),
+[92mINFO [0m:      	              (39, 0.7009546376039406),
+[92mINFO [0m:      	              (40, 0.6760700941972004),
+[92mINFO [0m:      	              (41, 0.6991005085994868),
+[92mINFO [0m:      	              (42, 0.7245627637976726),
+[92mINFO [0m:      	              (43, 0.7151026721611193),
+[92mINFO [0m:      	              (44, 0.7264796570009746),
+[92mINFO [0m:      	              (45, 0.7214048205142157),
+[92mINFO [0m:      	              (46, 0.6806375235949474),
+[92mINFO [0m:      	              (47, 0.6931186227616679),
+[92mINFO [0m:      	              (48, 0.7155396431925448),
+[92mINFO [0m:      	              (49, 0.7139857550969966),
+[92mINFO [0m:      	              (50, 0.7075060005617824)],
+[92mINFO [0m:      	 'precision_F': [(0, 0.0),
+[92mINFO [0m:      	                 (1, 0.014433391847084065),
+[92mINFO [0m:      	                 (2, 0.03844980164784864),
+[92mINFO [0m:      	                 (3, 0.13714285714285715),
+[92mINFO [0m:      	                 (4, 0.13896103896103895),
+[92mINFO [0m:      	                 (5, 0.2830188679245283),
+[92mINFO [0m:      	                 (6, 0.1223091976516634),
+[92mINFO [0m:      	                 (7, 0.15384615384615385),
+[92mINFO [0m:      	                 (8, 0.19561815336463223),
+[92mINFO [0m:      	                 (9, 0.11488250652741515),
+[92mINFO [0m:      	                 (10, 0.15948275862068967),
+[92mINFO [0m:      	                 (11, 0.18106312292358803),
+[92mINFO [0m:      	                 (12, 0.32342007434944237),
+[92mINFO [0m:      	                 (13, 0.2134251290877797),
+[92mINFO [0m:      	                 (14, 0.15451174289245984),
+[92mINFO [0m:      	                 (15, 0.2235494880546075),
+[92mINFO [0m:      	                 (16, 0.3342857142857143),
+[92mINFO [0m:      	                 (17, 0.309462915601023),
+[92mINFO [0m:      	                 (18, 0.2286634460547504),
+[92mINFO [0m:      	                 (19, 0.2556237218813906),
+[92mINFO [0m:      	                 (20, 0.11413454270597127),
+[92mINFO [0m:      	                 (21, 0.14257425742574256),
+[92mINFO [0m:      	                 (22, 0.2727272727272727),
+[92mINFO [0m:      	                 (23, 0.24716981132075472),
+[92mINFO [0m:      	                 (24, 0.1454183266932271),
+[92mINFO [0m:      	                 (25, 0.2358974358974359),
+[92mINFO [0m:      	                 (26, 0.1904127829560586),
+[92mINFO [0m:      	                 (27, 0.21753246753246752),
+[92mINFO [0m:      	                 (28, 0.28775510204081634),
+[92mINFO [0m:      	                 (29, 0.1875),
+[92mINFO [0m:      	                 (30, 0.2796610169491525),
+[92mINFO [0m:      	                 (31, 0.25678119349005424),
+[92mINFO [0m:      	                 (32, 0.279383429672447),
+[92mINFO [0m:      	                 (33, 0.20709219858156028),
+[92mINFO [0m:      	                 (34, 0.29933481152993346),
+[92mINFO [0m:      	                 (35, 0.3760932944606414),
+[92mINFO [0m:      	                 (36, 0.22826086956521738),
+[92mINFO [0m:      	                 (37, 0.15262636273538158),
+[92mINFO [0m:      	                 (38, 0.21577380952380953),
+[92mINFO [0m:      	                 (39, 0.19096774193548388),
+[92mINFO [0m:      	                 (40, 0.2242152466367713),
+[92mINFO [0m:      	                 (41, 0.18050541516245489),
+[92mINFO [0m:      	                 (42, 0.26765799256505574),
+[92mINFO [0m:      	                 (43, 0.20388349514563106),
+[92mINFO [0m:      	                 (44, 0.22565687789799072),
+[92mINFO [0m:      	                 (45, 0.213986013986014),
+[92mINFO [0m:      	                 (46, 0.1932555123216602),
+[92mINFO [0m:      	                 (47, 0.18280871670702178),
+[92mINFO [0m:      	                 (48, 0.17194570135746606),
+[92mINFO [0m:      	                 (49, 0.17307692307692307),
+[92mINFO [0m:      	                 (50, 0.17276887871853547)],
+[92mINFO [0m:      	 'precision_N': [(0, 0.0),
+[92mINFO [0m:      	                 (1, 0.7902612224194776),
+[92mINFO [0m:      	                 (2, 0.95135510771369),
+[92mINFO [0m:      	                 (3, 0.9602484472049689),
+[92mINFO [0m:      	                 (4, 0.955280137992717),
+[92mINFO [0m:      	                 (5, 0.9115662089830114),
+[92mINFO [0m:      	                 (6, 0.9725359342915811),
+[92mINFO [0m:      	                 (7, 0.9526940639269407),
+[92mINFO [0m:      	                 (8, 0.9524886877828054),
+[92mINFO [0m:      	                 (9, 0.982328883401497),
+[92mINFO [0m:      	                 (10, 0.9688581314878892),
+[92mINFO [0m:      	                 (11, 0.9791751458418125),
+[92mINFO [0m:      	                 (12, 0.9766839378238342),
+[92mINFO [0m:      	                 (13, 0.9791470814460302),
+[92mINFO [0m:      	                 (14, 0.982206188088541),
+[92mINFO [0m:      	                 (15, 0.9737457291853983),
+[92mINFO [0m:      	                 (16, 0.9707063840306532),
+[92mINFO [0m:      	                 (17, 0.9754692436350121),
+[92mINFO [0m:      	                 (18, 0.979902485432275),
+[92mINFO [0m:      	                 (19, 0.9797848283423559),
+[92mINFO [0m:      	                 (20, 0.9821233126596133),
+[92mINFO [0m:      	                 (21, 0.9815412417710081),
+[92mINFO [0m:      	                 (22, 0.9824938175191982),
+[92mINFO [0m:      	                 (23, 0.9795476093728837),
+[92mINFO [0m:      	                 (24, 0.9790419161676647),
+[92mINFO [0m:      	                 (25, 0.981039717454613),
+[92mINFO [0m:      	                 (26, 0.9794791303336822),
+[92mINFO [0m:      	                 (27, 0.981891469137288),
+[92mINFO [0m:      	                 (28, 0.9811662441144513),
+[92mINFO [0m:      	                 (29, 0.9825343076100517),
+[92mINFO [0m:      	                 (30, 0.9786498091603053),
+[92mINFO [0m:      	                 (31, 0.9803129732458354),
+[92mINFO [0m:      	                 (32, 0.9796270718232044),
+[92mINFO [0m:      	                 (33, 0.9817650496785506),
+[92mINFO [0m:      	                 (34, 0.9810751190061535),
+[92mINFO [0m:      	                 (35, 0.9775453524788749),
+[92mINFO [0m:      	                 (36, 0.9807792207792208),
+[92mINFO [0m:      	                 (37, 0.9798553719008265),
+[92mINFO [0m:      	                 (38, 0.9826569343065693),
+[92mINFO [0m:      	                 (39, 0.9807295656785904),
+[92mINFO [0m:      	                 (40, 0.9801722535473077),
+[92mINFO [0m:      	                 (41, 0.9818934911242604),
+[92mINFO [0m:      	                 (42, 0.9804776015339027),
+[92mINFO [0m:      	                 (43, 0.9822336508678627),
+[92mINFO [0m:      	                 (44, 0.9811386253182134),
+[92mINFO [0m:      	                 (45, 0.9794729862192239),
+[92mINFO [0m:      	                 (46, 0.980784432958346),
+[92mINFO [0m:      	                 (47, 0.9831631739208311),
+[92mINFO [0m:      	                 (48, 0.9827515879028028),
+[92mINFO [0m:      	                 (49, 0.9810696242959178),
+[92mINFO [0m:      	                 (50, 0.982442748091603)],
+[92mINFO [0m:      	 'precision_Q': [(0, 0.0),
+[92mINFO [0m:      	                 (1, 0.0),
+[92mINFO [0m:      	                 (2, 0.3881100726895119),
+[92mINFO [0m:      	                 (3, 0.9624664879356568),
+[92mINFO [0m:      	                 (4, 0.935672514619883),
+[92mINFO [0m:      	                 (5, 0.929375),
+[92mINFO [0m:      	                 (6, 0.984181568088033),
+[92mINFO [0m:      	                 (7, 0.8584320360970107),
+[92mINFO [0m:      	                 (8, 0.6182688472277623),
+[92mINFO [0m:      	                 (9, 0.9457364341085271),
+[92mINFO [0m:      	                 (10, 0.8779504893494531),
+[92mINFO [0m:      	                 (11, 0.9579500657030223),
+[92mINFO [0m:      	                 (12, 0.8501664816870145),
+[92mINFO [0m:      	                 (13, 0.8694915254237288),
+[92mINFO [0m:      	                 (14, 0.9741847826086957),
+[92mINFO [0m:      	                 (15, 0.8700340522133939),
+[92mINFO [0m:      	                 (16, 0.8644729503625209),
+[92mINFO [0m:      	                 (17, 0.8538461538461538),
+[92mINFO [0m:      	                 (18, 0.7934177215189874),
+[92mINFO [0m:      	                 (19, 0.9226154769046191),
+[92mINFO [0m:      	                 (20, 0.967453733248245),
+[92mINFO [0m:      	                 (21, 0.8538461538461538),
+[92mINFO [0m:      	                 (22, 0.8284806776071996),
+[92mINFO [0m:      	                 (23, 0.9114369501466275),
+[92mINFO [0m:      	                 (24, 0.7680079483358172),
+[92mINFO [0m:      	                 (25, 0.9314903846153846),
+[92mINFO [0m:      	                 (26, 0.9338146811070999),
+[92mINFO [0m:      	                 (27, 0.9224852071005917),
+[92mINFO [0m:      	                 (28, 0.9087209302325582),
+[92mINFO [0m:      	                 (29, 0.9148061104582844),
+[92mINFO [0m:      	                 (30, 0.917204932472108),
+[92mINFO [0m:      	                 (31, 0.9136522753792299),
+[92mINFO [0m:      	                 (32, 0.9079328314997105),
+[92mINFO [0m:      	                 (33, 0.8235294117647058),
+[92mINFO [0m:      	                 (34, 0.8534342888047594),
+[92mINFO [0m:      	                 (35, 0.9349253731343283),
+[92mINFO [0m:      	                 (36, 0.910196987253766),
+[92mINFO [0m:      	                 (37, 0.9530773918342474),
+[92mINFO [0m:      	                 (38, 0.8736203090507726),
+[92mINFO [0m:      	                 (39, 0.92316715542522),
+[92mINFO [0m:      	                 (40, 0.920728126834997),
+[92mINFO [0m:      	                 (41, 0.8976109215017065),
+[92mINFO [0m:      	                 (42, 0.89563244469654),
+[92mINFO [0m:      	                 (43, 0.9229411764705883),
+[92mINFO [0m:      	                 (44, 0.891647855530474),
+[92mINFO [0m:      	                 (45, 0.9064293915040184),
+[92mINFO [0m:      	                 (46, 0.9338892197736748),
+[92mINFO [0m:      	                 (47, 0.8915866741953699),
+[92mINFO [0m:      	                 (48, 0.9319526627218935),
+[92mINFO [0m:      	                 (49, 0.9249706916764361),
+[92mINFO [0m:      	                 (50, 0.8824512534818941)],
+[92mINFO [0m:      	 'precision_S': [(0, 0.0),
+[92mINFO [0m:      	                 (1, 0.0),
+[92mINFO [0m:      	                 (2, 0.034348967248659136),
+[92mINFO [0m:      	                 (3, 0.04574316444214073),
+[92mINFO [0m:      	                 (4, 0.08294930875576037),
+[92mINFO [0m:      	                 (5, 0.03468823153862524),
+[92mINFO [0m:      	                 (6, 0.049791991679667184),
+[92mINFO [0m:      	                 (7, 0.03794699200673118),
+[92mINFO [0m:      	                 (8, 0.03918954945347907),
+[92mINFO [0m:      	                 (9, 0.1705508474576271),
+[92mINFO [0m:      	                 (10, 0.04240387466640309),
+[92mINFO [0m:      	                 (11, 0.19643953345610804),
+[92mINFO [0m:      	                 (12, 0.07155232155232155),
+[92mINFO [0m:      	                 (13, 0.06884057971014493),
+[92mINFO [0m:      	                 (14, 0.4785932721712538),
+[92mINFO [0m:      	                 (15, 0.2387490465293669),
+[92mINFO [0m:      	                 (16, 0.14997832683138274),
+[92mINFO [0m:      	                 (17, 0.16948334138097537),
+[92mINFO [0m:      	                 (18, 0.35051546391752575),
+[92mINFO [0m:      	                 (19, 0.11307420494699646),
+[92mINFO [0m:      	                 (20, 0.44846796657381616),
+[92mINFO [0m:      	                 (21, 0.17933130699088146),
+[92mINFO [0m:      	                 (22, 0.16228070175438597),
+[92mINFO [0m:      	                 (23, 0.11692583732057417),
+[92mINFO [0m:      	                 (24, 0.0868223887174967),
+[92mINFO [0m:      	                 (25, 0.18851174934725848),
+[92mINFO [0m:      	                 (26, 0.4067796610169492),
+[92mINFO [0m:      	                 (27, 0.2708978328173375),
+[92mINFO [0m:      	                 (28, 0.22895408163265307),
+[92mINFO [0m:      	                 (29, 0.3817762399077278),
+[92mINFO [0m:      	                 (30, 0.2297383535417996),
+[92mINFO [0m:      	                 (31, 0.16003351487222456),
+[92mINFO [0m:      	                 (32, 0.37472283813747226),
+[92mINFO [0m:      	                 (33, 0.4696755994358251),
+[92mINFO [0m:      	                 (34, 0.3717391304347826),
+[92mINFO [0m:      	                 (35, 0.22596754057428214),
+[92mINFO [0m:      	                 (36, 0.43316195372750643),
+[92mINFO [0m:      	                 (37, 0.6710526315789473),
+[92mINFO [0m:      	                 (38, 0.4075425790754258),
+[92mINFO [0m:      	                 (39, 0.3167420814479638),
+[92mINFO [0m:      	                 (40, 0.18098455598455598),
+[92mINFO [0m:      	                 (41, 0.3378640776699029),
+[92mINFO [0m:      	                 (42, 0.3497983870967742),
+[92mINFO [0m:      	                 (43, 0.39204545454545453),
+[92mINFO [0m:      	                 (44, 0.42625),
+[92mINFO [0m:      	                 (45, 0.4077669902912621),
+[92mINFO [0m:      	                 (46, 0.2195416164053076),
+[92mINFO [0m:      	                 (47, 0.3165137614678899),
+[92mINFO [0m:      	                 (48, 0.4409448818897638),
+[92mINFO [0m:      	                 (49, 0.4218362282878412),
+[92mINFO [0m:      	                 (50, 0.43405889884763127)],
+[92mINFO [0m:      	 'precision_V': [(0, 0.06614288324502102),
+[92mINFO [0m:      	                 (1, 0.1468550106609808),
+[92mINFO [0m:      	                 (2, 0.2267777065983344),
+[92mINFO [0m:      	                 (3, 0.2578616352201258),
+[92mINFO [0m:      	                 (4, 0.3504117108874657),
+[92mINFO [0m:      	                 (5, 0.6548042704626335),
+[92mINFO [0m:      	                 (6, 0.3344354018311292),
+[92mINFO [0m:      	                 (7, 0.5998995983935743),
+[92mINFO [0m:      	                 (8, 0.632183908045977),
+[92mINFO [0m:      	                 (9, 0.31209751609935604),
+[92mINFO [0m:      	                 (10, 0.3996333638863428),
+[92mINFO [0m:      	                 (11, 0.39299381807477185),
+[92mINFO [0m:      	                 (12, 0.6168987037926068),
+[92mINFO [0m:      	                 (13, 0.6355185909980431),
+[92mINFO [0m:      	                 (14, 0.5086438724548598),
+[92mINFO [0m:      	                 (15, 0.7496774193548387),
+[92mINFO [0m:      	                 (16, 0.8897700237906423),
+[92mINFO [0m:      	                 (17, 0.809134287661895),
+[92mINFO [0m:      	                 (18, 0.7997347480106101),
+[92mINFO [0m:      	                 (19, 0.7344018317115054),
+[92mINFO [0m:      	                 (20, 0.6855277475516867),
+[92mINFO [0m:      	                 (21, 0.7791718946047679),
+[92mINFO [0m:      	                 (22, 0.6731259561448241),
+[92mINFO [0m:      	                 (23, 0.8183581124757595),
+[92mINFO [0m:      	                 (24, 0.7643020594965675),
+[92mINFO [0m:      	                 (25, 0.8061674008810573),
+[92mINFO [0m:      	                 (26, 0.8476912474155754),
+[92mINFO [0m:      	                 (27, 0.7751196172248804),
+[92mINFO [0m:      	                 (28, 0.8288113695090439),
+[92mINFO [0m:      	                 (29, 0.7508710801393729),
+[92mINFO [0m:      	                 (30, 0.8892908827785818),
+[92mINFO [0m:      	                 (31, 0.8892086330935252),
+[92mINFO [0m:      	                 (32, 0.8998538011695907),
+[92mINFO [0m:      	                 (33, 0.8597097442985487),
+[92mINFO [0m:      	                 (34, 0.8692946058091287),
+[92mINFO [0m:      	                 (35, 0.9014084507042254),
+[92mINFO [0m:      	                 (36, 0.8696264975334743),
+[92mINFO [0m:      	                 (37, 0.8891336270190896),
+[92mINFO [0m:      	                 (38, 0.8562628336755647),
+[92mINFO [0m:      	                 (39, 0.9043348281016442),
+[92mINFO [0m:      	                 (40, 0.9090909090909091),
+[92mINFO [0m:      	                 (41, 0.8929351784413693),
+[92mINFO [0m:      	                 (42, 0.8897694524495677),
+[92mINFO [0m:      	                 (43, 0.85),
+[92mINFO [0m:      	                 (44, 0.8941684665226782),
+[92mINFO [0m:      	                 (45, 0.9321766561514195),
+[92mINFO [0m:      	                 (46, 0.9029126213592233),
+[92mINFO [0m:      	                 (47, 0.8592032967032966),
+[92mINFO [0m:      	                 (48, 0.8824372759856631),
+[92mINFO [0m:      	                 (49, 0.9286274509803921),
+[92mINFO [0m:      	                 (50, 0.8668555240793201)],
+[92mINFO [0m:      	 'recall_F': [(0, 0.0),
+[92mINFO [0m:      	              (1, 0.9135802469135802),
+[92mINFO [0m:      	              (2, 0.7777777777777778),
+[92mINFO [0m:      	              (3, 0.2962962962962963),
+[92mINFO [0m:      	              (4, 0.6604938271604939),
+[92mINFO [0m:      	              (5, 0.37037037037037035),
+[92mINFO [0m:      	              (6, 0.7716049382716049),
+[92mINFO [0m:      	              (7, 0.7283950617283951),
+[92mINFO [0m:      	              (8, 0.7716049382716049),
+[92mINFO [0m:      	              (9, 0.8148148148148148),
+[92mINFO [0m:      	              (10, 0.6851851851851852),
+[92mINFO [0m:      	              (11, 0.6728395061728395),
+[92mINFO [0m:      	              (12, 0.5370370370370371),
+[92mINFO [0m:      	              (13, 0.7654320987654321),
+[92mINFO [0m:      	              (14, 0.7716049382716049),
+[92mINFO [0m:      	              (15, 0.808641975308642),
+[92mINFO [0m:      	              (16, 0.7222222222222222),
+[92mINFO [0m:      	              (17, 0.7469135802469136),
+[92mINFO [0m:      	              (18, 0.8765432098765432),
+[92mINFO [0m:      	              (19, 0.7716049382716049),
+[92mINFO [0m:      	              (20, 0.9320987654320988),
+[92mINFO [0m:      	              (21, 0.8888888888888888),
+[92mINFO [0m:      	              (22, 0.6666666666666666),
+[92mINFO [0m:      	              (23, 0.808641975308642),
+[92mINFO [0m:      	              (24, 0.9012345679012346),
+[92mINFO [0m:      	              (25, 0.8518518518518519),
+[92mINFO [0m:      	              (26, 0.8827160493827161),
+[92mINFO [0m:      	              (27, 0.8271604938271605),
+[92mINFO [0m:      	              (28, 0.8703703703703703),
+[92mINFO [0m:      	              (29, 0.8888888888888888),
+[92mINFO [0m:      	              (30, 0.8148148148148148),
+[92mINFO [0m:      	              (31, 0.8765432098765432),
+[92mINFO [0m:      	              (32, 0.8950617283950617),
+[92mINFO [0m:      	              (33, 0.9012345679012346),
+[92mINFO [0m:      	              (34, 0.8333333333333334),
+[92mINFO [0m:      	              (35, 0.7962962962962963),
+[92mINFO [0m:      	              (36, 0.9074074074074074),
+[92mINFO [0m:      	              (37, 0.9506172839506173),
+[92mINFO [0m:      	              (38, 0.8950617283950617),
+[92mINFO [0m:      	              (39, 0.9135802469135802),
+[92mINFO [0m:      	              (40, 0.9259259259259259),
+[92mINFO [0m:      	              (41, 0.9259259259259259),
+[92mINFO [0m:      	              (42, 0.8888888888888888),
+[92mINFO [0m:      	              (43, 0.9074074074074074),
+[92mINFO [0m:      	              (44, 0.9012345679012346),
+[92mINFO [0m:      	              (45, 0.9444444444444444),
+[92mINFO [0m:      	              (46, 0.9197530864197531),
+[92mINFO [0m:      	              (47, 0.9320987654320988),
+[92mINFO [0m:      	              (48, 0.9382716049382716),
+[92mINFO [0m:      	              (49, 0.9444444444444444),
+[92mINFO [0m:      	              (50, 0.9320987654320988)],
+[92mINFO [0m:      	 'recall_N': [(0, 0.0),
+[92mINFO [0m:      	              (1, 0.3439673253118446),
+[92mINFO [0m:      	              (2, 0.15112043271884315),
+[92mINFO [0m:      	              (3, 0.38398277955624244),
+[92mINFO [0m:      	              (4, 0.8253118445744564),
+[92mINFO [0m:      	              (5, 0.21619384037973285),
+[92mINFO [0m:      	              (6, 0.41825808588144386),
+[92mINFO [0m:      	              (7, 0.2878904956396953),
+[92mINFO [0m:      	              (8, 0.32531184457445633),
+[92mINFO [0m:      	              (9, 0.7026161828016337),
+[92mINFO [0m:      	              (10, 0.3245391323545645),
+[92mINFO [0m:      	              (11, 0.796721492438459),
+[92mINFO [0m:      	              (12, 0.6450491224196931),
+[92mINFO [0m:      	              (13, 0.6323545645214703),
+[92mINFO [0m:      	              (14, 0.8865768848658793),
+[92mINFO [0m:      	              (15, 0.8966221437244729),
+[92mINFO [0m:      	              (16, 0.8669279169886301),
+[92mINFO [0m:      	              (17, 0.869135666188321),
+[92mINFO [0m:      	              (18, 0.909592670272657),
+[92mINFO [0m:      	              (19, 0.7891599514295176),
+[92mINFO [0m:      	              (20, 0.8914891268351915),
+[92mINFO [0m:      	              (21, 0.8393862457224859),
+[92mINFO [0m:      	              (22, 0.8332597416933436),
+[92mINFO [0m:      	              (23, 0.7983221106082349),
+[92mINFO [0m:      	              (24, 0.703885638591456),
+[92mINFO [0m:      	              (25, 0.8738823269676564),
+[92mINFO [0m:      	              (26, 0.9299591566398058),
+[92mINFO [0m:      	              (27, 0.9008168672038857),
+[92mINFO [0m:      	              (28, 0.8971188872944034),
+[92mINFO [0m:      	              (29, 0.9128491003422011),
+[92mINFO [0m:      	              (30, 0.9057291091731979),
+[92mINFO [0m:      	              (31, 0.8574897891599514),
+[92mINFO [0m:      	              (32, 0.939507671928469),
+[92mINFO [0m:      	              (33, 0.9271442764101998),
+[92mINFO [0m:      	              (34, 0.9327740368694116),
+[92mINFO [0m:      	              (35, 0.9130698752621702),
+[92mINFO [0m:      	              (36, 0.9378518600287007),
+[92mINFO [0m:      	              (37, 0.9423225521580748),
+[92mINFO [0m:      	              (38, 0.928800088309968),
+[92mINFO [0m:      	              (39, 0.9185340545314052),
+[92mINFO [0m:      	              (40, 0.8731096147477646),
+[92mINFO [0m:      	              (41, 0.9158847554917762),
+[92mINFO [0m:      	              (42, 0.9313941936196048),
+[92mINFO [0m:      	              (43, 0.9276410199801303),
+[92mINFO [0m:      	              (44, 0.9359752732089635),
+[92mINFO [0m:      	              (45, 0.9375758913787394),
+[92mINFO [0m:      	              (46, 0.8902196710453693),
+[92mINFO [0m:      	              (47, 0.9088751517827575),
+[92mINFO [0m:      	              (48, 0.9308422563196821),
+[92mINFO [0m:      	              (49, 0.9324980682194502),
+[92mINFO [0m:      	              (50, 0.9234462965007175)],
+[92mINFO [0m:      	 'recall_Q': [(0, 0.0),
+[92mINFO [0m:      	              (1, 0.0),
+[92mINFO [0m:      	              (2, 0.929726368159204),
+[92mINFO [0m:      	              (3, 0.8930348258706468),
+[92mINFO [0m:      	              (4, 0.8955223880597015),
+[92mINFO [0m:      	              (5, 0.9247512437810945),
+[92mINFO [0m:      	              (6, 0.8899253731343284),
+[92mINFO [0m:      	              (7, 0.9465174129353234),
+[92mINFO [0m:      	              (8, 0.9639303482587065),
+[92mINFO [0m:      	              (9, 0.9104477611940298),
+[92mINFO [0m:      	              (10, 0.9483830845771144),
+[92mINFO [0m:      	              (11, 0.9067164179104478),
+[92mINFO [0m:      	              (12, 0.9527363184079602),
+[92mINFO [0m:      	              (13, 0.957089552238806),
+[92mINFO [0m:      	              (14, 0.8917910447761194),
+[92mINFO [0m:      	              (15, 0.9533582089552238),
+[92mINFO [0m:      	              (16, 0.9639303482587065),
+[92mINFO [0m:      	              (17, 0.9664179104477612),
+[92mINFO [0m:      	              (18, 0.974502487562189),
+[92mINFO [0m:      	              (19, 0.9564676616915423),
+[92mINFO [0m:      	              (20, 0.9427860696517413),
+[92mINFO [0m:      	              (21, 0.9664179104477612),
+[92mINFO [0m:      	              (22, 0.9732587064676617),
+[92mINFO [0m:      	              (23, 0.9664179104477612),
+[92mINFO [0m:      	              (24, 0.9614427860696517),
+[92mINFO [0m:      	              (25, 0.9639303482587065),
+[92mINFO [0m:      	              (26, 0.9651741293532339),
+[92mINFO [0m:      	              (27, 0.9695273631840796),
+[92mINFO [0m:      	              (28, 0.9720149253731343),
+[92mINFO [0m:      	              (29, 0.9682835820895522),
+[92mINFO [0m:      	              (30, 0.9713930348258707),
+[92mINFO [0m:      	              (31, 0.9738805970149254),
+[92mINFO [0m:      	              (32, 0.9751243781094527),
+[92mINFO [0m:      	              (33, 0.9838308457711443),
+[92mINFO [0m:      	              (34, 0.9813432835820896),
+[92mINFO [0m:      	              (35, 0.9738805970149254),
+[92mINFO [0m:      	              (36, 0.9769900497512438),
+[92mINFO [0m:      	              (37, 0.972636815920398),
+[92mINFO [0m:      	              (38, 0.9844527363184079),
+[92mINFO [0m:      	              (39, 0.9788557213930348),
+[92mINFO [0m:      	              (40, 0.9751243781094527),
+[92mINFO [0m:      	              (41, 0.9813432835820896),
+[92mINFO [0m:      	              (42, 0.9819651741293532),
+[92mINFO [0m:      	              (43, 0.9757462686567164),
+[92mINFO [0m:      	              (44, 0.9825870646766169),
+[92mINFO [0m:      	              (45, 0.9819651741293532),
+[92mINFO [0m:      	              (46, 0.9751243781094527),
+[92mINFO [0m:      	              (47, 0.9819651741293532),
+[92mINFO [0m:      	              (48, 0.9794776119402985),
+[92mINFO [0m:      	              (49, 0.9813432835820896),
+[92mINFO [0m:      	              (50, 0.9850746268656716)],
+[92mINFO [0m:      	 'recall_S': [(0, 0.0),
+[92mINFO [0m:      	              (1, 0.0),
+[92mINFO [0m:      	              (2, 0.5413669064748201),
+[92mINFO [0m:      	              (3, 0.6348920863309353),
+[92mINFO [0m:      	              (4, 0.09712230215827339),
+[92mINFO [0m:      	              (5, 0.8794964028776978),
+[92mINFO [0m:      	              (6, 0.6888489208633094),
+[92mINFO [0m:      	              (7, 0.8111510791366906),
+[92mINFO [0m:      	              (8, 0.7931654676258992),
+[92mINFO [0m:      	              (9, 0.579136690647482),
+[92mINFO [0m:      	              (10, 0.7715827338129496),
+[92mINFO [0m:      	              (11, 0.5755395683453237),
+[92mINFO [0m:      	              (12, 0.7428057553956835),
+[92mINFO [0m:      	              (13, 0.7176258992805755),
+[92mINFO [0m:      	              (14, 0.5629496402877698),
+[92mINFO [0m:      	              (15, 0.5629496402877698),
+[92mINFO [0m:      	              (16, 0.6223021582733813),
+[92mINFO [0m:      	              (17, 0.6312949640287769),
+[92mINFO [0m:      	              (18, 0.6115107913669064),
+[92mINFO [0m:      	              (19, 0.6906474820143885),
+[92mINFO [0m:      	              (20, 0.579136690647482),
+[92mINFO [0m:      	              (21, 0.6366906474820144),
+[92mINFO [0m:      	              (22, 0.6654676258992805),
+[92mINFO [0m:      	              (23, 0.7032374100719424),
+[92mINFO [0m:      	              (24, 0.7086330935251799),
+[92mINFO [0m:      	              (25, 0.6492805755395683),
+[92mINFO [0m:      	              (26, 0.60431654676259),
+[92mINFO [0m:      	              (27, 0.6294964028776978),
+[92mINFO [0m:      	              (28, 0.64568345323741),
+[92mINFO [0m:      	              (29, 0.5953237410071942),
+[92mINFO [0m:      	              (30, 0.6474820143884892),
+[92mINFO [0m:      	              (31, 0.6870503597122302),
+[92mINFO [0m:      	              (32, 0.6079136690647482),
+[92mINFO [0m:      	              (33, 0.5989208633093526),
+[92mINFO [0m:      	              (34, 0.6151079136690647),
+[92mINFO [0m:      	              (35, 0.6510791366906474),
+[92mINFO [0m:      	              (36, 0.6061151079136691),
+[92mINFO [0m:      	              (37, 0.5503597122302158),
+[92mINFO [0m:      	              (38, 0.6025179856115108),
+[92mINFO [0m:      	              (39, 0.6294964028776978),
+[92mINFO [0m:      	              (40, 0.6744604316546763),
+[92mINFO [0m:      	              (41, 0.6258992805755396),
+[92mINFO [0m:      	              (42, 0.6241007194244604),
+[92mINFO [0m:      	              (43, 0.6205035971223022),
+[92mINFO [0m:      	              (44, 0.6133093525179856),
+[92mINFO [0m:      	              (45, 0.60431654676259),
+[92mINFO [0m:      	              (46, 0.6546762589928058),
+[92mINFO [0m:      	              (47, 0.6205035971223022),
+[92mINFO [0m:      	              (48, 0.60431654676259),
+[92mINFO [0m:      	              (49, 0.6115107913669064),
+[92mINFO [0m:      	              (50, 0.6097122302158273)],
+[92mINFO [0m:      	 'recall_V': [(0, 1.0),
+[92mINFO [0m:      	              (1, 0.380524861878453),
+[92mINFO [0m:      	              (2, 0.4889502762430939),
+[92mINFO [0m:      	              (3, 0.9060773480662984),
+[92mINFO [0m:      	              (4, 0.7935082872928176),
+[92mINFO [0m:      	              (5, 0.7624309392265194),
+[92mINFO [0m:      	              (6, 0.9081491712707183),
+[92mINFO [0m:      	              (7, 0.8252762430939227),
+[92mINFO [0m:      	              (8, 0.5697513812154696),
+[92mINFO [0m:      	              (9, 0.9371546961325967),
+[92mINFO [0m:      	              (10, 0.9033149171270718),
+[92mINFO [0m:      	              (11, 0.9219613259668509),
+[92mINFO [0m:      	              (12, 0.8874309392265194),
+[92mINFO [0m:      	              (13, 0.8970994475138122),
+[92mINFO [0m:      	              (14, 0.914364640883978),
+[92mINFO [0m:      	              (15, 0.8024861878453039),
+[92mINFO [0m:      	              (16, 0.7748618784530387),
+[92mINFO [0m:      	              (17, 0.8197513812154696),
+[92mINFO [0m:      	              (18, 0.8328729281767956),
+[92mINFO [0m:      	              (19, 0.886049723756906),
+[92mINFO [0m:      	              (20, 0.8701657458563536),
+[92mINFO [0m:      	              (21, 0.8577348066298343),
+[92mINFO [0m:      	              (22, 0.9116022099447514),
+[92mINFO [0m:      	              (23, 0.8743093922651933),
+[92mINFO [0m:      	              (24, 0.6919889502762431),
+[92mINFO [0m:      	              (25, 0.8846685082872928),
+[92mINFO [0m:      	              (26, 0.8494475138121547),
+[92mINFO [0m:      	              (27, 0.8950276243093923),
+[92mINFO [0m:      	              (28, 0.886049723756906),
+[92mINFO [0m:      	              (29, 0.8929558011049724),
+[92mINFO [0m:      	              (30, 0.8487569060773481),
+[92mINFO [0m:      	              (31, 0.8535911602209945),
+[92mINFO [0m:      	              (32, 0.8501381215469613),
+[92mINFO [0m:      	              (33, 0.8591160220994475),
+[92mINFO [0m:      	              (34, 0.8680939226519337),
+[92mINFO [0m:      	              (35, 0.8397790055248618),
+[92mINFO [0m:      	              (36, 0.8522099447513812),
+[92mINFO [0m:      	              (37, 0.8363259668508287),
+[92mINFO [0m:      	              (38, 0.863950276243094),
+[92mINFO [0m:      	              (39, 0.835635359116022),
+[92mINFO [0m:      	              (40, 0.8218232044198895),
+[92mINFO [0m:      	              (41, 0.8466850828729282),
+[92mINFO [0m:      	              (42, 0.8529005524861878),
+[92mINFO [0m:      	              (43, 0.8687845303867403),
+[92mINFO [0m:      	              (44, 0.8577348066298343),
+[92mINFO [0m:      	              (45, 0.8162983425414365),
+[92mINFO [0m:      	              (46, 0.8349447513812155),
+[92mINFO [0m:      	              (47, 0.863950276243094),
+[92mINFO [0m:      	              (48, 0.8501381215469613),
+[92mINFO [0m:      	              (49, 0.8176795580110497),
+[92mINFO [0m:      	              (50, 0.8453038674033149)],
+[92mINFO [0m:      	 'weighted_f1': [(0, 0.008206931871361648),
+[92mINFO [0m:      	                 (1, 0.4109091330074622),
+[92mINFO [0m:      	                 (2, 0.27875031742758744),
+[92mINFO [0m:      	                 (3, 0.5521796705103648),
+[92mINFO [0m:      	                 (4, 0.836236959951384),
+[92mINFO [0m:      	                 (5, 0.40801041355785783),
+[92mINFO [0m:      	                 (6, 0.5890165473720271),
+[92mINFO [0m:      	                 (7, 0.481744835079926),
+[92mINFO [0m:      	                 (8, 0.5005590821320026),
+[92mINFO [0m:      	                 (9, 0.7853217401377046),
+[92mINFO [0m:      	                 (10, 0.509973895872051),
+[92mINFO [0m:      	                 (11, 0.8415469568882078),
+[92mINFO [0m:      	                 (12, 0.7634593580390492),
+[92mINFO [0m:      	                 (13, 0.7577624774499991),
+[92mINFO [0m:      	                 (14, 0.8979609881258165),
+[92mINFO [0m:      	                 (15, 0.9018561040880974),
+[92mINFO [0m:      	                 (16, 0.8892563666130332),
+[92mINFO [0m:      	                 (17, 0.8912559676836966),
+[92mINFO [0m:      	                 (18, 0.9130170467901408),
+[92mINFO [0m:      	                 (19, 0.8533832004846442),
+[92mINFO [0m:      	                 (20, 0.9087050484091675),
+[92mINFO [0m:      	                 (21, 0.8784457723050838),
+[92mINFO [0m:      	                 (22, 0.8727477309548001),
+[92mINFO [0m:      	                 (23, 0.8607641195654921),
+[92mINFO [0m:      	                 (24, 0.7943319135196981),
+[92mINFO [0m:      	                 (25, 0.9005559609622046),
+[92mINFO [0m:      	                 (26, 0.9301191327381099),
+[92mINFO [0m:      	                 (27, 0.9141891753666519),
+[92mINFO [0m:      	                 (28, 0.913114800525265),
+[92mINFO [0m:      	                 (29, 0.9204238068168857),
+[92mINFO [0m:      	                 (30, 0.9170423530844919),
+[92mINFO [0m:      	                 (31, 0.8934894042682995),
+[92mINFO [0m:      	                 (32, 0.9356222098875905),
+[92mINFO [0m:      	                 (33, 0.9278299044202127),
+[92mINFO [0m:      	                 (34, 0.9309971519722977),
+[92mINFO [0m:      	                 (35, 0.9213203755612076),
+[92mINFO [0m:      	                 (36, 0.935230555074531),
+[92mINFO [0m:      	                 (37, 0.9401331416030968),
+[92mINFO [0m:      	                 (38, 0.9301476386991213),
+[92mINFO [0m:      	                 (39, 0.9253682289124909),
+[92mINFO [0m:      	                 (40, 0.9009235204724911),
+[92mINFO [0m:      	                 (41, 0.9240994833927741),
+[92mINFO [0m:      	                 (42, 0.9314669304430174),
+[92mINFO [0m:      	                 (43, 0.9308483027832822),
+[92mINFO [0m:      	                 (44, 0.9348974691151818),
+[92mINFO [0m:      	                 (45, 0.9346655828683356),
+[92mINFO [0m:      	                 (46, 0.9105926262253106),
+[92mINFO [0m:      	                 (47, 0.920268971302713),
+[92mINFO [0m:      	                 (48, 0.9338043699484542),
+[92mINFO [0m:      	                 (49, 0.9336462586271858),
+[92mINFO [0m:      	                 (50, 0.9279391310462308)]}
+[92mINFO [0m:      
+  Macro F1:    0.7228
+  Weighted F1: 0.9213
+  Per-class F1: N=0.944  S=0.335  V=0.870  F=0.511  Q=0.954  
+  Confusion Matrix:
+              N       S       V       F       Q
+     ------------------------------------------
+    N |   16543    1233     114     140      88
+    S |     183     362       7       3       1
+    V |     134       7    1216      71      20
+    F |      27       0       6     129       0
+    Q |      36       0       6       0    1566
+
+  [Aggregated] Train Loss: 0.1924, Train Acc: 0.9302
+
+============================================================
+ [Server] Round 36 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9264
+  Macro F1:    0.7264
+  Weighted F1: 0.9352
+  Per-class F1: N=0.959  S=0.505  V=0.861  F=0.365  Q=0.942  
+  [Aggregated] Train Loss: 0.1567, Train Acc: 0.9359
+
+============================================================
+ [Server] Round 37 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9276
+  Macro F1:    0.7306
+  Weighted F1: 0.9401
+  Per-class F1: N=0.961  S=0.605  V=0.862  F=0.263  Q=0.963  
+  [Aggregated] Train Loss: 0.1683, Train Acc: 0.9329
+
+============================================================
+ [Server] Round 38 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9201
+  Macro F1:    0.7149
+  Weighted F1: 0.9301
+  Per-class F1: N=0.955  S=0.486  V=0.860  F=0.348  Q=0.926  
+  [Aggregated] Train Loss: 0.2282, Train Acc: 0.9124
+
+============================================================
+ [Server] Round 39 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9101
+  Macro F1:    0.7010
+  Weighted F1: 0.9254
+  Per-class F1: N=0.949  S=0.421  V=0.869  F=0.316  Q=0.950  
+  [Aggregated] Train Loss: 0.2269, Train Acc: 0.9145
+
+============================================================
+ [Server] Round 40 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8726
+  Macro F1:    0.6761
+  Weighted F1: 0.9009
+  Per-class F1: N=0.924  S=0.285  V=0.863  F=0.361  Q=0.947  
+  Confusion Matrix:
+              N       S       V       F       Q
+     ------------------------------------------
+    N |   15819    1687      99     403     110
+    S |     161     375       9      10       1
+    V |     119      10    1190     105      24
+    F |       9       0       3     150       0
+    Q |      31       0       8       1    1568
+
+  [Aggregated] Train Loss: 0.2180, Train Acc: 0.9177
+
+============================================================
+ [Server] Round 41 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9088
+  Macro F1:    0.6991
+  Weighted F1: 0.9241
+  Per-class F1: N=0.948  S=0.439  V=0.869  F=0.302  Q=0.938  
+  [Aggregated] Train Loss: 0.2063, Train Acc: 0.9207
+
+============================================================
+ [Server] Round 42 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9218
+  Macro F1:    0.7246
+  Weighted F1: 0.9315
+  Per-class F1: N=0.955  S=0.448  V=0.871  F=0.411  Q=0.937  
+  [Aggregated] Train Loss: 0.2367, Train Acc: 0.9224
+
+============================================================
+ [Server] Round 43 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9193
+  Macro F1:    0.7151
+  Weighted F1: 0.9308
+  Per-class F1: N=0.954  S=0.481  V=0.859  F=0.333  Q=0.949  
+  [Aggregated] Train Loss: 0.1823, Train Acc: 0.9284
+
+============================================================
+ [Server] Round 44 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9258
+  Macro F1:    0.7265
+  Weighted F1: 0.9349
+  Per-class F1: N=0.958  S=0.503  V=0.876  F=0.361  Q=0.935  
+  [Aggregated] Train Loss: 0.1656, Train Acc: 0.9277
+
+============================================================
+ [Server] Round 45 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9244
+  Macro F1:    0.7214
+  Weighted F1: 0.9347
+  Per-class F1: N=0.958  S=0.487  V=0.870  F=0.349  Q=0.943  
+  Confusion Matrix:
+              N       S       V       F       Q
+     ------------------------------------------
+    N |   16987     484      72     440     135
+    S |     204     336       7       8       1
+    V |     122       4    1182     113      27
+    F |       6       0       3     153       0
+    Q |      24       0       4       1    1579
+
+  [Aggregated] Train Loss: 0.1813, Train Acc: 0.9281
+
+============================================================
+ [Server] Round 46 - Global Model Evaluation
+============================================================
+  Accuracy:    0.8870
+  Macro F1:    0.6806
+  Weighted F1: 0.9106
+  Per-class F1: N=0.933  S=0.329  V=0.868  F=0.319  Q=0.954  
+  [Aggregated] Train Loss: 0.1894, Train Acc: 0.9208
+
+============================================================
+ [Server] Round 47 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9041
+  Macro F1:    0.6931
+  Weighted F1: 0.9203
+  Per-class F1: N=0.945  S=0.419  V=0.862  F=0.306  Q=0.935  
+  [Aggregated] Train Loss: 0.1915, Train Acc: 0.9286
+
+============================================================
+ [Server] Round 48 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9208
+  Macro F1:    0.7155
+  Weighted F1: 0.9338
+  Per-class F1: N=0.956  S=0.510  V=0.866  F=0.291  Q=0.955  
+  [Aggregated] Train Loss: 0.1601, Train Acc: 0.9310
+
+============================================================
+ [Server] Round 49 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9204
+  Macro F1:    0.7140
+  Weighted F1: 0.9336
+  Per-class F1: N=0.956  S=0.499  V=0.870  F=0.293  Q=0.952  
+  [Aggregated] Train Loss: 0.1540, Train Acc: 0.9318
+
+============================================================
+ [Server] Round 50 - Global Model Evaluation
+============================================================
+  Accuracy:    0.9149
+  Macro F1:    0.7075
+  Weighted F1: 0.9279
+  Per-class F1: N=0.952  S=0.507  V=0.856  F=0.292  Q=0.931  
+  Confusion Matrix:
+              N       S       V       F       Q
+     ------------------------------------------
+    N |   16731     438     164     595     190
+    S |     187     339      12      16       2
+    V |      90       4    1224     111      19
+    F |       5       0       6     151       0
+    Q |      17       0       6       1    1584
+
+
+============================================================
+ [Server] Federated learning completed
+ Best model: /home/samarth-guddad/Documents/Project/Inhouse/FedHealth/runs/20260405_201507/checkpoints/global_model_best.pt
+ Final model: /home/samarth-guddad/Documents/Project/Inhouse/FedHealth/runs/20260405_201507/checkpoints/final_global_model.pth
+ Metrics log: /home/samarth-guddad/Documents/Project/Inhouse/FedHealth/runs/20260405_201507/logs/server_metrics.csv
+============================================================

@@ -1,0 +1,222 @@
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_numpy_client() is deprecated. 
+	Instead, use `flwr.client.start_client()` by ensuring you first call the `.to_client()` method as shown below: 
+	flwr.client.start_client(
+		server_address='<IP>:<PORT>',
+		client=FlowerClient().to_client(), # <-- where FlowerClient is of type flwr.client.NumPyClient object
+	)
+	Using `start_numpy_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_client() is deprecated.
+	Instead, use the `flower-supernode` CLI command to start a SuperNode as shown below:
+
+		$ flower-supernode --insecure --superlink='<IP>:<PORT>'
+
+	To view all available options, run:
+
+		$ flower-supernode --help
+
+	Using `start_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 298c75b0-13c5-4dc3-83a3-c5493c6009a1
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message e8d8faa3-802a-4300-b823-93a3b055f519
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 7216599c-95b4-4aa1-bbf9-86fe32f07148
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 4ebf0015-cc87-4f94-b6f7-633950334ddf
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 5791b6e7-8a44-41f7-877e-4d6d638b1964
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 320b50e3-5540-47f6-a18f-676b307bf3ac
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message a94573d2-35a9-4be0-9661-6c5b34f9195d
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 8b71f87b-ebe0-47f3-96db-2fbd3d1e768e
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message e156aa69-a5b5-4a4d-b558-221f5195d2f9
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message fa826e47-94bc-467d-96ed-04c655bb2e6f
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message c54ed628-3d26-478a-8c0b-207f08607990
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 221b05f8-1ba1-4cac-8695-be4cee5ad4c1
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 18632ae9-3100-4333-a448-821abd5bda05
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 1e954fac-2841-4a2b-83ac-86e4c3418b9a
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 2e4d0b8d-8abf-4d02-a88a-9dd7ef0b6e53
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 1e7870da-c3c5-478f-9382-83e1f013b3d4
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message e69136ea-3849-4b33-bd1e-4baf7388f845
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message bfd06586-271c-4a87-b49b-cec25ce46ae4
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 7f6be972-4210-4532-8350-3103afc824a5
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 5a3fa8b9-6898-4a82-9554-a04746bca150
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 6c2567e4-e7fe-4467-abc1-80eb77007762
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message c82ede48-5560-4b00-8b7b-2c9dd7bf8eba
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 907c6ff1-b5a1-4141-8711-8cacfc2416ea
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 828018a1-ade4-437d-abe3-327a7e89338a
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message ac916209-2414-4b60-a5d7-ba2596c8bcc9
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message f07ef2ea-54a4-4764-a298-f750cb4dd411
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 6652a7d0-df1c-4494-ad8c-62ee5a2de94b
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message ed8c7d29-c2ab-4a94-afc4-c6e06ba3b342
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message b3c1bd8c-16ad-4f52-844b-860f7f26b173
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message c095a622-3224-4aed-a4b3-18110ad75fb2
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 7a2c92ae-bf40-48a8-bc54-763607dd3f88
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 51aea670-dde0-4a84-b296-6ff2fb53c5fa
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message d8f635a2-092f-443d-9ff5-a78f6faeb899
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message d3355a7f-ac17-46b1-90bb-1e710a08e845
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message ab1fcc76-3438-44f0-a1e9-49f9f9a72933
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 75e584a3-2ac1-47a7-b071-3605f15af7d7
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 5b21c62c-d75e-4e9b-84cf-5f6a3fbaa430
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 794f2408-d840-4345-b27b-61ef74b8a404
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message c592025a-954a-44c1-b998-fc55ed1b1691
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 85e3775d-7528-4e82-92fe-f787497e1148
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message f2c6bf5e-df7d-4ed7-9a55-ddf70af9db69
+[92mINFO [0m:      Sent reply
+[Client 2] Loaded 3586 samples
+[Client 2] Distribution: N: 81 (2.3%), S: 359 (10.0%), V: 16 (0.4%), Q: 3130 (87.3%)
+[Hospital Node 2] Starting LIVE edge inference for Patient_Node_2
+[Hospital Node 2] Local Clinical Monitor running at http://0.0.0.0:8002/
+[Hospital Node 2] Joining Global Training Network...
+[Client 2] Training - Loss: 2.9220, Acc: 0.3640
+[Client 2] Evaluation - Loss: 3.4834, Acc: 0.6011, Macro-F1: 0.2172
+[Client 2] Training - Loss: 2.4402, Acc: 0.4308
+[Client 2] Evaluation - Loss: 2.7825, Acc: 0.2762, Macro-F1: 0.1478
+[Client 2] Training - Loss: 1.5508, Acc: 0.6202
+[Client 2] Evaluation - Loss: 1.3810, Acc: 0.7782, Macro-F1: 0.3768
+[Client 2] Training - Loss: 1.2587, Acc: 0.7215
+[Client 2] Evaluation - Loss: 1.0906, Acc: 0.9135, Macro-F1: 0.4088
+[Client 2] Training - Loss: 0.9831, Acc: 0.8293
+[Client 2] Evaluation - Loss: 0.9685, Acc: 0.9066, Macro-F1: 0.4211
+[Client 2] Training - Loss: 1.0149, Acc: 0.8059
+[Client 2] Evaluation - Loss: 1.0990, Acc: 0.8982, Macro-F1: 0.4237
+[Client 2] Training - Loss: 1.0579, Acc: 0.8379
+[Client 2] Evaluation - Loss: 1.0023, Acc: 0.8563, Macro-F1: 0.5021
+[Client 2] Training - Loss: 0.7613, Acc: 0.8692
+[Client 2] Evaluation - Loss: 0.9580, Acc: 0.9052, Macro-F1: 0.4114
+[Client 2] Training - Loss: 0.9693, Acc: 0.8663
+[Client 2] Evaluation - Loss: 1.2467, Acc: 0.9247, Macro-F1: 0.4665
+[Client 2] Training - Loss: 0.8242, Acc: 0.8853
+[Client 2] Evaluation - Loss: 0.8955, Acc: 0.9317, Macro-F1: 0.4674
+[Client 2] Training - Loss: 0.5767, Acc: 0.9163
+[Client 2] Evaluation - Loss: 1.0535, Acc: 0.9400, Macro-F1: 0.5025
+[Client 2] Training - Loss: 0.6854, Acc: 0.8899
+[Client 2] Evaluation - Loss: 1.0685, Acc: 0.9135, Macro-F1: 0.4540
+[Client 2] Training - Loss: 0.6392, Acc: 0.9005
+[Client 2] Evaluation - Loss: 1.0252, Acc: 0.9386, Macro-F1: 0.5008
+[Client 2] Training - Loss: 0.7399, Acc: 0.8852
+[Client 2] Evaluation - Loss: 1.1569, Acc: 0.9038, Macro-F1: 0.4572
+[Client 2] Training - Loss: 0.6380, Acc: 0.9076
+[Client 2] Evaluation - Loss: 0.8249, Acc: 0.9247, Macro-F1: 0.4897
+[Client 2] Training - Loss: 0.6182, Acc: 0.9115
+[Client 2] Evaluation - Loss: 1.0069, Acc: 0.9289, Macro-F1: 0.4988
+[Client 2] Training - Loss: 0.6780, Acc: 0.9059
+[Client 2] Evaluation - Loss: 0.8335, Acc: 0.9205, Macro-F1: 0.4717
+[Client 2] Training - Loss: 0.4676, Acc: 0.9242
+[Client 2] Evaluation - Loss: 0.8525, Acc: 0.9219, Macro-F1: 0.4814
+[Client 2] Training - Loss: 0.5298, Acc: 0.9209
+[Client 2] Evaluation - Loss: 0.7911, Acc: 0.9317, Macro-F1: 0.5051
+[Client 2] Training - Loss: 0.4741, Acc: 0.9170
+[Client 2] Evaluation - Loss: 0.8717, Acc: 0.9177, Macro-F1: 0.4852
+[Client 2] Training - Loss: 0.4511, Acc: 0.9153
+Traceback (most recent call last):
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/hospital_node.py", line 311, in <module>
+    main()
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/hospital_node.py", line 303, in main
+    fl.client.start_numpy_client(
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/flwr/compat/client/app.py", line 622, in start_numpy_client
+    start_client(
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/flwr/compat/client/app.py", line 181, in start_client
+    start_client_internal(
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/flwr/compat/client/app.py", line 392, in start_client_internal
+    message = receive()
+              ^^^^^^^^^
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/flwr/compat/client/grpc_client/connection.py", line 143, in receive
+    proto = next(server_message_iterator)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/grpc/_channel.py", line 538, in __next__
+    return self._next()
+           ^^^^^^^^^^^^
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/grpc/_channel.py", line 947, in _next
+    _common.wait(self._state.condition.wait, _response_ready)
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/grpc/_common.py", line 154, in wait
+    _wait_once(wait_fn, MAXIMUM_WAIT_TIMEOUT, spin_cb)
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/grpc/_common.py", line 114, in _wait_once
+    wait_fn(timeout=timeout)
+  File "/usr/lib/python3.12/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

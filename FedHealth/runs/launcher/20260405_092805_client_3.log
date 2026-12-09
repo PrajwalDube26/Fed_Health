@@ -1,0 +1,118 @@
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_numpy_client() is deprecated. 
+	Instead, use `flwr.client.start_client()` by ensuring you first call the `.to_client()` method as shown below: 
+	flwr.client.start_client(
+		server_address='<IP>:<PORT>',
+		client=FlowerClient().to_client(), # <-- where FlowerClient is of type flwr.client.NumPyClient object
+	)
+	Using `start_numpy_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_client() is deprecated.
+	Instead, use the `flower-supernode` CLI command to start a SuperNode as shown below:
+
+		$ flower-supernode --insecure --superlink='<IP>:<PORT>'
+
+	To view all available options, run:
+
+		$ flower-supernode --help
+
+	Using `start_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 0c14f3b1-80ec-4762-828c-b93709d15bb8
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 6b473a16-88d8-4e40-a69a-6f7d581f34f4
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message a09a90f9-5503-45f4-86be-1546abb5bec7
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message b7f1b106-fb5e-4f7b-a63d-3d2839645c4b
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message e32c3069-b3d2-4452-ac83-4f3e1db4c3f1
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message c3744733-76f0-481d-b77a-65d1d9b23c3c
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 8e496daf-5dc6-49de-a287-5412f0bb7d6f
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 7a891781-886f-41ae-8e0d-8707e60c4d47
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message dc16f9af-6571-4688-9fba-32502caece08
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message e838eb49-6c54-483e-9452-3bf9917a6843
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message f01e5a37-4480-490c-aba7-eb6778eb02f8
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 36976f3a-8f68-41c4-8024-0f9927cc93bb
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message f9da7c38-67fd-4225-a200-1feb2d92b31a
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message d5287d9d-6441-4aad-a54b-a37272e0e450
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 4f0868fa-2153-4f95-9e40-e06dee8606d0
+[92mINFO [0m:      Sent reply
+[Client 3] Loaded 8026 samples
+[Client 3] Distribution: N: 4881 (60.8%), S: 20 (0.2%), V: 153 (1.9%), F: 410 (5.1%), Q: 2562 (31.9%)
+[Hospital Node 3] Local Clinical Monitor running at http://0.0.0.0:8003/
+[Hospital Node 3] Starting LIVE edge inference for Patient_Node_3
+[Hospital Node 3] Joining Global Training Network...
+[Client 3] Training - Loss: 2.8715, Acc: 0.2862
+[Client 3] Evaluation - Loss: 2.6959, Acc: 0.3022, Macro-F1: 0.1484
+[Client 3] Training - Loss: 2.3756, Acc: 0.3926
+[Client 3] Evaluation - Loss: 3.3948, Acc: 0.3140, Macro-F1: 0.0956
+[Client 3] Training - Loss: 2.4131, Acc: 0.3844
+[Client 3] Evaluation - Loss: 3.8104, Acc: 0.0019, Macro-F1: 0.0007
+[Client 3] Training - Loss: 1.6747, Acc: 0.5211
+[Client 3] Evaluation - Loss: 3.9781, Acc: 0.0411, Macro-F1: 0.0245
+[Client 3] Training - Loss: 1.8628, Acc: 0.4715
+[Client 3] Evaluation - Loss: 3.3279, Acc: 0.3140, Macro-F1: 0.0956
+[Client 3] Training - Loss: 2.2512, Acc: 0.4134
+[Client 3] Evaluation - Loss: 4.5343, Acc: 0.3140, Macro-F1: 0.0956
+[Client 3] Training - Loss: 2.2224, Acc: 0.4267
+[Client 3] Evaluation - Loss: 3.5201, Acc: 0.3140, Macro-F1: 0.0956
+[Client 3] Training - Loss: 2.0634, Acc: 0.5596
+Traceback (most recent call last):
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/hospital_node.py", line 311, in <module>
+    main()
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/hospital_node.py", line 303, in main
+    fl.client.start_numpy_client(
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/flwr/compat/client/app.py", line 622, in start_numpy_client
+    start_client(
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/flwr/compat/client/app.py", line 181, in start_client
+    start_client_internal(
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/flwr/compat/client/app.py", line 392, in start_client_internal
+    message = receive()
+              ^^^^^^^^^
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/flwr/compat/client/grpc_client/connection.py", line 143, in receive
+    proto = next(server_message_iterator)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/grpc/_channel.py", line 538, in __next__
+    return self._next()
+           ^^^^^^^^^^^^
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/grpc/_channel.py", line 947, in _next
+    _common.wait(self._state.condition.wait, _response_ready)
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/grpc/_common.py", line 154, in wait
+    _wait_once(wait_fn, MAXIMUM_WAIT_TIMEOUT, spin_cb)
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/grpc/_common.py", line 114, in _wait_once
+    wait_fn(timeout=timeout)
+  File "/usr/lib/python3.12/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

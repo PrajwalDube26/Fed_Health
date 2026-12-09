@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<<<<<<< HEAD
+  <title>FedHealth Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+=======
+  <title>FedHealth — Federated ECG Arrhythmia Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+>>>>>>> 5fd3efe (Add hospital dashboard and update ECG monitoring)
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+
+<body>
+<<<<<<< HEAD
+  <div class="mesh-background"></div>
+  
+  <div class="dashboard-wrapper">
+    <header class="glass-header">
+      <div class="header-left">
+        <div class="logo">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="logo-icon"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div>
+          <h1>FedHealth Intelligence</h1>
+          <p class="subtitle">Federation Orchestrator — Privacy-First ML</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="session-selector-pane">
+          <span class="status-pulse glow-active"></span>
+          <select id="session-selector" title="Select Training Session"></select>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      
+      <!-- Primary Assessment (Left content) -->
+      <div class="grid-primary" style="grid-column: 1 / -1;">
+        
+        <!-- Summary Cards Array -->
+        <section class="summary-section" id="summary-content">
+          <!-- Populated by app.js -->
+        </section>
+
+        <!-- Retrain Trigger & Global Status -->
+        <section class="control-section glass-card" style="margin-top: 1.5rem; text-align: center; padding: 2rem;">
+          <h2 style="font-size: 1.75rem; margin-bottom: 0.5rem;">Global Network Weights Status</h2>
+          <p class="text-muted" style="margin-bottom: 1.5rem;">The central orchestrator is currently aggregating intelligence from edge nodes.</p>
+          <button id="btn-retrain" class="premium-button">
+            TRIGGER GLOBAL RETRAINING
+            <svg style="margin-left:8px; vertical-align:middle;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+          </button>
+          <div id="retrain-status" style="margin-top: 1rem; color: var(--accent-green); height: 1.5rem; font-weight: 500;"></div>
+        </section>
+
+        <!-- Active Connect Patients Flow -->
+        <section class="patients-section glass-card" style="margin-top: 1.5rem;">
+          <header class="card-header">
+            <h2>Federated Hospital Endpoints</h2>
+            <p class="section-desc">Active institutional models ready for aggregation.</p>
+          </header>
+          <div class="federation-grid" id="patients-grid">
+            <p class="text-muted text-sm">Waiting for edge connections...</p>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+  </div>
+=======
+  <!-- Header with Navigation Tabs -->
+  <header>
+    <div class="header-main">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+        </div>
+        <div>
+          <h1>FedHealth Intelligence</h1>
+          <p class="tagline">Privacy-Preserving Federated ECG Arrhythmia Monitoring Network</p>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <span class="status-indicator pulse"></span>
+        <span class="status-text">FL Network Online</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-view="global">
+        <span class="tab-icon">🌐</span>
+        <span class="tab-label">Global Server Hub</span>
+      </button>
+      <button class="nav-tab" data-view="hospital-1">
+        <span class="tab-icon">🏥</span>
+        <span class="tab-label">Hospital 1: Apollo Cardiology (Mumbai)</span>
+        <span class="tab-badge cyan">Node 01</span>
+      </button>
+      <button class="nav-tab" data-view="hospital-2">
+        <span class="tab-icon">🏥</span>
+        <span class="tab-label">Hospital 2: Metro Heart (Delhi)</span>
+        <span class="tab-badge yellow">Node 02</span>
+      </button>
+      <button class="nav-tab" data-view="hospital-3">
+        <span class="tab-icon">🏥</span>
+        <span class="tab-label">Hospital 3: City Care (Bangalore)</span>
+        <span class="tab-badge red">Node 03</span>
+      </button>
+      <button class="nav-tab" data-view="comparison">
+        <span class="tab-icon">🔀</span>
+        <span class="tab-label">3-Hospital Data Skew & Topology</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="mainContainer">
+
+    <!-- ========================================================
+         VIEW 1: GLOBAL SERVER VIEW
+         ======================================================== -->
+    <div id="view-global" class="view-panel active">
+      <div class="view-header">
+        <div class="view-title-group">
+          <h2>Central Server Aggregation Hub</h2>
+          <p class="view-desc">Global federated learning performance evaluated on centralized test partition across all
+            rounds.</p>
+        </div>
+        <div id="session-selector-container">
+          <label for="session-selector">Training Session:</label>
+          <select id="session-selector"></select>
+        </div>
+      </div>
+
+      <!-- Top Summary Cards -->
+      <section id="summary" class="card">
+        <div id="summary-content">
+          <p>Loading server metrics...</p>
+        </div>
+      </section>
+
+      <div class="grid-2col">
+        <!-- Global Charts -->
+        <section id="charts" class="card">
+          <h2>Global Model Performance Curves</h2>
+          <p class="section-help">Convergence on central test partition (AAMI 5-class standard).</p>
+          <div class="chart-container">
+            <canvas id="accuracyChart"></canvas>
+          </div>
+          <div class="chart-container">
+            <canvas id="macroF1Chart"></canvas>
+          </div>
+        </section>
+
+        <!-- Round Details -->
+        <section id="rounds" class="card">
+          <h2>Round-by-Round Metrics</h2>
+          <p class="section-help">Per-class F1-scores and accuracy across completed FL rounds.</p>
+          <div class="table-container">
+            <table id="rounds-table">
+              <thead>
+                <tr id="rounds-header-row"></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Global Alerts Feed -->
+      <section id="alerts" class="card mt-4">
+        <div class="card-header-flex">
+          <div>
+            <h2>Real-time Arrhythmia Alerts (Global Feed)</h2>
+            <p class="section-help">Live high-confidence arrhythmia detections streamed from all hospital telemetry
+              nodes.</p>
+          </div>
+          <span class="badge live-badge">Live Telemetry</span>
+        </div>
+        <div class="table-container">
+          <table id="alerts-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Patient / Node</th>
+                <th>Class</th>
+                <th>Severity</th>
+                <th>Clinical Alert Details</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================
+         VIEW 2, 3, 4: HOSPITAL SPECIFIC VIEWS (Dynamic Template)
+         ======================================================== -->
+    <div id="view-hospital" class="view-panel">
+      <!-- Hospital Banner & Privacy Shield -->
+      <div class="hospital-banner card">
+        <div class="hospital-info">
+          <div class="hospital-badge-large" id="hospBadge">🏥</div>
+          <div>
+            <h2 id="hospName">Apollo Cardiology Institute</h2>
+            <div class="hospital-meta-tags">
+              <span class="meta-tag" id="hospNodeId">Node: Hospital_Node_01</span>
+              <span class="meta-tag" id="hospLocation">City: Mumbai</span>
+              <span class="meta-tag" id="hospWard">Ward: Cardiology ICU Telemetry</span>
+              <span class="meta-tag" id="hospPort">Channel: 127.0.0.1:8080 (gRPC-TLS)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="privacy-guarantee-card">
+          <div class="privacy-icon">🛡️</div>
+          <div>
+            <h4>100% Data Privacy Guaranteed</h4>
+            <p>Raw ECG waveforms stay strictly on-premises. Only local ResNet weights (<0.5 MB) are shared with the
+                Central Server.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hospital Stats Cards -->
+      <div class="hospital-stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🩺</div>
+          <div class="stat-details">
+            <span class="stat-label">Local Patient Samples</span>
+            <span class="stat-value" id="hospSampleCount">2,000 Heartbeats</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🧬</div>
+          <div class="stat-details">
+            <span class="stat-label">Clinical Data Skew</span>
+            <span class="stat-value text-accent" id="hospCondition">Supraventricular Bias</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">🧠</div>
+          <div class="stat-details">
+            <span class="stat-label">Local Model Architecture</span>
+            <span class="stat-value">1D-ResNet (135K params)</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-details">
+            <span class="stat-label">Local Training Hyperparams</span>
+            <span class="stat-value">3 Epochs | Focal Loss &gamma;=2</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Hospital Dashboard Grid -->
+      <div class="grid-2col mt-4">
+        <!-- Live ECG Oscilloscope Monitor -->
+        <section class="card oscilloscope-card">
+          <div class="card-header-flex">
+            <div>
+              <h2>Live Hospital Telemetry (Bedside ECG Monitor)</h2>
+              <p class="section-help">Lead II real-time continuous waveform with R-Peak QRS detection.</p>
+            </div>
+            <div class="ecg-monitor-controls">
+              <span class="live-pulse-dot"></span>
+              <span class="ecg-bpm" id="hospBpm">72 BPM</span>
+            </div>
+          </div>
+
+          <!-- Oscilloscope Screen -->
+          <div class="oscilloscope-container">
+            <div class="oscilloscope-grid"></div>
+            <canvas id="ecgOscilloscope" width="600" height="200"></canvas>
+            <div class="oscilloscope-overlay">
+              <span class="lead-label">LEAD II (360 Hz)</span>
+              <span class="rhythm-label" id="currentRhythmLabel">Sinus Rhythm (Normal)</span>
+              <span class="gain-label">10mm/mV &middot; 25mm/s</span>
+            </div>
+          </div>
+
+          <!-- Waveform Class Picker -->
+          <div class="waveform-picker">
+            <span class="picker-label">Simulate Bedside Heartbeat:</span>
+            <div class="picker-buttons">
+              <button class="picker-btn active" data-class="N">Normal (N)</button>
+              <button class="picker-btn" data-class="S">Supraventricular (S)</button>
+              <button class="picker-btn" data-class="V">Ventricular Ectopic (V)</button>
+              <button class="picker-btn" data-class="F">Fusion (F)</button>
+              <button class="picker-btn" data-class="Q">Paced / Unknown (Q)</button>
+            </div>
+          </div>
+
+          <!-- Classification Output Box -->
+          <div class="telemetry-classification-box" id="telemetryClassBox">
+            <div class="tc-item">
+              <span class="tc-label">Local AI Prediction:</span>
+              <span class="tc-val" id="tcPredName">Normal (N)</span>
+            </div>
+            <div class="tc-item">
+              <span class="tc-label">Confidence:</span>
+              <span class="tc-val" id="tcConfidence">98.4%</span>
+            </div>
+            <div class="tc-item">
+              <span class="tc-label">Inference Latency:</span>
+              <span class="tc-val text-green" id="tcLatency">
+                < 4 ms</span>
+            </div>
+            <div class="tc-item">
+              <span class="tc-label">Clinical Status:</span>
+              <span class="badge normal" id="tcStatusBadge">Normal Rhythm</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Hospital Data Distribution -->
+        <section class="card">
+          <h2>Private Local Dataset Distribution</h2>
+          <p class="section-help">Heterogeneous class distribution in this hospital (Non-IID Dirichlet &alpha;=0.5).</p>
+          <div class="chart-container-donut">
+            <canvas id="hospitalDistChart"></canvas>
+          </div>
+          <div class="class-breakdown-list" id="hospitalClassBreakdown">
+            <!-- Populated via JS -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Hospital Recent Alerts -->
+      <section class="card mt-4">
+        <h2>Hospital Telemetry Alert Log</h2>
+        <p class="section-help">Alert history recorded from this hospital's bedside monitoring machines.</p>
+        <div class="table-container">
+          <table id="hosp-alerts-table">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Class</th>
+                <th>Confidence</th>
+                <th>Severity</th>
+                <th>Clinical Alert</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================
+         VIEW 5: 3-HOSPITAL NETWORK & TOPOLOGY COMPARISON
+         ======================================================== -->
+    <div id="view-comparison" class="view-panel">
+      <div class="view-header">
+        <div>
+          <h2>3-Hospital Federated Network & Data Skew Comparison</h2>
+          <p class="view-desc">Illustrates how Federated Learning enables cross-hospital collaboration without violating
+            patient privacy.</p>
+        </div>
+      </div>
+
+      <!-- Federated Topology Visualizer -->
+      <section class="card topology-card">
+        <h2>Federated Learning Architecture & Data Flow</h2>
+        <div class="topology-diagram">
+          <!-- Server Node -->
+          <div class="top-node server-node">
+            <div class="node-icon">🌐</div>
+            <div class="node-title">Central FL Aggregation Server</div>
+            <div class="node-desc">FedAvg Aggregator & Evaluator (Port 8080)</div>
+            <span class="node-tag">Global ResNet Model</span>
+          </div>
+
+          <!-- Connection Arrows -->
+          <div class="topology-connectors">
+            <div class="connector-line">
+              <span class="conn-tag">gRPC (TLS) &middot; Weights Only &uarr;&darr;</span>
+            </div>
+            <div class="connector-line">
+              <span class="conn-tag">gRPC (TLS) &middot; Weights Only &uarr;&darr;</span>
+            </div>
+            <div class="connector-line">
+              <span class="conn-tag">gRPC (TLS) &middot; Weights Only &uarr;&darr;</span>
+            </div>
+          </div>
+
+          <!-- Hospital Nodes -->
+          <div class="hospital-nodes-row">
+            <div class="top-node hospital-node h1-border">
+              <div class="node-icon">🏥</div>
+              <div class="node-title">Hospital 1 (Apollo - Mumbai)</div>
+              <div class="node-desc">2,000 Private ECG Records</div>
+              <span class="node-pill cyan">High Supraventricular (PACs)</span>
+              <div class="privacy-lock">🔒 Zero Patient Data Leaves</div>
+            </div>
+
+            <div class="top-node hospital-node h2-border">
+              <div class="node-icon">🏥</div>
+              <div class="node-title">Hospital 2 (Metro Heart - Delhi)</div>
+              <div class="node-desc">2,000 Private ECG Records</div>
+              <span class="node-pill yellow">High Paced/Unknown (Q)</span>
+              <div class="privacy-lock">🔒 Zero Patient Data Leaves</div>
+            </div>
+
+            <div class="top-node hospital-node h3-border">
+              <div class="node-icon">🏥</div>
+              <div class="node-title">Hospital 3 (City Care - Bangalore)</div>
+              <div class="node-desc">2,000 Private ECG Records</div>
+              <span class="node-pill red">High Ventricular Ectopic (PVCs)</span>
+              <div class="privacy-lock">🔒 Zero Patient Data Leaves</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Side by Side Data Skew Chart -->
+      <div class="grid-2col mt-4">
+        <section class="card">
+          <h2>Non-IID Data Heterogeneity Across Hospitals</h2>
+          <p class="section-help">Dirichlet distribution (&alpha;=0.5) creates unique class imbalances in each hospital.
+          </p>
+          <div class="chart-container" style="height: 340px;">
+            <canvas id="comparisonBarChart"></canvas>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Hospital Network Comparison Matrix</h2>
+          <p class="section-help">Comparison of patient distributions, dominant pathologies, and training roles.</p>
+          <div class="table-container">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Hospital Node</th>
+                  <th>Private Dataset</th>
+                  <th>Dominant Arrhythmia</th>
+                  <th>Local Epochs</th>
+                  <th>Privacy Status</th>
+                </tr>
+              </thead>
+              <tbody id="comparisonTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <span><strong>FedHealth</strong> &middot; Real-time Federated Learning for Healthcare</span>
+      <span>AAMI Standard: N (Normal), S (Supraventricular), V (Ventricular), F (Fusion), Q (Unknown/Paced)</span>
+    </div>
+  </footer>
+>>>>>>> 5fd3efe (Add hospital dashboard and update ECG monitoring)
+
+  <script src="/static/app.js"></script>
+</body>
+
+</html>

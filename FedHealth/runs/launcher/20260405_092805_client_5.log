@@ -1,0 +1,114 @@
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_numpy_client() is deprecated. 
+	Instead, use `flwr.client.start_client()` by ensuring you first call the `.to_client()` method as shown below: 
+	flwr.client.start_client(
+		server_address='<IP>:<PORT>',
+		client=FlowerClient().to_client(), # <-- where FlowerClient is of type flwr.client.NumPyClient object
+	)
+	Using `start_numpy_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[93mWARNING [0m:   DEPRECATED FEATURE: flwr.client.start_client() is deprecated.
+	Instead, use the `flower-supernode` CLI command to start a SuperNode as shown below:
+
+		$ flower-supernode --insecure --superlink='<IP>:<PORT>'
+
+	To view all available options, run:
+
+		$ flower-supernode --help
+
+	Using `start_client()` is deprecated.
+
+            This is a deprecated feature. It will be removed
+            entirely in future versions of Flower.
+        
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message d8ecee10-3a0d-468d-a8a6-7cb59c61ac95
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message e57dd946-c051-4552-ad61-1cae33ac2f55
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message d57a3fe3-dd3c-4e32-b03f-d1e49e9a751c
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 1b1fcdf5-7416-45bc-a9f8-eda85228f100
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 46a7f13b-cf3e-476e-b1dc-e1a5b8c8a499
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 2c062650-5cae-43c4-b449-8aa7da95aba8
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 32fb11cd-1cd2-4de4-952e-9e72d727bef5
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message f98e1731-c835-4822-adbe-727b90cbc271
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 7ac04937-f40f-464f-83fa-50174c20060a
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message e0d639e4-bcd1-4c77-bba6-0f643d2b80a0
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message 8eeb1317-6451-470e-965c-ec47ed6acc0b
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 87a45957-f877-42e9-b37a-a2c819584ff2
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: evaluate message a915f877-b051-4b5c-a6be-87b621659832
+[92mINFO [0m:      Sent reply
+[92mINFO [0m:      
+[92mINFO [0m:      Received: train message 09969975-8557-4256-9b1a-9fdeb6ef45c7
+[92mINFO [0m:      Sent reply
+[Client 5] Loaded 57256 samples
+[Client 5] Distribution: N: 55090 (96.2%), S: 24 (0.0%), V: 2137 (3.7%), Q: 5 (0.0%)
+[Hospital Node 5] Local Clinical Monitor running at http://0.0.0.0:8005/
+[Hospital Node 5] Starting LIVE edge inference for Patient_Node_5
+[Hospital Node 5] Joining Global Training Network...
+[Client 5] Evaluation - Loss: 3.0148, Acc: 0.0373, Macro-F1: 0.0389
+[Client 5] Training - Loss: 4.6908, Acc: 0.2756
+[Client 5] Evaluation - Loss: 2.9118, Acc: 0.0001, Macro-F1: 0.0000
+[Client 5] Training - Loss: 5.1861, Acc: 0.1982
+[Client 5] Evaluation - Loss: 2.8317, Acc: 0.0003, Macro-F1: 0.0001
+[Client 5] Training - Loss: 4.3968, Acc: 0.3188
+[Client 5] Evaluation - Loss: 2.7043, Acc: 0.0710, Macro-F1: 0.0343
+[Client 5] Training - Loss: 6.1232, Acc: 0.2216
+[Client 5] Evaluation - Loss: 2.9511, Acc: 0.0001, Macro-F1: 0.0000
+[Client 5] Training - Loss: 4.2994, Acc: 0.1298
+[Client 5] Evaluation - Loss: 2.6943, Acc: 0.0001, Macro-F1: 0.0000
+[Client 5] Training - Loss: 4.0368, Acc: 0.0985
+[Client 5] Evaluation - Loss: 2.6389, Acc: 0.0001, Macro-F1: 0.0000
+[Client 5] Training - Loss: 4.1071, Acc: 0.3325
+Traceback (most recent call last):
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/hospital_node.py", line 311, in <module>
+    main()
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/hospital_node.py", line 303, in main
+    fl.client.start_numpy_client(
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/flwr/compat/client/app.py", line 622, in start_numpy_client
+    start_client(
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/flwr/compat/client/app.py", line 181, in start_client
+    start_client_internal(
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/flwr/compat/client/app.py", line 392, in start_client_internal
+    message = receive()
+              ^^^^^^^^^
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/flwr/compat/client/grpc_client/connection.py", line 143, in receive
+    proto = next(server_message_iterator)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/grpc/_channel.py", line 538, in __next__
+    return self._next()
+           ^^^^^^^^^^^^
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/grpc/_channel.py", line 947, in _next
+    _common.wait(self._state.condition.wait, _response_ready)
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/grpc/_common.py", line 154, in wait
+    _wait_once(wait_fn, MAXIMUM_WAIT_TIMEOUT, spin_cb)
+  File "/home/samarth-guddad/Documents/Project/Inhouse/FedHealth/.venv/lib/python3.12/site-packages/grpc/_common.py", line 114, in _wait_once
+    wait_fn(timeout=timeout)
+  File "/usr/lib/python3.12/threading.py", line 359, in wait
+    gotit = waiter.acquire(True, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

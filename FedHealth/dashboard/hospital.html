@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Local Edge Node — FedHealth Telemetry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="hospital-portal-body">
+  <!-- Hospital Portal Header -->
+  <header class="hospital-header">
+    <div class="header-main">
+      <div class="brand">
+        <div class="brand-logo hospital-logo" id="headerHospIcon">🏥</div>
+        <div>
+          <h1 id="headerHospTitle">Hospital Local Edge Node</h1>
+          <p class="tagline" id="headerHospSub">On-Premise Telemetry & Privacy-Preserving FL Client</p>
+        </div>
+      </div>
+
+      <div class="header-right-badges">
+        <span class="privacy-badge">🔒 Local Data Isolated</span>
+        <div class="header-status">
+          <span class="status-indicator pulse"></span>
+          <span class="status-text" id="flSyncStatus">Connected to FL Server (8080)</span>
+        </div>
+        <a href="/" class="back-to-server-btn">🌐 Server Hub</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Hospital Portal Content -->
+  <main class="hospital-main">
+    <!-- Hospital Profile Banner -->
+    <div class="hospital-banner card">
+      <div class="hospital-info">
+        <div class="hospital-badge-large" id="hospBadge">🏥</div>
+        <div>
+          <h2 id="hospName">Loading Hospital Node...</h2>
+          <div class="hospital-meta-tags">
+            <span class="meta-tag" id="hospNodeId">Node ID: -</span>
+            <span class="meta-tag" id="hospLocation">City: -</span>
+            <span class="meta-tag" id="hospWard">Ward: -</span>
+            <span class="meta-tag" id="hospPort">gRPC Channel: 127.0.0.1:8080</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="privacy-guarantee-card">
+        <div class="privacy-icon">🛡️</div>
+        <div>
+          <h4>Federated Privacy Firewall</h4>
+          <p>Patient raw ECG data is stored strictly in this hospital's local storage (<code>./data/client/</code>).
+            Only 1D-ResNet model weights (<0.5 MB) are communicated to the central server.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hospital Key Metrics -->
+    <div class="hospital-stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🩺</div>
+        <div class="stat-details">
+          <span class="stat-label">On-Premise ECG Beats</span>
+          <span class="stat-value" id="hospSampleCount">2,000 Samples</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🧬</div>
+        <div class="stat-details">
+          <span class="stat-label">Local Clinical Bias</span>
+          <span class="stat-value text-accent" id="hospCondition">Analyzing...</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">🧠</div>
+        <div class="stat-details">
+          <span class="stat-label">Local Model Architecture</span>
+          <span class="stat-value">1D-ResNet (135,749 params)</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-details">
+          <span class="stat-label">Local Training Config</span>
+          <span class="stat-value">3 Local Epochs &middot; Focal Loss &gamma;=2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bedside Live ECG Monitor & Local Data Distribution -->
+    <div class="grid-2col mt-4">
+      <!-- Live ECG Oscilloscope Monitor -->
+      <section class="card oscilloscope-card">
+        <div class="card-header-flex">
+          <div>
+            <h2>Bedside Live ECG Telemetry Monitor</h2>
+            <p class="section-help">Lead II continuous waveform streaming with real-time R-Peak QRS detection.</p>
+          </div>
+          <div class="ecg-monitor-controls">
+            <span class="live-pulse-dot"></span>
+            <span class="ecg-bpm" id="hospBpm">72 BPM</span>
+          </div>
+        </div>
+
+        <!-- Oscilloscope Screen -->
+        <div class="oscilloscope-container">
+          <div class="oscilloscope-grid"></div>
+          <canvas id="ecgOscilloscope" width="600" height="180"></canvas>
+          <div class="oscilloscope-overlay">
+            <span class="lead-label">LEAD II (360 Hz)</span>
+            <span class="rhythm-label" id="currentRhythmLabel">Sinus Rhythm (Normal)</span>
+            <span class="gain-label">10mm/mV &middot; 25mm/s</span>
+          </div>
+        </div>
+
+        <!-- Waveform Class Picker -->
+        <div class="waveform-picker">
+          <span class="picker-label">Test Bedside Arrhythmia Waveform:</span>
+          <div class="picker-buttons">
+            <button class="picker-btn active" data-class="N">Normal (N)</button>
+            <button class="picker-btn" data-class="S">Supraventricular (S)</button>
+            <button class="picker-btn" data-class="V">Ventricular Ectopic (V)</button>
+            <button class="picker-btn" data-class="F">Fusion (F)</button>
+            <button class="picker-btn" data-class="Q">Paced / Unknown (Q)</button>
+          </div>
+        </div>
+
+        <!-- Real-Time Classification Output Box -->
+        <div class="telemetry-classification-box" id="telemetryClassBox">
+          <div class="tc-item">
+            <span class="tc-label">Edge AI Prediction:</span>
+            <span class="tc-val" id="tcPredName">Normal (N)</span>
+          </div>
+          <div class="tc-item">
+            <span class="tc-label">Confidence:</span>
+            <span class="tc-val" id="tcConfidence">98.4%</span>
+          </div>
+          <div class="tc-item">
+            <span class="tc-label">Latency:</span>
+            <span class="tc-val text-green" id="tcLatency">
+              < 3.5 ms</span>
+          </div>
+          <div class="tc-item">
+            <span class="tc-label">Ward Status:</span>
+            <span class="badge normal" id="tcStatusBadge">Normal Rhythm</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Private Local Dataset Distribution -->
+      <section class="card">
+        <h2>Hospital Local Dataset Breakdown</h2>
+        <p class="section-help">Non-IID class distribution residing exclusively in this hospital.</p>
+        <div class="chart-container-donut">
+          <canvas id="hospitalDistChart"></canvas>
+        </div>
+        <div class="class-breakdown-list" id="hospitalClassBreakdown">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Hospital Alert History -->
+    <section class="card mt-4">
+      <h2>Local Hospital Telemetry Alerts</h2>
+      <p class="section-help">Alert log generated from this hospital node's bedside telemetry stream.</p>
+      <div class="table-container">
+        <table id="hosp-alerts-table">
+          <thead>
+            <tr>
+              <th>Timestamp</th>
+              <th>Arrhythmia Class</th>
+              <th>AI Confidence</th>
+              <th>Severity</th>
+              <th>Clinical Alert Message</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <span><strong>FedHealth Node</strong> &middot; Hospital Local Telemetry Edge Portal</span>
+      <span>Privacy Standard: Zero Patient Data Leaves This Premise</span>
+    </div>
+  </footer>
+
+  <script src="/static/hospital_app.js"></script>
+</body>
+
+</html>
