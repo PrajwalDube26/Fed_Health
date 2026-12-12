@@ -304,5 +304,20 @@ def resolve_tls_enabled(cfg: Dict[str, Any], no_tls: bool = False) -> bool:
     return bool(cfg.get("tls", {}).get("enabled", False))
 
 
+def load_client_root_certificates(cfg: Dict[str, Any], no_tls: bool = False) -> Optional[bytes]:
+    """Load CA root certificate bytes for Flower clients when TLS is enabled."""
+    if not resolve_tls_enabled(cfg, no_tls=no_tls):
+        return None
+    ca_path = cfg.get("tls", {}).get("ca_cert")
+    if not ca_path or not os.path.exists(ca_path):
+        raise FileNotFoundError(
+            f"TLS is enabled, but CA certificate was not found at '{ca_path}'. "
+            "Copy 'ca.pem' from the AWS server into 'certificates/ca.pem', "
+            "or pass --no-tls / set TLS_ENABLED=false."
+        )
+    with open(ca_path, "rb") as handle:
+        return handle.read()
+
+
 def ensure_parent(path: str | Path) -> None:
     Path(path).parent.mkdir(parents=True, exist_ok=True)

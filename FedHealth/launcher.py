@@ -63,7 +63,7 @@ def command_prepare_data(args) -> None:
     if args.synthetic:
         generate_synthetic_data(
             output_dir=args.output_dir or paths_cfg.get("data_dir", "./data"),
-            num_clients=args.num_clients or data_cfg.get("num_clients", 5),
+            num_clients=args.num_clients or data_cfg.get("num_clients", 3),
             samples_per_client=args.samples_per_client,
             seed=args.seed or data_cfg.get("partition_seed", 42),
         )
@@ -71,7 +71,7 @@ def command_prepare_data(args) -> None:
         prepare_data(
             data_source=args.data_source or paths_cfg.get("data_dir", "./data"),
             output_dir=args.output_dir or paths_cfg.get("data_dir", "./data"),
-            num_clients=args.num_clients or data_cfg.get("num_clients", 5),
+            num_clients=args.num_clients or data_cfg.get("num_clients", 3),
             alpha=args.alpha if args.alpha is not None else data_cfg.get("dirichlet_alpha", 0.5),
             seed=args.seed or data_cfg.get("partition_seed", 42),
         )

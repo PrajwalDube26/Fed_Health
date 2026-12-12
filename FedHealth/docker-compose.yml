@@ -5,6 +5,10 @@
 #   1. Copy .env.example to .env and set SERVER_ADDRESS=<AWS_PUBLIC_IP>:8080
 #   2. Copy ca.pem from AWS EC2 into ./certificates/ca.pem (if TLS_ENABLED=true)
 #   3. Run: docker compose up --build
+#
+# Optional Hospital UIs (ports 8001, 8002, 8003):
+#   Set CLIENT_SCRIPT=hospital_node.py in .env to run local ECG + Hospital UIs
+#   alongside federated training. Default is client.py (FL training only).
 
 services:
   hospital-1:
@@ -12,13 +16,15 @@ services:
     container_name: fedhealth-client-1
     command:
       - python
-      - client.py
+      - "${CLIENT_SCRIPT:-client.py}"
       - --config
       - config.yaml
       - --client-id
       - "1"
       - --server
       - "${SERVER_ADDRESS:-127.0.0.1:8080}"
+    ports:
+      - "8001:8001"
     environment:
       - CLIENT_ID=1
       - SERVER_ADDRESS=${SERVER_ADDRESS:-127.0.0.1:8080}
@@ -33,13 +39,15 @@ services:
     container_name: fedhealth-client-2
     command:
       - python
-      - client.py
+      - "${CLIENT_SCRIPT:-client.py}"
       - --config
       - config.yaml
       - --client-id
       - "2"
       - --server
       - "${SERVER_ADDRESS:-127.0.0.1:8080}"
+    ports:
+      - "8002:8002"
     environment:
       - CLIENT_ID=2
       - SERVER_ADDRESS=${SERVER_ADDRESS:-127.0.0.1:8080}
@@ -54,13 +62,15 @@ services:
     container_name: fedhealth-client-3
     command:
       - python
-      - client.py
+      - "${CLIENT_SCRIPT:-client.py}"
       - --config
       - config.yaml
       - --client-id
       - "3"
       - --server
       - "${SERVER_ADDRESS:-127.0.0.1:8080}"
+    ports:
+      - "8003:8003"
     environment:
       - CLIENT_ID=3
       - SERVER_ADDRESS=${SERVER_ADDRESS:-127.0.0.1:8080}

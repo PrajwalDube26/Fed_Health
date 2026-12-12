@@ -30,6 +30,7 @@ class RuntimeTests(unittest.TestCase):
         self.assertTrue(aws_cfg["tls"]["enabled"])
         self.assertEqual(aws_cfg["federated"]["server_bind_address"], "0.0.0.0:8080")
         self.assertEqual(aws_cfg["federated"]["min_clients"], 3)
+        self.assertEqual(aws_cfg["data"]["num_clients"], 3)
 
         local_cfg = load_config("config.yaml", profile="single_machine")
         self.assertFalse(local_cfg["tls"]["enabled"])

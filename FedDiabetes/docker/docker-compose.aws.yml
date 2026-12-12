@@ -1,0 +1,45 @@
+# FedDiabetes — AWS EC2 Central Server + Monitoring Dashboard
+# Runs the Flower FL server (port 8081) and Central Monitoring Dashboard (port 8001).
+#
+# Prerequisites on AWS EC2:
+#   1. Ensure ../data/test/ (X_test.npy, y_test.npy) and ../data/scaler_params.json exist
+#   2. Generate TLS certs: bash certificates/generate_certs.sh <AWS_PUBLIC_IP>
+#   3. Open TCP ports 8081 (FL) and 8001 (Dashboard) in EC2 Security Group
+#
+# Usage (from FedDiabetes/docker/):
+#   docker compose -f docker-compose.aws.yml up --build
+
+services:
+  fl-server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.server
+    container_name: feddiabetes-aws-server
+    command: ["python", "server.py", "--config", "config.yaml"]
+    ports:
+      - "8081:8081"
+    environment:
+      - SERVER_BIND_ADDRESS=0.0.0.0:8081
+      - TLS_ENABLED=${TLS_ENABLED:-true}
+    volumes:
+      - ../data/test:/app/data/test:ro
+      - ../certificates:/app/certificates:ro
+      - ../checkpoints:/app/checkpoints
+      - ../logs:/app/logs
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.server
+    container_name: feddiabetes-aws-dashboard
+    command: ["uvicorn", "monitoring_server:app", "--host", "0.0.0.0", "--port", "8001"]
+    ports:
+      - "8001:8001"
+    volumes:
+      - ../data:/app/data:ro
+      - ../checkpoints:/app/checkpoints:ro
+      - ../logs:/app/logs:ro
+    depends_on:
+      - fl-server
+    restart: unless-stopped

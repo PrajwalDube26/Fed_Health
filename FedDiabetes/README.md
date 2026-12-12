@@ -206,19 +206,29 @@ The dataset contains diagnostic measurements for female patients of Pima Indian 
 
 For split deployment with the central Flower server on AWS EC2 (Ubuntu) and 3 isolated hospital clients running locally in Docker:
 
-1. **AWS EC2 (Central Server — Port `8081`)**
-   - Allow inbound TCP `8081` in the EC2 Security Group (restricted to your client IP).
-   - Ensure `models/`, `utils/`, `server.py`, `config.yaml`, `requirements.txt`, and `data/test/` are present on the instance.
+1. **Dataset Verification**
+   - Pre-partitioned files (`data/client1..3/` and `data/test/`) are included in the repository. To regenerate 3 partitions:
+     ```bash
+     python utils/prepare_data.py --data-source ../diabetes.csv --num-clients 3 --alpha 0.5
+     ```
+
+2. **AWS EC2 (Central Server — Port `8081` & Optional Dashboard — Port `8001`)**
+   - Allow inbound TCP `8081` (and `8001` if exposing the central dashboard) in the EC2 Security Group.
    - Generate TLS certificates using your EC2 Public IP:
      ```bash
      bash certificates/generate_certs.sh <AWS_PUBLIC_IP>
      ```
-   - Start the central server:
+   - Start the central server (and optionally the central dashboard):
      ```bash
+     # Direct Python:
      python server.py --config config.yaml
+     uvicorn monitoring_server:app --host 0.0.0.0 --port 8001
+
+     # Or both together with Docker Compose (from FedDiabetes/docker/):
+     docker compose -f docker-compose.aws.yml up --build
      ```
 
-2. **Local PC (3 Isolated Docker Client Containers)**
+3. **Local PC (3 Isolated Docker Client Containers)**
    - Copy `certificates/ca.pem` from AWS EC2 to `FedDiabetes/certificates/ca.pem`.
    - Copy `docker/.env.example` to `docker/.env` and set `SERVER_ADDRESS=<AWS_PUBLIC_IP>:8081`.
    - From `FedDiabetes/docker/`, start the 3 hospital containers (`client_id=1, 2, 3`), each mounting only its own `data/clientN` partition:

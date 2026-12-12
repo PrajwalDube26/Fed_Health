@@ -1,0 +1,41 @@
+# FedHealth — AWS EC2 Central Server + Monitoring Dashboard
+# Runs the Flower FL server (port 8080) and Central Monitoring Dashboard (port 8000).
+#
+# Prerequisites on AWS EC2:
+#   1. Place held-out test set in ./data/test/ (X_test.npy, y_test.npy)
+#   2. Generate TLS certs: bash certificates/generate_certs.sh <AWS_PUBLIC_IP>
+#   3. Open TCP ports 8080 (FL) and 8000 (Dashboard) in EC2 Security Group
+#
+# Usage:
+#   docker compose -f docker-compose.aws.yml up --build
+
+services:
+  fl-server:
+    build: .
+    container_name: fedhealth-aws-server
+    command: ["python", "server.py", "--config", "config.yaml", "--profile", "aws_ec2"]
+    ports:
+      - "8080:8080"
+    environment:
+      - SERVER_BIND_ADDRESS=0.0.0.0:8080
+      - TLS_ENABLED=${TLS_ENABLED:-true}
+    volumes:
+      - ./data/test:/app/data/test:ro
+      - ./certificates:/app/certificates:ro
+      - ./runs:/app/runs
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    container_name: fedhealth-aws-dashboard
+    command: ["uvicorn", "monitoring_server:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    environment:
+      - FEDHEALTH_PROFILE=aws_ec2
+    volumes:
+      - ./runs:/app/runs:ro
+      - ./data:/app/data:ro
+    depends_on:
+      - fl-server
+    restart: unless-stopped

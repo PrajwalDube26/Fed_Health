@@ -33,7 +33,7 @@ from models.ecg_resnet import ECGResNet
 from realtime.beat_detector import BeatDetector
 from realtime.inference_engine import InferenceEngine
 from utils.data_loader import load_client_data
-from utils.runtime import load_config
+from utils.runtime import load_client_root_certificates, load_config
 
 import warnings
 warnings.filterwarnings("ignore")
@@ -382,36 +382,51 @@ def run_local_ui(client_id: int):
 
 def main():
     parser = argparse.ArgumentParser(description="Hospital Node (Edge Client)")
-    parser.add_argument("--client-id", type=int, default=1)
-    parser.add_argument("--server", type=str, default="127.0.0.1:8080")
+    parser.add_argument("--client-id", type=int, default=int(os.environ.get("CLIENT_ID", 1)))
+    parser.add_argument("--server", type=str, default=os.environ.get("SERVER_ADDRESS"))
     parser.add_argument("--monitoring", type=str, default="http://127.0.0.1:8000")
-    parser.add_argument("--data-dir", type=str, default="./data")
+    parser.add_argument("--data-dir", type=str, default=None)
     parser.add_argument("--run-dir", type=str, default=None)
     parser.add_argument("--session", type=str, default="live_session")
     parser.add_argument("--config", type=str, default="config.yaml")
     parser.add_argument("--profile", type=str, default=None)
     parser.add_argument("--preset", type=str, default=None)
+    parser.add_argument("--no-tls", action="store_true", help="Disable TLS even if enabled in config")
     args = parser.parse_args()
 
     cfg = load_config(args.config, profile=args.profile, preset=args.preset)
+    train_cfg = cfg.get("training", {})
+    model_cfg = cfg.get("model", {})
+    fed_cfg = cfg.get("federated", {})
+    data_cfg = cfg.get("data", {})
+    tls_cfg = cfg.get("tls", {})
+
+    data_dir = args.data_dir or cfg.get("paths", {}).get("data_dir", "./data")
+    server_address = args.server or fed_cfg.get("server_address", "127.0.0.1:8080")
+    batch_size = int(train_cfg.get("batch_size", 64))
+    val_split = float(data_cfg.get("val_split", 0.2))
 
     # 1. Setup Data for Local Training
     train_loader, val_loader, class_weights = load_client_data(
         client_id=args.client_id,
-        data_dir=args.data_dir,
-        batch_size=64,
-        val_split=0.2,
+        data_dir=data_dir,
+        batch_size=batch_size,
+        val_split=val_split,
     )
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     # 2. Instantiate the Shared Model
-    model = ECGResNet(num_classes=5).to(device)
+    model = ECGResNet(
+        num_classes=model_cfg.get("num_classes", 5),
+        dropout_1=model_cfg.get("dropout_1", 0.3),
+        dropout_2=model_cfg.get("dropout_2", 0.2),
+    ).to(device)
 
     # 3. Bootstrap the background Edge Inference thread
     inference_thread = threading.Thread(
         target=local_inference_worker,
-        args=(args.client_id, model, device, 300),  # run for 5 mins max
+        args=(args.client_id, model, device, -1.0),
         daemon=True,
     )
     inference_thread.start()
@@ -431,14 +446,24 @@ def main():
         train_loader=train_loader,
         val_loader=val_loader,
         class_weights=class_weights,
-        local_epochs=3,
+        local_epochs=int(train_cfg.get("local_epochs", 3)),
+        learning_rate=float(train_cfg.get("learning_rate", 0.001)),
+        weight_decay=float(train_cfg.get("weight_decay", 0.0001)),
+        focal_gamma=float(train_cfg.get("focal_loss_gamma", 2.0)),
         device=device,
     )
 
-    print(f"[Hospital Node {args.client_id}] Joining Global Training Network...")
+    root_certificates = load_client_root_certificates(cfg, no_tls=args.no_tls)
+    if root_certificates is not None:
+        print(f"[Hospital Node {args.client_id}] TLS enabled with CA: {tls_cfg.get('ca_cert')}")
+    else:
+        print(f"[Hospital Node {args.client_id}] TLS disabled (insecure gRPC)")
+
+    print(f"[Hospital Node {args.client_id}] Joining Global Training Network at {server_address}...")
     fl.client.start_numpy_client(
-        server_address=args.server,
+        server_address=server_address,
         client=client,
+        root_certificates=root_certificates,
     )
     print(f"[Hospital Node {args.client_id}] Global Training Finished. Terminating edge telemetry...")
 

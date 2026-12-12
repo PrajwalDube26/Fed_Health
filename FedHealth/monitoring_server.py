@@ -406,3 +406,14 @@ async def get_hospital_sample_ecg(hospital_id: int, class_label: Optional[str] =
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    mon_cfg = CFG.get("monitoring", {})
+    uvicorn.run(
+        app,
+        host=str(mon_cfg.get("host", "0.0.0.0")),
+        port=int(mon_cfg.get("port", 8000)),
+    )

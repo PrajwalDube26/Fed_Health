@@ -31,7 +31,7 @@ from utils.data_loader import (
 def prepare_data(
     data_source: str = "./data",
     output_dir: str = "./data",
-    num_clients: int = 5,
+    num_clients: int = 3,
     alpha: float = 0.5,
     seed: int = 42,
 ):
@@ -118,7 +118,7 @@ def prepare_data(
 
 def generate_synthetic_data(
     output_dir: str = "./data",
-    num_clients: int = 5,
+    num_clients: int = 3,
     samples_per_client: int = 2000,
     test_samples: int = 1000,
     seed: int = 42,
@@ -204,7 +204,7 @@ def main():
                         help="Directory containing mitbih_train.csv and mitbih_test.csv")
     parser.add_argument("--output-dir", type=str, default="./data",
                         help="Output directory for partitioned data")
-    parser.add_argument("--num-clients", type=int, default=5,
+    parser.add_argument("--num-clients", type=int, default=3,
                         help="Number of FL clients to partition data for")
     parser.add_argument("--alpha", type=float, default=0.5,
                         help="Dirichlet concentration parameter (lower = more non-IID)")

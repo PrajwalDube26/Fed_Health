@@ -167,21 +167,35 @@ FedHealth/
 
 For split deployment with the central Flower server on AWS EC2 (Ubuntu) and 3 isolated hospital clients running locally in Docker:
 
-1. **AWS EC2 (Central Server — Port `8080`)**
-   - Allow inbound TCP `8080` in the EC2 Security Group (restricted to your client IP).
-   - Ensure `models/`, `utils/`, `server.py`, `config.yaml`, `requirements.txt`, `requirements-runtime.txt`, and `data/test/` are present on the instance.
+1. **Prepare Datasets (`data/` is excluded from Git)**
+   - Generate 3 hospital partitions (`client1`..`client3`) and the held-out test set (`test/`):
+     ```bash
+     python utils/prepare_data.py --num-clients 3 --alpha 0.5
+     # Or for smoke testing without Kaggle MIT-BIH CSVs:
+     python utils/prepare_data.py --synthetic --num-clients 3
+     ```
+   - Keep `data/client1`, `data/client2`, `data/client3` on your **Local PC**, and copy `data/test/` (`X_test.npy`, `y_test.npy`) to **AWS EC2**.
+
+2. **AWS EC2 (Central Server — Port `8080` & Optional Dashboard — Port `8000`)**
+   - Allow inbound TCP `8080` (and `8000` if exposing the central dashboard) in the EC2 Security Group.
    - Generate TLS certificates using your EC2 Public IP:
      ```bash
      bash certificates/generate_certs.sh <AWS_PUBLIC_IP>
      ```
-   - Start the central server:
+   - Start the central server (and optionally the central dashboard):
      ```bash
+     # Direct Python:
      python server.py --config config.yaml --profile aws_ec2
+     uvicorn monitoring_server:app --host 0.0.0.0 --port 8000
+
+     # Or both together with Docker Compose:
+     docker compose -f docker-compose.aws.yml up --build
      ```
 
-2. **Local PC (3 Isolated Docker Client Containers)**
+3. **Local PC (3 Isolated Docker Client Containers)**
    - Copy `certificates/ca.pem` from AWS EC2 to `FedHealth/certificates/ca.pem`.
    - Copy `.env.example` to `.env` and set `SERVER_ADDRESS=<AWS_PUBLIC_IP>:8080`.
+   - Optional: set `CLIENT_SCRIPT=hospital_node.py` in `.env` if you also want the 3 local Hospital ECG monitoring UIs at `http://localhost:8001`, `8002`, and `8003` (default `client.py` runs FL training only).
    - Start the 3 hospital containers (`client_id=1, 2, 3`), each mounting only its own `data/clientN` partition:
      ```bash
      docker compose up --build
