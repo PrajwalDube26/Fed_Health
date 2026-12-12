@@ -33,6 +33,7 @@ def run_pipeline(rounds: int = 10, num_clients: int = 3, server_port: int = 8081
         "--rounds", str(rounds),
         "--min-clients", str(num_clients),
         "--server-address", f"127.0.0.1:{server_port}",
+        "--no-tls",
     ]
     print(f"\n[Orchestrator] Launching FL Server on 127.0.0.1:{server_port}...")
     server_proc = subprocess.Popen(
@@ -55,6 +56,7 @@ def run_pipeline(rounds: int = 10, num_clients: int = 3, server_port: int = 8081
             os.path.join(ROOT_DIR, "client.py"),
             "--client-id", str(client_id),
             "--server", f"127.0.0.1:{server_port}",
+            "--no-tls",
         ]
         print(f"[Orchestrator] Launching Hospital Node #{client_id}...")
         proc = subprocess.Popen(

@@ -29,14 +29,7 @@ from models.diabetes_net import DiabetesNet
 from models.losses import FocalLoss
 from utils.data_loader import load_client_data
 from utils.metrics import evaluate_model, print_clinical_report
-
-
-def load_config(config_path: str = "config.yaml") -> dict:
-    """Load configuration from YAML file."""
-    if os.path.exists(config_path):
-        with open(config_path, "r") as f:
-            return yaml.safe_load(f)
-    return {}
+from utils.runtime import load_config, resolve_tls_enabled
 
 
 class DiabetesFlowerClient(fl.client.NumPyClient):
@@ -162,8 +155,10 @@ def main():
     parser = argparse.ArgumentParser(description="FedDiabetes FL Client")
     parser.add_argument("--client-id", type=int, default=int(os.environ.get("CLIENT_ID", 1)),
                         help="Hospital node client ID (1-indexed)")
-    parser.add_argument("--server", type=str, default=os.environ.get("SERVER_ADDRESS", "127.0.0.1:8081"),
+    parser.add_argument("--server", type=str, default=os.environ.get("SERVER_ADDRESS"),
                         help="Central FL server address (host:port)")
+    parser.add_argument("--no-tls", action="store_true",
+                        help="Disable TLS even if enabled in config")
     parser.add_argument("--data-dir", type=str, default="./data",
                         help="Base data directory containing client partitions")
     parser.add_argument("--epochs", type=int, default=None,
@@ -173,6 +168,7 @@ def main():
     args = parser.parse_args()
 
     cfg = load_config(args.config)
+    fed_cfg = cfg.get("federated", {})
     train_cfg = cfg.get("training", {})
     model_cfg = cfg.get("model", {})
     data_cfg = cfg.get("data", {})
@@ -185,10 +181,11 @@ def main():
     focal_gamma = train_cfg.get("focal_loss_gamma", 2.0)
     data_dir = args.data_dir or data_cfg.get("data_dir", "./data")
     val_split = data_cfg.get("val_split", 0.2)
+    server_address = args.server or fed_cfg.get("server_address", "127.0.0.1:8081")
 
     print("=" * 65)
     print(f" FedDiabetes Client — Hospital Node #{args.client_id}")
-    print(f" Connecting to: {args.server}")
+    print(f" Connecting to: {server_address}")
     print(f" Local Epochs: {local_epochs} | Batch Size: {batch_size} | LR: {learning_rate}")
     print("=" * 65)
 
@@ -224,16 +221,23 @@ def main():
 
     # TLS handling
     root_certificates = None
-    if tls_cfg.get("enabled", False):
+    if resolve_tls_enabled(cfg, no_tls=args.no_tls):
         ca_path = tls_cfg.get("ca_cert", "./certificates/ca.pem")
-        if os.path.exists(ca_path):
-            with open(ca_path, "rb") as f:
-                root_certificates = f.read()
-            print(f"[Hospital Node {args.client_id}] TLS secure connection established.")
+        if not ca_path or not os.path.exists(ca_path):
+            raise FileNotFoundError(
+                f"TLS is enabled, but CA certificate was not found at '{ca_path}'. "
+                "Copy 'ca.pem' from the AWS server into 'certificates/ca.pem', "
+                "or pass --no-tls / set TLS_ENABLED=false."
+            )
+        with open(ca_path, "rb") as f:
+            root_certificates = f.read()
+        print(f"[Hospital Node {args.client_id}] TLS enabled with CA: {ca_path}")
+    else:
+        print(f"[Hospital Node {args.client_id}] TLS disabled (insecure gRPC).")
 
     # Connect to Flower server
     fl.client.start_numpy_client(
-        server_address=args.server,
+        server_address=server_address,
         client=client,
         root_certificates=root_certificates,
     )

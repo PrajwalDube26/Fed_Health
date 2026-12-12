@@ -1,94 +1,71 @@
-version: "3.8"
-
-# FedHealth — Privacy-First Federated ECG Arrhythmia Detection
-# 
-# One-Command Launch:
-#   docker-compose up --build
+# FedHealth — Local PC Docker Client Cluster
+# Connects 3 isolated hospital containers to the central FL server on AWS EC2.
 #
-# Components:
-#   - dashboard:  Central Federation Command Center (Port 8000)
-#   - fl-server:  Flower Aggregation Server (Port 8080)
-#   - hospital-1: City General Edge Node (Port 8001)
-#   - hospital-2: Westside Clinic Edge Node (Port 8002)
-#   - hospital-3: County Medical Edge Node (Port 8003)
+# Usage:
+#   1. Copy .env.example to .env and set SERVER_ADDRESS=<AWS_PUBLIC_IP>:8080
+#   2. Copy ca.pem from AWS EC2 into ./certificates/ca.pem (if TLS_ENABLED=true)
+#   3. Run: docker compose up --build
 
 services:
-  # ============================================================
-  # 1. High-Level Orchestrator Dashboard (Port 8000)
-  # ============================================================
-  dashboard:
-    build: .
-    container_name: fedhealth-dashboard
-    command: ["uvicorn", "monitoring_server:app", "--host", "0.0.0.0", "--port", "8000"]
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./runs:/app/runs
-    networks:
-      - fedhealth-net
-    restart: unless-stopped
-
-  # ============================================================
-  # 2. Federated Learning Server (Coordinates model weights)
-  # ============================================================
-  fl-server:
-    build: .
-    container_name: fedhealth-fl-server
-    command: ["python", "server.py", "--config", "config.yaml"]
-    ports:
-      - "8080:8080"
-    volumes:
-      - ./data:/app/data
-      - ./runs:/app/runs
-    networks:
-      - fedhealth-net
-    restart: unless-stopped
-
-  # ============================================================
-  # 3. Hospital Nodes (Edge Inference + Local UI)
-  # ============================================================
   hospital-1:
     build: .
-    container_name: fedhealth-hospital-1
-    command: ["python", "hospital_node.py", "--config", "config.yaml", "--client-id", "1", "--server", "fl-server:8080", "--monitoring", "http://dashboard:8000"]
-    ports:
-      - "8001:8001"
-    depends_on:
-      - fl-server
+    container_name: fedhealth-client-1
+    command:
+      - python
+      - client.py
+      - --config
+      - config.yaml
+      - --client-id
+      - "1"
+      - --server
+      - "${SERVER_ADDRESS:-127.0.0.1:8080}"
+    environment:
+      - CLIENT_ID=1
+      - SERVER_ADDRESS=${SERVER_ADDRESS:-127.0.0.1:8080}
+      - TLS_ENABLED=${TLS_ENABLED:-true}
     volumes:
-      - ./data:/app/data
-    networks:
-      - fedhealth-net
-    restart: unless-stopped
+      - ./data/client1:/app/data/client1:ro
+      - ./certificates:/app/certificates:ro
+    restart: on-failure:5
 
   hospital-2:
     build: .
-    container_name: fedhealth-hospital-2
-    command: ["python", "hospital_node.py", "--config", "config.yaml", "--client-id", "2", "--server", "fl-server:8080", "--monitoring", "http://dashboard:8000"]
-    ports:
-      - "8002:8002"
-    depends_on:
-      - fl-server
+    container_name: fedhealth-client-2
+    command:
+      - python
+      - client.py
+      - --config
+      - config.yaml
+      - --client-id
+      - "2"
+      - --server
+      - "${SERVER_ADDRESS:-127.0.0.1:8080}"
+    environment:
+      - CLIENT_ID=2
+      - SERVER_ADDRESS=${SERVER_ADDRESS:-127.0.0.1:8080}
+      - TLS_ENABLED=${TLS_ENABLED:-true}
     volumes:
-      - ./data:/app/data
-    networks:
-      - fedhealth-net
-    restart: unless-stopped
+      - ./data/client2:/app/data/client2:ro
+      - ./certificates:/app/certificates:ro
+    restart: on-failure:5
 
   hospital-3:
     build: .
-    container_name: fedhealth-hospital-3
-    command: ["python", "hospital_node.py", "--config", "config.yaml", "--client-id", "3", "--server", "fl-server:8080", "--monitoring", "http://dashboard:8000"]
-    ports:
-      - "8003:8003"
-    depends_on:
-      - fl-server
+    container_name: fedhealth-client-3
+    command:
+      - python
+      - client.py
+      - --config
+      - config.yaml
+      - --client-id
+      - "3"
+      - --server
+      - "${SERVER_ADDRESS:-127.0.0.1:8080}"
+    environment:
+      - CLIENT_ID=3
+      - SERVER_ADDRESS=${SERVER_ADDRESS:-127.0.0.1:8080}
+      - TLS_ENABLED=${TLS_ENABLED:-true}
     volumes:
-      - ./data:/app/data
-    networks:
-      - fedhealth-net
-    restart: unless-stopped
-
-networks:
-  fedhealth-net:
-    driver: bridge
+      - ./data/client3:/app/data/client3:ro
+      - ./certificates:/app/certificates:ro
+    restart: on-failure:5

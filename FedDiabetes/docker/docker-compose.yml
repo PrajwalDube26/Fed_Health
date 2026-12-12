@@ -1,48 +1,77 @@
-version: '3.8'
+# FedDiabetes — Local PC Docker Client Cluster
+# Connects 3 isolated hospital containers to the central FL server on AWS EC2.
+#
+# Usage:
+#   1. Copy docker/.env.example to docker/.env and set SERVER_ADDRESS=<AWS_PUBLIC_IP>:8081
+#   2. Copy ca.pem from AWS EC2 into ./certificates/ca.pem (if TLS_ENABLED=true)
+#   3. From FedDiabetes/docker/: docker compose up --build
 
 services:
-  server:
-    build:
-      context: ..
-      dockerfile: docker/Dockerfile.server
-    container_name: feddiabetes_server
-    ports:
-      - "8081:8081"
-      - "8001:8001"
-    volumes:
-      - ../logs:/app/logs
-      - ../checkpoints:/app/checkpoints
-    command: python server.py --server-address 0.0.0.0:8081 --min-clients 3 --rounds 30
-
   client1:
     build:
       context: ..
       dockerfile: docker/Dockerfile.client
     container_name: feddiabetes_client_1
+    command:
+      - python
+      - client.py
+      - --config
+      - config.yaml
+      - --client-id
+      - "1"
+      - --server
+      - "${SERVER_ADDRESS:-127.0.0.1:8081}"
     environment:
       - CLIENT_ID=1
-      - SERVER_ADDRESS=server:8081
-    depends_on:
-      - server
+      - SERVER_ADDRESS=${SERVER_ADDRESS:-127.0.0.1:8081}
+      - TLS_ENABLED=${TLS_ENABLED:-true}
+    volumes:
+      - ../data/client1:/app/data/client1:ro
+      - ../certificates:/app/certificates:ro
+    restart: on-failure:5
 
   client2:
     build:
       context: ..
       dockerfile: docker/Dockerfile.client
     container_name: feddiabetes_client_2
+    command:
+      - python
+      - client.py
+      - --config
+      - config.yaml
+      - --client-id
+      - "2"
+      - --server
+      - "${SERVER_ADDRESS:-127.0.0.1:8081}"
     environment:
       - CLIENT_ID=2
-      - SERVER_ADDRESS=server:8081
-    depends_on:
-      - server
+      - SERVER_ADDRESS=${SERVER_ADDRESS:-127.0.0.1:8081}
+      - TLS_ENABLED=${TLS_ENABLED:-true}
+    volumes:
+      - ../data/client2:/app/data/client2:ro
+      - ../certificates:/app/certificates:ro
+    restart: on-failure:5
 
   client3:
     build:
       context: ..
       dockerfile: docker/Dockerfile.client
     container_name: feddiabetes_client_3
+    command:
+      - python
+      - client.py
+      - --config
+      - config.yaml
+      - --client-id
+      - "3"
+      - --server
+      - "${SERVER_ADDRESS:-127.0.0.1:8081}"
     environment:
       - CLIENT_ID=3
-      - SERVER_ADDRESS=server:8081
-    depends_on:
-      - server
+      - SERVER_ADDRESS=${SERVER_ADDRESS:-127.0.0.1:8081}
+      - TLS_ENABLED=${TLS_ENABLED:-true}
+    volumes:
+      - ../data/client3:/app/data/client3:ro
+      - ../certificates:/app/certificates:ro
+    restart: on-failure:5

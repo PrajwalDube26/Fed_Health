@@ -3,7 +3,7 @@
 # ============================================================
 
 deployment:
-  default_profile: single_machine
+  default_profile: aws_ec2
 
 runtime:
   supported_python: "3.13"
@@ -75,17 +75,34 @@ demo:
   demo_stream_duration: 30
 
 tls:
-  enabled: false
+  enabled: true
   ca_cert: "./certificates/ca.pem"
   server_cert: "./certificates/server.pem"
   server_key: "./certificates/server.key"
 
 profiles:
+  aws_ec2:
+    federated:
+      server_address: "127.0.0.1:8080"
+      server_bind_address: "0.0.0.0:8080"
+      min_clients: 3
+    tls:
+      enabled: true
+    realtime:
+      websocket_host: "0.0.0.0"
+    monitoring:
+      host: "0.0.0.0"
+      port: 8000
+    launcher:
+      local_client_count: 0
+
   single_machine:
     federated:
       server_address: "127.0.0.1:8080"
       server_bind_address: "0.0.0.0:8080"
       min_clients: 3
+    tls:
+      enabled: false
     realtime:
       websocket_host: "127.0.0.1"
     monitoring:
@@ -99,6 +116,8 @@ profiles:
       server_address: "0.0.0.0:8080"
       server_bind_address: "0.0.0.0:8080"
       min_clients: 2
+    tls:
+      enabled: false
     realtime:
       websocket_host: "0.0.0.0"
     monitoring:

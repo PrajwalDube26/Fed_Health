@@ -1,0 +1,15 @@
+# TLS private keys
+*.key
+*.csr
+*.srl
+
+# Environment files
+.env
+docker/.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo

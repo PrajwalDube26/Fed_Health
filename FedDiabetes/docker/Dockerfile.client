@@ -11,7 +11,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
+ENV PYTHONPATH=/app
 ENV CLIENT_ID=1
-ENV SERVER_ADDRESS=server:8081
+ENV SERVER_ADDRESS=127.0.0.1:8081
 
-CMD ["sh", "-c", "python client.py --client-id $CLIENT_ID --server $SERVER_ADDRESS"]
+CMD ["python", "client.py"]

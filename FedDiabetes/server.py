@@ -35,14 +35,7 @@ from utils.metrics import (
     print_clinical_report,
     print_confusion_matrix,
 )
-
-
-def load_config(config_path: str = "config.yaml") -> dict:
-    """Load configuration dictionary from YAML file."""
-    if os.path.exists(config_path):
-        with open(config_path, "r") as f:
-            return yaml.safe_load(f)
-    return {}
+from utils.runtime import load_config, resolve_tls_enabled
 
 
 def get_model(cfg: dict) -> DiabetesNet:
@@ -200,6 +193,7 @@ def main():
     parser.add_argument("--rounds", type=int, default=None, help="Number of FL rounds (overrides config)")
     parser.add_argument("--min-clients", type=int, default=None, help="Minimum clients required to start training")
     parser.add_argument("--server-address", type=str, default=None, help="gRPC server bind address (e.g. 0.0.0.0:8081)")
+    parser.add_argument("--no-tls", action="store_true", help="Disable TLS even if enabled in config")
     parser.add_argument("--config", type=str, default="config.yaml", help="Path to config file")
     args = parser.parse_args()
 
@@ -212,7 +206,12 @@ def main():
 
     num_rounds = args.rounds or fed_cfg.get("num_rounds", 30)
     min_clients = args.min_clients or fed_cfg.get("min_clients", 3)
-    server_address = args.server_address or fed_cfg.get("server_address", "0.0.0.0:8081")
+    server_address = (
+        args.server_address
+        or os.environ.get("SERVER_BIND_ADDRESS")
+        or fed_cfg.get("server_bind_address")
+        or fed_cfg.get("server_address", "0.0.0.0:8081")
+    )
     fraction_fit = fed_cfg.get("fraction_fit", 1.0)
     fraction_evaluate = fed_cfg.get("fraction_evaluate", 1.0)
     checkpoints_dir = paths_cfg.get("checkpoints_dir", "./checkpoints")
@@ -261,21 +260,28 @@ def main():
         initial_parameters=get_initial_parameters(model),
     )
 
-    # TLS security certificates (optional)
+    # TLS security certificates
     certificates = None
-    if tls_cfg.get("enabled", False):
+    if resolve_tls_enabled(cfg, no_tls=args.no_tls):
         ca_path = tls_cfg.get("ca_cert", "./certificates/ca.pem")
         cert_path = tls_cfg.get("server_cert", "./certificates/server.pem")
         key_path = tls_cfg.get("server_key", "./certificates/server.key")
-        if all(os.path.exists(p) for p in [ca_path, cert_path, key_path]):
-            certificates = (
-                Path(ca_path).read_bytes(),
-                Path(cert_path).read_bytes(),
-                Path(key_path).read_bytes(),
+        missing = [p for p in (ca_path, cert_path, key_path) if not os.path.exists(p)]
+        if missing:
+            raise FileNotFoundError(
+                "TLS is enabled, but certificate file(s) are missing: "
+                + ", ".join(missing)
+                + ". Run 'bash certificates/generate_certs.sh <AWS_PUBLIC_IP>' on the server, "
+                "or pass --no-tls / set TLS_ENABLED=false."
             )
-            print("[Server] TLS encryption active.")
-        else:
-            print("[Server] Note: TLS enabled in config but certificates not found. Running insecure gRPC.")
+        certificates = (
+            Path(ca_path).read_bytes(),
+            Path(cert_path).read_bytes(),
+            Path(key_path).read_bytes(),
+        )
+        print("[Server] TLS encryption active.")
+    else:
+        print("[Server] TLS disabled (insecure gRPC).")
 
     print(f"\n[Server] Listening on {server_address}...")
     print(f"[Server] Awaiting {min_clients} hospital client nodes to connect before Round 1 begins...\n")

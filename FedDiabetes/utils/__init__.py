@@ -17,6 +17,7 @@ from .metrics import (
     print_clinical_report,
     log_metrics_to_csv,
 )
+from .runtime import load_config, resolve_tls_enabled
 
 __all__ = [
     "DiabetesDataset",
@@ -30,4 +31,6 @@ __all__ = [
     "print_confusion_matrix",
     "print_clinical_report",
     "log_metrics_to_csv",
+    "load_config",
+    "resolve_tls_enabled",
 ]

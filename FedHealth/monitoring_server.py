@@ -24,24 +24,14 @@ from fastapi.staticfiles import StaticFiles
 
 from utils.runtime import PROJECT_ROOT, discover_run_manifests, load_config, resolve_run_context
 
-<<<<<<< HEAD
+import numpy as np
 
 ROOT_DIR = PROJECT_ROOT
 DASHBOARD_DIR = ROOT_DIR / "dashboard"
+DATA_DIR = ROOT_DIR / "data"
 CONFIG_PATH = os.environ.get("FEDHEALTH_CONFIG", "config.yaml")
 CONFIG_PROFILE = os.environ.get("FEDHEALTH_PROFILE")
 CFG = load_config(CONFIG_PATH, profile=CONFIG_PROFILE)
-=======
-import numpy as np
-
-ROOT_DIR = Path(__file__).resolve().parent
-LOGS_DIR = ROOT_DIR / "logs"
-DASHBOARD_DIR = ROOT_DIR / "dashboard"
-DATA_DIR = ROOT_DIR / "data"
-METRICS_CSV = LOGS_DIR / "server_metrics.csv"
-ALERTS_LOG = LOGS_DIR / "alerts.jsonl"
-CHECKPOINTS_DIR = ROOT_DIR / "checkpoints"
->>>>>>> 5fd3efe (Add hospital dashboard and update ECG monitoring)
 
 
 def _parse_float(value: str) -> Optional[float]:
@@ -75,15 +65,9 @@ def _load_rounds(metrics_path: str) -> List[Dict[str, Any]]:
     if not metrics_file.exists():
         return []
 
-<<<<<<< HEAD
     rounds: List[Dict[str, Any]] = []
     with metrics_file.open("r", newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
-=======
-    all_rounds: List[RoundMetrics] = []
-    with METRICS_CSV.open("r", newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
->>>>>>> 5fd3efe (Add hospital dashboard and update ECG monitoring)
         for row in reader:
             try:
                 round_num = int(row.get("round", 0))
@@ -109,13 +93,8 @@ def _load_alerts(alerts_path: str, limit: int = 50) -> List[Dict[str, Any]]:
         return []
 
     alerts: List[Dict[str, Any]] = []
-<<<<<<< HEAD
     with path.open("r", encoding="utf-8") as handle:
         for line in handle:
-=======
-    with ALERTS_LOG.open("r", encoding="utf-8") as f:
-        for line in f:
->>>>>>> 5fd3efe (Add hospital dashboard and update ECG monitoring)
             line = line.strip()
             if not line:
                 continue
@@ -283,15 +262,12 @@ async def get_checkpoints(session_id: Optional[str] = None) -> Dict[str, Any]:
         ],
         key=lambda item: item["name"],
     )
-<<<<<<< HEAD
     return {"session_id": manifest.get("run_id"), "checkpoints": files}
 
 
 @app.get("/api/run-manifest")
 async def get_run_manifest(session_id: Optional[str] = None) -> Dict[str, Any]:
     return _load_session_manifest(session_id)
-=======
-    return {"checkpoints": files}
 
 
 CLASS_LABELS = ["N", "S", "V", "F", "Q"]
@@ -347,10 +323,11 @@ HOSPITALS_INFO = {
 async def get_hospitals() -> Dict[str, Any]:
     """Return comprehensive metadata and local class distribution for each hospital client."""
     hospitals = []
+    data_dir = Path(CFG.get("paths", {}).get("data_dir", DATA_DIR))
 
     for client_id in [1, 2, 3]:
         info = dict(HOSPITALS_INFO.get(client_id, {}))
-        client_dir = DATA_DIR / f"client{client_id}"
+        client_dir = data_dir / f"client{client_id}"
         x_path = client_dir / "X.npy"
         y_path = client_dir / "y.npy"
 
@@ -392,7 +369,8 @@ async def get_hospitals() -> Dict[str, Any]:
 @app.get("/api/hospitals/{hospital_id}/sample_ecg")
 async def get_hospital_sample_ecg(hospital_id: int, class_label: Optional[str] = None) -> Dict[str, Any]:
     """Return real heartbeat waveforms from this hospital's local private partition."""
-    client_dir = DATA_DIR / f"client{hospital_id}"
+    data_dir = Path(CFG.get("paths", {}).get("data_dir", DATA_DIR))
+    client_dir = data_dir / f"client{hospital_id}"
     x_path = client_dir / "X.npy"
     y_path = client_dir / "y.npy"
 
@@ -428,4 +406,3 @@ async def get_hospital_sample_ecg(hospital_id: int, class_label: Optional[str] =
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
->>>>>>> 5fd3efe (Add hospital dashboard and update ECG monitoring)

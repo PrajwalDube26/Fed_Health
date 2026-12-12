@@ -18,7 +18,7 @@ from models.ecg_resnet import ECGResNet
 from models.losses import FocalLoss
 from utils.data_loader import load_client_data
 from utils.metrics import evaluate_model
-from utils.runtime import load_config
+from utils.runtime import load_config, resolve_tls_enabled
 
 
 class ECGFlowerClient(fl.client.NumPyClient):
@@ -116,6 +116,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="FedHealth ECG client")
     parser.add_argument("--client-id", type=int, default=int(os.environ.get("CLIENT_ID", 1)))
     parser.add_argument("--server", type=str, default=os.environ.get("SERVER_ADDRESS"))
+    parser.add_argument("--no-tls", action="store_true", help="Disable TLS even if enabled in config")
     parser.add_argument("--data-dir", type=str, default=None)
     parser.add_argument("--epochs", type=int, default=None)
     parser.add_argument("--profile", type=str, default=None)
@@ -173,12 +174,19 @@ def main() -> None:
     )
 
     root_certificates = None
-    if tls_cfg.get("enabled", False):
+    if resolve_tls_enabled(cfg, no_tls=args.no_tls):
         ca_path = tls_cfg.get("ca_cert")
-        if ca_path and os.path.exists(ca_path):
-            with open(ca_path, "rb") as handle:
-                root_certificates = handle.read()
-            print(f"[Client {args.client_id}] TLS enabled with CA: {ca_path}")
+        if not ca_path or not os.path.exists(ca_path):
+            raise FileNotFoundError(
+                f"TLS is enabled, but CA certificate was not found at '{ca_path}'. "
+                "Copy 'ca.pem' from the AWS server into 'certificates/ca.pem', "
+                "or pass --no-tls / set TLS_ENABLED=false."
+            )
+        with open(ca_path, "rb") as handle:
+            root_certificates = handle.read()
+        print(f"[Client {args.client_id}] TLS enabled with CA: {ca_path}")
+    else:
+        print(f"[Client {args.client_id}] TLS disabled (insecure gRPC)")
 
     fl.client.start_numpy_client(
         server_address=server_address,

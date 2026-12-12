@@ -22,7 +22,7 @@ if not exist %VENV% (
 )
 
 echo [1/5] Starting FL Server (Flower) ...
-start /B "FL-Server" %VENV% server.py --config config.yaml >NUL 2>&1
+start /B "FL-Server" %VENV% server.py --config config.yaml --profile single_machine >NUL 2>&1
 
 timeout /t 2 /nobreak >NUL
 
@@ -32,17 +32,17 @@ start /B "Dashboard" %VENV% monitoring_server.py >NUL 2>&1
 timeout /t 2 /nobreak >NUL
 
 echo [3/5] Starting Hospital Node 1 - City General (Port 8001) ...
-start /B "Hospital-1" %VENV% hospital_node.py --config config.yaml --client-id 1 --server 127.0.0.1:8080
+start /B "Hospital-1" %VENV% hospital_node.py --config config.yaml --profile single_machine --client-id 1 --server 127.0.0.1:8080
 
 timeout /t 1 /nobreak >NUL
 
 echo [4/5] Starting Hospital Node 2 - Westside Clinic (Port 8002) ...
-start /B "Hospital-2" %VENV% hospital_node.py --config config.yaml --client-id 2 --server 127.0.0.1:8080
+start /B "Hospital-2" %VENV% hospital_node.py --config config.yaml --profile single_machine --client-id 2 --server 127.0.0.1:8080
 
 timeout /t 1 /nobreak >NUL
 
 echo [5/5] Starting Hospital Node 3 - County Medical (Port 8003) ...
-start /B "Hospital-3" %VENV% hospital_node.py --config config.yaml --client-id 3 --server 127.0.0.1:8080
+start /B "Hospital-3" %VENV% hospital_node.py --config config.yaml --profile single_machine --client-id 3 --server 127.0.0.1:8080
 
 echo.
 echo  ========================================

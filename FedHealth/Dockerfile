@@ -13,11 +13,13 @@ COPY requirements-runtime.txt requirements-runtime.txt
 COPY requirements.txt requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application code
+# Copy client code, shared models, utils, and config
 COPY . .
 
 # Set python path
 ENV PYTHONPATH=/app
+ENV CLIENT_ID=1
+ENV SERVER_ADDRESS=127.0.0.1:8080
 
-# Default command (overridden in compose)
-CMD ["python", "launcher.py", "-h"]
+# Default command (overridden per client service in docker-compose.yml)
+CMD ["python", "client.py"]

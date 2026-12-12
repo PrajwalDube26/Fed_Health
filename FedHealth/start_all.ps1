@@ -18,7 +18,7 @@ if (-not (Test-Path $venv)) {
 }
 
 Write-Host "[1/5] Starting FL Server (Flower)..." -ForegroundColor Yellow
-$fl = Start-Process -NoNewWindow -PassThru -FilePath $venv -ArgumentList "server.py","--config","config.yaml" -RedirectStandardOutput "NUL"
+$fl = Start-Process -NoNewWindow -PassThru -FilePath $venv -ArgumentList "server.py","--config","config.yaml","--profile","single_machine" -RedirectStandardOutput "NUL"
 Start-Sleep -Seconds 3
 
 Write-Host "[2/5] Starting Monitoring Dashboard (Port 8000)..." -ForegroundColor Yellow
@@ -26,15 +26,15 @@ $dash = Start-Process -NoNewWindow -PassThru -FilePath $venv -ArgumentList "moni
 Start-Sleep -Seconds 2
 
 Write-Host "[3/5] Starting Hospital Node 1 - City General (Port 8001)..." -ForegroundColor Yellow
-$h1 = Start-Process -NoNewWindow -PassThru -FilePath $venv -ArgumentList "hospital_node.py","--config","config.yaml","--client-id","1","--server","127.0.0.1:8080"
+$h1 = Start-Process -NoNewWindow -PassThru -FilePath $venv -ArgumentList "hospital_node.py","--config","config.yaml","--profile","single_machine","--client-id","1","--server","127.0.0.1:8080"
 Start-Sleep -Seconds 1
 
 Write-Host "[4/5] Starting Hospital Node 2 - Westside Clinic (Port 8002)..." -ForegroundColor Yellow
-$h2 = Start-Process -NoNewWindow -PassThru -FilePath $venv -ArgumentList "hospital_node.py","--config","config.yaml","--client-id","2","--server","127.0.0.1:8080"
+$h2 = Start-Process -NoNewWindow -PassThru -FilePath $venv -ArgumentList "hospital_node.py","--config","config.yaml","--profile","single_machine","--client-id","2","--server","127.0.0.1:8080"
 Start-Sleep -Seconds 1
 
 Write-Host "[5/5] Starting Hospital Node 3 - County Medical (Port 8003)..." -ForegroundColor Yellow
-$h3 = Start-Process -NoNewWindow -PassThru -FilePath $venv -ArgumentList "hospital_node.py","--config","config.yaml","--client-id","3","--server","127.0.0.1:8080"
+$h3 = Start-Process -NoNewWindow -PassThru -FilePath $venv -ArgumentList "hospital_node.py","--config","config.yaml","--profile","single_machine","--client-id","3","--server","127.0.0.1:8080"
 
 Write-Host ""
 Write-Host "  ========================================" -ForegroundColor Green

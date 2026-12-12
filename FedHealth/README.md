@@ -162,3 +162,27 @@ FedHealth/
 - **Backend**: FastAPI + Uvicorn
 - **Frontend**: Vanilla HTML/CSS/JS with HTML5 Canvas
 - **Signal Processing**: Custom beat detection from synthetic ECG
+
+## AWS EC2 + Local Docker Deployment
+
+For split deployment with the central Flower server on AWS EC2 (Ubuntu) and 3 isolated hospital clients running locally in Docker:
+
+1. **AWS EC2 (Central Server — Port `8080`)**
+   - Allow inbound TCP `8080` in the EC2 Security Group (restricted to your client IP).
+   - Ensure `models/`, `utils/`, `server.py`, `config.yaml`, `requirements.txt`, `requirements-runtime.txt`, and `data/test/` are present on the instance.
+   - Generate TLS certificates using your EC2 Public IP:
+     ```bash
+     bash certificates/generate_certs.sh <AWS_PUBLIC_IP>
+     ```
+   - Start the central server:
+     ```bash
+     python server.py --config config.yaml --profile aws_ec2
+     ```
+
+2. **Local PC (3 Isolated Docker Client Containers)**
+   - Copy `certificates/ca.pem` from AWS EC2 to `FedHealth/certificates/ca.pem`.
+   - Copy `.env.example` to `.env` and set `SERVER_ADDRESS=<AWS_PUBLIC_IP>:8080`.
+   - Start the 3 hospital containers (`client_id=1, 2, 3`), each mounting only its own `data/clientN` partition:
+     ```bash
+     docker compose up --build
+     ```

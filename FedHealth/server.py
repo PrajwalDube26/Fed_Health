@@ -25,7 +25,7 @@ from models.ecg_resnet import ECGResNet
 from models.losses import FocalLoss
 from utils.data_loader import load_test_data
 from utils.metrics import evaluate_model, log_metrics_to_csv, print_confusion_matrix, print_metrics
-from utils.runtime import create_run_context, load_config, update_run_manifest
+from utils.runtime import create_run_context, load_config, resolve_tls_enabled, update_run_manifest
 
 
 def get_model(cfg: dict) -> ECGResNet:
@@ -185,6 +185,7 @@ def main() -> None:
     parser.add_argument("--rounds", type=int, default=None, help="Override configured FL rounds")
     parser.add_argument("--min-clients", type=int, default=None, help="Override configured client count")
     parser.add_argument("--server-address", type=str, default=None, help="Bind address (host:port)")
+    parser.add_argument("--no-tls", action="store_true", help="Disable TLS even if enabled in config")
     parser.add_argument("--resume-from", type=str, default=None, help="Optional checkpoint to resume from")
     parser.add_argument("--run-dir", type=str, default=None, help="Write artifacts into this run directory")
     parser.add_argument("--profile", type=str, default=None, help="Deployment profile from config.yaml")
@@ -202,6 +203,7 @@ def main() -> None:
     min_clients = args.min_clients or fed_cfg.get("min_clients", 3)
     server_address = (
         args.server_address
+        or os.environ.get("SERVER_BIND_ADDRESS")
         or fed_cfg.get("server_bind_address")
         or fed_cfg.get("server_address", "0.0.0.0:8080")
     )
@@ -260,15 +262,22 @@ def main() -> None:
     )
 
     certificates = None
-    if tls_cfg.get("enabled", False):
+    if resolve_tls_enabled(cfg, no_tls=args.no_tls):
         ca_path = Path(tls_cfg.get("ca_cert"))
         cert_path = Path(tls_cfg.get("server_cert"))
         key_path = Path(tls_cfg.get("server_key"))
-        if all(path.exists() for path in (ca_path, cert_path, key_path)):
-            certificates = (ca_path.read_bytes(), cert_path.read_bytes(), key_path.read_bytes())
-            print("[Server] TLS enabled")
-        else:
-            print("[Server] WARNING: TLS enabled in config but certificate files are missing. Continuing without TLS.")
+        missing = [str(path) for path in (ca_path, cert_path, key_path) if not path.exists()]
+        if missing:
+            raise FileNotFoundError(
+                "TLS is enabled, but certificate file(s) are missing: "
+                + ", ".join(missing)
+                + ". Run 'bash certificates/generate_certs.sh <AWS_PUBLIC_IP>' on the server, "
+                "or pass --no-tls / set TLS_ENABLED=false."
+            )
+        certificates = (ca_path.read_bytes(), cert_path.read_bytes(), key_path.read_bytes())
+        print("[Server] TLS enabled")
+    else:
+        print("[Server] TLS disabled (insecure gRPC)")
 
     print("\n[Server] Starting federated learning server...")
     print(f"[Server] Waiting for {min_clients} clients to connect...\n")

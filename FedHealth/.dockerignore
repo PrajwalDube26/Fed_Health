@@ -1,0 +1,14 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+runs/
+logs/
+checkpoints/
+data/
+certificates/*.key
+certificates/*.csr
+certificates/*.srl
+.env

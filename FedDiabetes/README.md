@@ -175,7 +175,8 @@ python demo_diabetes_client.py
 |---|---|---|---|
 | `federated` | `num_rounds` | 30 | Communication rounds |
 | `federated` | `min_clients` | 3 | Minimum clients before round starts |
-| `federated` | `server_address` | `0.0.0.0:8081` | gRPC server listening address |
+| `federated` | `server_address` | `127.0.0.1:8081` | Remote server target for clients |
+| `federated` | `server_bind_address` | `0.0.0.0:8081` | gRPC server listening address |
 | `model` | `input_dim` | 8 | Input biomarkers (Pima Indian features) |
 | `model` | `hidden_dims` | `[64, 64, 32]` | Hidden layer dimensions |
 | `training` | `local_epochs` | 5 | Local training epochs per client per round |
@@ -198,3 +199,29 @@ The dataset contains diagnostic measurements for female patients of Pima Indian 
 7. **DiabetesPedigreeFunction**: Genetic pedigree score
 8. **Age**: Patient age in years
 9. **Outcome**: Class target (0 = Non-diabetic, 1 = Diabetic)
+
+---
+
+## AWS EC2 + Local Docker Deployment
+
+For split deployment with the central Flower server on AWS EC2 (Ubuntu) and 3 isolated hospital clients running locally in Docker:
+
+1. **AWS EC2 (Central Server — Port `8081`)**
+   - Allow inbound TCP `8081` in the EC2 Security Group (restricted to your client IP).
+   - Ensure `models/`, `utils/`, `server.py`, `config.yaml`, `requirements.txt`, and `data/test/` are present on the instance.
+   - Generate TLS certificates using your EC2 Public IP:
+     ```bash
+     bash certificates/generate_certs.sh <AWS_PUBLIC_IP>
+     ```
+   - Start the central server:
+     ```bash
+     python server.py --config config.yaml
+     ```
+
+2. **Local PC (3 Isolated Docker Client Containers)**
+   - Copy `certificates/ca.pem` from AWS EC2 to `FedDiabetes/certificates/ca.pem`.
+   - Copy `docker/.env.example` to `docker/.env` and set `SERVER_ADDRESS=<AWS_PUBLIC_IP>:8081`.
+   - From `FedDiabetes/docker/`, start the 3 hospital containers (`client_id=1, 2, 3`), each mounting only its own `data/clientN` partition:
+     ```bash
+     docker compose up --build
+     ```
