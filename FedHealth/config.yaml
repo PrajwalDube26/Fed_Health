@@ -6,7 +6,7 @@ deployment:
   default_profile: aws_ec2
 
 runtime:
-  supported_python: "3.13"
+  supported_python: "3.11"
   launcher_log_dir: "./runs/launcher"
 
 paths:

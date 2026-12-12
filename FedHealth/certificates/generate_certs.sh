@@ -13,8 +13,9 @@
 #   bash certificates/generate_certs.sh
 
 set -e
+export MSYS_NO_PATHCONV=1
 
-CERT_DIR="$(cd "$(dirname "$0")" && pwd)"
+CERT_DIR="$(cd "$(dirname "$0")" && pwd -W 2>/dev/null || pwd)"
 SERVER_HOST="${1:-${SERVER_HOST:-localhost}}"
 echo "Generating certificates in: $CERT_DIR (host: $SERVER_HOST)"
 
@@ -27,7 +28,7 @@ if [ "$SERVER_HOST" != "localhost" ] && [ "$SERVER_HOST" != "127.0.0.1" ]; then
     fi
 fi
 
-EXT_FILE="$(mktemp)"
+EXT_FILE="$CERT_DIR/.server_ext.tmp"
 trap 'rm -f "$EXT_FILE" "$CERT_DIR/server.csr" "$CERT_DIR/ca.srl"' EXIT
 cat > "$EXT_FILE" <<EOF
 subjectAltName=${SAN_ENTRIES}

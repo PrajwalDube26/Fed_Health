@@ -44,7 +44,7 @@ Each hospital node:
 ## Quick Start
 
 ### Prerequisites
-- Python 3.10+
+- Python 3.11+ (Docker image uses `python:3.11-slim`)
 - pip
 
 ### 1. Setup Environment
@@ -62,9 +62,9 @@ python -m venv .venv
 
 ### 3. Launch Everything (One Command)
 
-**Option A** — Launcher:
+**Option A** — Launcher (local single-machine without TLS):
 ```powershell
-.\.venv\Scripts\python.exe launcher.py launch-all --client-count 3
+.\.venv\Scripts\python.exe launcher.py launch-all --profile single_machine --client-count 3
 ```
 
 **Option B** — Batch file (double-click):
@@ -77,9 +77,14 @@ start_all.bat
 .\start_all.ps1
 ```
 
-**Option D** — Docker Compose (Recommended for isolated environments):
+**Option D** — Docker Compose (3 Hospital Nodes connecting to AWS Server):
 ```powershell
-docker-compose up --build
+# 1. Configure SERVER_ADDRESS in .env and copy ca.pem to ./certificates/ca.pem
+# 2. Start all 3 hospital containers (ports 8001-8003):
+docker compose up --build
+
+# Central server + dashboard on AWS EC2 (ports 8080 & 8000):
+docker compose -f docker-compose.aws.yml up --build
 ```
 
 ### 4. Open the Dashboards
@@ -101,15 +106,23 @@ Press `Ctrl+C` in the terminal.
 FedHealth/
 ├── launcher.py              # Orchestrates all components
 ├── server.py                # Flower FL server (FedAvg aggregation)
-├── client.py                # Flower FL client logic
+├── client.py                # Flower FL client logic (headless)
 ├── hospital_node.py         # Hospital edge node (inference + local UI + FL client)
 ├── monitoring_server.py     # Central dashboard API
-├── config.yaml              # Training configuration
+├── evaluate_best_model.py   # Evaluates best global checkpoint on test set
+├── config.yaml              # Training & deployment configuration
+├── Dockerfile               # Client/server container image (python:3.11-slim)
+├── docker-compose.yml       # Local PC 3-container hospital cluster
+├── docker-compose.aws.yml   # AWS EC2 server + central dashboard compose
+├── .env.example             # Sample client environment variables
 ├── start_all.bat            # One-click Windows launcher
 ├── start_all.ps1            # PowerShell launcher
+├── certificates/
+│   └── generate_certs.sh    # TLS CA & SAN server certificate generator
 ├── dashboard/
 │   ├── index.html           # Central orchestrator UI
-│   ├── hospital_dash.html   # Hospital ICU monitor UI
+│   ├── hospital.html        # Central hospital portal view
+│   ├── hospital_dash.html   # Hospital ICU monitor UI (ports 8001-8003)
 │   └── static/
 │       ├── app.js           # Central dashboard logic
 │       └── styles.css       # Design system
@@ -120,7 +133,8 @@ FedHealth/
 │   └── inference_engine.py  # Beat classification engine
 ├── utils/
 │   ├── data_loader.py       # MIT-BIH data partitioning
-│   └── runtime.py           # Config/session management
+│   ├── prepare_data.py      # Dataset partitioning (--num-clients 3 default)
+│   └── runtime.py           # Config/session/TLS management
 └── runs/                    # Training artifacts (per session)
 ```
 

@@ -7,7 +7,7 @@ and saves per-client data files + centralized test set.
 
 Usage:
     python utils/prepare_data.py
-    python utils/prepare_data.py --num-clients 5 --alpha 0.5
+    python utils/prepare_data.py --num-clients 3 --alpha 0.5
     python utils/prepare_data.py --data-source ./raw_data
 """
 

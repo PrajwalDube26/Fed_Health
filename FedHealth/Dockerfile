@@ -22,4 +22,4 @@ ENV CLIENT_ID=1
 ENV SERVER_ADDRESS=127.0.0.1:8080
 
 # Default command (overridden per client service in docker-compose.yml)
-CMD ["python", "client.py"]
+CMD ["python", "hospital_node.py"]
