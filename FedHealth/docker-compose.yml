@@ -6,9 +6,9 @@
 #   2. Copy ca.pem from AWS EC2 into ./certificates/ca.pem (if TLS_ENABLED=true)
 #   3. Run: docker compose up --build
 #
-# Optional Hospital UIs (ports 8001, 8002, 8003):
-#   Set CLIENT_SCRIPT=hospital_node.py in .env to run local ECG + Hospital UIs
-#   alongside federated training. Default is client.py (FL training only).
+# Client Hospital UIs (ports 8001, 8002, 8003):
+#   Runs hospital_node.py by default (FL training + local ECG & Hospital UIs).
+#   Set CLIENT_SCRIPT=client.py in .env for headless FL training only.
 
 services:
   hospital-1:
@@ -16,7 +16,7 @@ services:
     container_name: fedhealth-client-1
     command:
       - python
-      - "${CLIENT_SCRIPT:-client.py}"
+      - "${CLIENT_SCRIPT:-hospital_node.py}"
       - --config
       - config.yaml
       - --client-id
@@ -39,7 +39,7 @@ services:
     container_name: fedhealth-client-2
     command:
       - python
-      - "${CLIENT_SCRIPT:-client.py}"
+      - "${CLIENT_SCRIPT:-hospital_node.py}"
       - --config
       - config.yaml
       - --client-id
@@ -62,7 +62,7 @@ services:
     container_name: fedhealth-client-3
     command:
       - python
-      - "${CLIENT_SCRIPT:-client.py}"
+      - "${CLIENT_SCRIPT:-hospital_node.py}"
       - --config
       - config.yaml
       - --client-id

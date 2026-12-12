@@ -195,7 +195,7 @@ For split deployment with the central Flower server on AWS EC2 (Ubuntu) and 3 is
 3. **Local PC (3 Isolated Docker Client Containers)**
    - Copy `certificates/ca.pem` from AWS EC2 to `FedHealth/certificates/ca.pem`.
    - Copy `.env.example` to `.env` and set `SERVER_ADDRESS=<AWS_PUBLIC_IP>:8080`.
-   - Optional: set `CLIENT_SCRIPT=hospital_node.py` in `.env` if you also want the 3 local Hospital ECG monitoring UIs at `http://localhost:8001`, `8002`, and `8003` (default `client.py` runs FL training only).
+   - By default (`CLIENT_SCRIPT=hospital_node.py`), each container starts FL training and serves its local Hospital ECG monitoring UI at `http://localhost:8001`, `8002`, and `8003` (set `CLIENT_SCRIPT=client.py` in `.env` for headless FL training only).
    - Start the 3 hospital containers (`client_id=1, 2, 3`), each mounting only its own `data/clientN` partition:
      ```bash
      docker compose up --build
